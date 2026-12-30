@@ -48,7 +48,7 @@ function artifactStore() {
     }),
   };
 }
-// Statisk sida (GitHub Pages) utan server. Förslag går via ägarens mottagare (relay/Code.gs) som skickar en notis.
+// Statisk sida (GitHub Pages) utan server. Förslag mejlas till ägaren via Web3Forms, med länk till granskningen.
 // Ett pris gäller för alla först när ägaren skapat ett GitHub-ärende med rätt rubrik. Ärenden från andra konton räknas inte.
 const PENDING = 'olkartan-forslag', CACHE = 'olkartan-godkanda';
 const ls = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
@@ -62,7 +62,7 @@ export function parseIssues(list, owner) {
   }
   return [...out.values()];
 }
-function reviewStore({ repo, relay }) {
+function reviewStore({ repo, key }) {
   const owner = repo.split('/')[0]; let cb = () => {}, last = 0;
   const approved = async () => {
     const all = [];
@@ -80,13 +80,16 @@ function reviewStore({ repo, relay }) {
     load: async () => ({ ...await files(), reports: ls.get(CACHE) || [] }),
     pending: (id, at) => (ls.get(PENDING) || []).findLast(x => x.barId === id && x.at > (at || '') && Date.now() - Date.parse(x.at) < 14 * 864e5),
     approveUrl: r => `https://github.com/${repo}/issues/new?title=${encodeURIComponent(issueTitle(r))}&body=${encodeURIComponent('Godkänt pris i ölkartan. Stäng ärendet för att ta bort priset igen.')}`,
-    save: async r => {
+    save: async (r, b) => {
       const sent = ls.get(PENDING) || [], x = { barId: r.barId, hh: !!r.hh, kind: r.kind, price: r.price, cl: r.cl ?? null, at: new Date().toISOString() };
       if (sent.filter(y => Date.now() - Date.parse(y.at) < 36e5).length >= 10) throw Error('Du har skickat många förslag. Vänta en stund.');
-      if (!relay) throw Error('Prisförslag är tillfälligt avstängda. Försök igen senare.');
-      // text/plain gör att webbläsaren inte behöver en förhandsfråga, som Google Apps Script saknar stöd för
-      const d = await fetch(relay, { method: 'POST', body: JSON.stringify({ barId: x.barId, price: x.price, cl: x.cl, hh: x.hh, kind: x.kind }) }).then(r => r.json()).catch(() => null);
-      if (!d?.ok) throw Error(d?.error === 'fullt' ? 'Det kommer många förslag just nu. Försök igen om en stund.' : 'Förslaget kunde inte skickas. Försök igen om en stund.');
+      if (!key) throw Error('Prisförslag är tillfälligt avstängda. Försök igen senare.');
+      const text = `${x.price} kr${x.cl ? ` för ${x.cl} cl` : ''}${x.hh ? ' (happy hour)' : ''}`, now = (x.hh ? b.happy : b.beer)?.price;
+      const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify({
+        access_key: key, from_name: 'Ölkartan', subject: x.kind === 'dispute' ? `Fel pris? ${b.name}: ${text}` : `Prisförslag: ${b.name} ${text}`,
+        message: `${x.kind === 'dispute' ? `Någon säger att ${text} inte stämmer.` : `Förslag: ${text}`}\nPå kartan nu: ${now ? now + ' kr' : 'pris saknas'}\n\nGodkänn eller neka här:\n${location.origin}${location.pathname}#granska.${[x.barId, x.price, x.cl || 0, +x.hh, x.kind].join('.')}`,
+      }) }).catch(() => null);
+      if (!res?.ok || !(await res.json().catch(() => null))?.success) throw Error(res?.status === 429 ? 'Det kommer många förslag just nu. Försök igen om en stund.' : 'Förslaget kunde inte skickas. Försök igen om en stund.');
       ls.set(PENDING, [...sent.slice(-99), x]);
     },
   };

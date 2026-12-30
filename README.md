@@ -11,8 +11,8 @@ GPS i mobilen kräver **https**. Kör `Dockerfile` hos valfri värd (Fly.io, Ren
 ## GitHub Pages
 Sidan ligger i grenen `gh-pages`, byggd med `sh tools/build_pages.sh <målmapp>`. Där finns ingen server. Prisförslag går i stället så här:
 
-1. Besökaren skickar ett förslag. Det går till mottagaren `relay/Code.gs` (Google Apps Script på ägarens konto), som skickar en notis via ntfy.sh eller mejl. Adressen står i `tools/build_pages.sh`.
-2. Ägaren öppnar notisen, granskar och godkänner genom att skapa ett GitHub-ärende med rubriken `Ölpris: <id> <pris> kr <cl> cl`.
+1. Besökaren skickar ett förslag. Det mejlas till ägaren via Web3Forms. Nyckeln står i `tools/build_pages.sh`.
+2. Ägaren öppnar länken i mejlet, granskar och godkänner genom att skapa ett GitHub-ärende med rubriken `Ölpris: <id> <pris> kr <cl> cl`.
 3. Sidan läser öppna ärenden skapade av ägarkontot och visar priset som "Granskat pris". Ärenden från andra konton ignoreras. Stäng ärendet för att ta bort priset.
 
 Åldersgränser med källa ligger i `tools/build_ages.py`. Kör den efter `build_bars.py`.
