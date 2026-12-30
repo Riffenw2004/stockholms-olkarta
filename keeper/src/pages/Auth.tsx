@@ -32,7 +32,7 @@ function Frame({ title, children, foot }: { title: string; children: ReactNode; 
       <Link to="/" aria-label="KEEPER, start page"><Logo size={40} /></Link>
       <h1>{title}</h1>
       {supabase ? children : (
-        <div className="card callout"><span><b>Accounts aren’t connected yet</b><small>This copy of KEEPER has no backend configured. The setup steps are in keeper/README.md. The demo works without it.</small></span></div>
+        <div className="card callout"><span><b>Accounts aren’t open yet</b><small>You can try everything in the demo. It uses sample data and saves nothing.</small></span></div>
       )}
       {!supabase && <Button look="primary" onClick={startDemo}>Explore the demo</Button>}
       {foot && <p className="dim">{foot}</p>}

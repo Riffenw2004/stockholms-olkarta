@@ -42,6 +42,8 @@ Deploy the functions even without an AI key: `delete-account` is one of them. Wi
 
 ## Publish
 
+`sh tools/publish_pages.sh` builds the app and puts it at `/keeper/` on this repository's GitHub Pages site, next to the beer map.
+
 `npm run build` writes a static site to `dist/`. It uses relative paths and hash routes, so it works from any folder on any static host, GitHub Pages included. Put the values from step 3 in the environment when you build.
 
 ## Structure
