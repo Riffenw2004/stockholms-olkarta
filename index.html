@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="storage" content="device">
+<title>Stockholms ölkarta</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1b20">
+<meta name="description" content="Barer och ölpriser i Stockholm på karta.">
+<link rel="manifest" href="app.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="stylesheet" href="vendor/maplibre-gl.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<main id="app">
+  <div id="map" role="region" aria-label="Karta över barer"></div>
+  <div id="top">
+    <label id="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 5 5"/></svg>
+      <input id="q" type="search" placeholder="Sök ställe, gata eller område" autocomplete="off" enterkeyhint="search" aria-label="Sök ställe, gata eller område"></label>
+    <div id="chips" class="scroll"></div>
+  </div>
+  <button id="locate" aria-label="Visa min position"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></button>
+  <div id="pick" hidden><b>Tryck på kartan där du är</b><button id="pickx">Avbryt</button></div>
+  <section id="panel" aria-label="Barer">
+    <button id="grip" aria-label="Ändra panelens höjd"><i></i></button>
+    <div id="body"><h1>Stockholms ölkarta</h1><p class="muted">Hämtar ställen…</p></div>
+  </section>
+  <nav id="tabs" aria-label="Vyer">
+    <button data-tab="explore"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6.5v13L9 17l6 3 6-2.500v-13L15 7zM9 4v13M15 7v13"/></svg>Karta</button>
+    <button data-tab="near"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.500 7-11.500a7 7 0 0 0-14 0C5 14.500 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>Nära mig</button>
+    <button data-tab="prices"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 7h10v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2zM16 10h2.500a1.500 1.500 0 0 1 1.500 1.500v4a1.500 1.500 0 0 1-1.500 1.500H16M6 7a2.500 2.500 0 0 1 2-4 3.500 3.500 0 0 1 6 0 2.500 2.500 0 0 1 2 4"/></svg>Priser</button>
+    <button data-tab="about"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.500v.5"/></svg>Om</button>
+  </nav>
+  <div id="toast" role="status" aria-live="polite"></div>
+</main>
+<script src="vendor/maplibre-gl.js"></script>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

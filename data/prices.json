@@ -1,0 +1,1742 @@
+[
+{
+"barId": "kvarnen",
+"price": 86,
+"cl": null,
+"hh": false,
+"note": "Från-pris",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/restaurang-kvarnen"
+},
+{
+"barId": "sturehof",
+"price": 96,
+"cl": null,
+"hh": false,
+"note": "Från-pris",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/sturehof"
+},
+{
+"barId": "krogen-soldaten-svejk",
+"price": 92,
+"cl": null,
+"hh": false,
+"note": "Från-pris",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/krogen-soldaten-vejk"
+},
+{
+"barId": "brewdog-kungsholmen",
+"price": 85,
+"cl": null,
+"hh": false,
+"note": "Från-pris",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/brewdog-kungsholmen"
+},
+{
+"barId": "the-bishops-arms-vasagatan",
+"price": 86,
+"cl": null,
+"hh": false,
+"note": "Från-pris",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/the-bishops-arms-vasagatan-stockholm"
+},
+{
+"barId": "o-learys-ostermalm",
+"price": 82,
+"cl": null,
+"hh": false,
+"note": "Från-pris",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/billig-ol-stockholm"
+},
+{
+"barId": "amici-nostri",
+"price": 39,
+"cl": 40,
+"hh": true,
+"note": "Happy hour",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/billig-ol-sodermalm"
+},
+{
+"barId": "pinocchio-kok-och-bar",
+"price": 35,
+"cl": 40,
+"hh": true,
+"note": "Före kl. 19",
+"sourceDate": "2025-02-18",
+"readAt": "2026-12-30",
+"url": "https://cheapbeerinstockholm.com/2025/02/18/pinocchio-kok-bar-sodermalm/"
+},
+{
+"barId": "lion-bar-mariatorget",
+"price": 35,
+"cl": 40,
+"hh": true,
+"note": "Till kl. 19",
+"sourceDate": "2025-02-16",
+"readAt": "2026-12-30",
+"url": "https://cheapbeerinstockholm.com/2025/02/16/lion-bar-mariatorget/"
+},
+{
+"barId": "wirstroms-pub",
+"price": 39,
+"cl": 40,
+"hh": true,
+"note": "Kl. 15–18",
+"sourceDate": "2025-02-09",
+"readAt": "2026-12-30",
+"url": "https://cheapbeerinstockholm.com/2025/02/09/wirstroms-pub/"
+},
+{
+"barId": "retro-bar-restaurant",
+"price": 42,
+"cl": 40,
+"hh": true,
+"note": "Till kl. 18",
+"sourceDate": "2025-02-18",
+"readAt": "2026-12-30",
+"url": "https://cheapbeerinstockholm.com/2025/02/18/retro-bar-restaurant-vasastan/"
+},
+{
+"barId": "phil-s-burger",
+"price": 67,
+"cl": 40,
+"hh": false,
+"note": "Carlsberg Export, enligt menyn",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://www.thefork.se/restaurang/phil-s-sodermalm-sportbar-r719838/meny"
+},
+{
+"barId": "happy-india",
+"price": 59,
+"cl": 40,
+"hh": false,
+"note": "Fatöl, enligt menyn",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://www.thefork.se/restaurang/happy-india-r845357/meny"
+},
+{
+"barId": "stavros-taverna",
+"price": 89,
+"cl": 40,
+"hh": false,
+"note": "Norrlands Guld Export, enligt menyn",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://www.thefork.se/restaurang/stavros-taverna-r76220/meny"
+},
+{
+"barId": "bryggans-kok-bar",
+"price": 85,
+"cl": 40,
+"hh": false,
+"note": "Norrlands Guld, enligt menyn",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://www.thefork.se/restaurang/bryggans-kok-bar-r744897/meny"
+},
+{
+"barId": "rydbergs-bar-matsal",
+"price": 82,
+"cl": 40,
+"hh": false,
+"note": "Eriksberg / Carlsberg Export, enligt menyn",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://www.thefork.se/restaurang/restaurang-rydbergs-r839177/meny"
+},
+{
+"barId": "mellow-bar",
+"price": 78,
+"cl": 40,
+"hh": false,
+"note": "Menabrea, enligt menyn",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://www.thefork.se/restaurang/mellow-r48155/meny"
+},
+{
+"barId": "saffran",
+"price": 59,
+"cl": 40,
+"hh": false,
+"note": "Carlsberg Export, enligt menyn",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://www.thefork.se/restaurang/saffran-r208347/meny"
+},
+{
+"barId": "brasserie-astrid",
+"price": 86,
+"cl": 40,
+"hh": false,
+"note": "Poretti, enligt menyn",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://www.thefork.se/restaurang/brasserie-astrid-r861967/meny"
+},
+{
+"barId": "the-public-sundbyberg",
+"price": 72,
+"cl": 40,
+"hh": false,
+"note": "Norrlands Guld, enligt menyn",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://www.thefork.se/restaurang/the-public-sundbyberg-r54243/meny"
+},
+{
+"barId": "pickwick-restaurant-pub",
+"price": 79,
+"cl": 40,
+"hh": false,
+"note": "Eriksberg Karaktär, enligt menyn",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://www.thefork.se/restaurang/pickwick-r48302/meny"
+},
+{
+"barId": "big-ben-pub",
+"price": 76,
+"cl": 40,
+"hh": false,
+"note": "Carlsberg Hof / Falcon Export, enligt menyn",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://www.thefork.se/restaurang/the-big-ben-r521841/meny"
+},
+{
+"barId": "tjoget",
+"price": 86,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/tjoget"
+},
+{
+"barId": "akkurat",
+"price": 79,
+"cl": null,
+"hh": false,
+"note": "Fjäderholmarna Lager",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/akkurat"
+},
+{
+"barId": "omnipollos-hatt",
+"price": 98,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/omnipollos-hatt"
+},
+{
+"barId": "pelikan",
+"price": 87,
+"cl": null,
+"hh": false,
+"note": "Staropramen",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/pelikan"
+},
+{
+"barId": "snaps-bar-bistro",
+"price": 79,
+"cl": null,
+"hh": false,
+"note": "Norrlands Guld",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/snaps-bar-bistro"
+},
+{
+"barId": "sodra-teatern",
+"price": 84,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/sodra-teatern"
+},
+{
+"barId": "mosebacketerrassen",
+"price": 89,
+"cl": null,
+"hh": false,
+"note": "Norrlands Ljus",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/mosebacketerrassen"
+},
+{
+"barId": "gondolen",
+"price": 92,
+"cl": null,
+"hh": false,
+"note": "Mariestads Export",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/gondolen"
+},
+{
+"barId": "marie-laveau",
+"price": 59,
+"cl": null,
+"hh": false,
+"note": "Norrlands Guld",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/marie-laveau"
+},
+{
+"barId": "haktet",
+"price": 84,
+"cl": null,
+"hh": false,
+"note": "Peroni",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/haktet"
+},
+{
+"barId": "morfar-ginko",
+"price": 88,
+"cl": null,
+"hh": false,
+"note": "Pripps Blå",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/morfar-ginko"
+},
+{
+"barId": "lilla-wien",
+"price": 69,
+"cl": null,
+"hh": false,
+"note": "Falcon",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/lilla-wien-resturang-pub"
+},
+{
+"barId": "bistro-sud",
+"price": 85,
+"cl": null,
+"hh": false,
+"note": "TT Lager",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/bistro-sud"
+},
+{
+"barId": "half-way-inn",
+"price": 82,
+"cl": null,
+"hh": false,
+"note": "Norrlands Guld",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/half-way-inn"
+},
+{
+"barId": "oliver-twist",
+"price": 71,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/oliver-twist"
+},
+{
+"barId": "bar-kaja",
+"price": 82,
+"cl": null,
+"hh": false,
+"note": "Pils Fiction",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/bar-kaja"
+},
+{
+"barId": "soders-hjarta",
+"price": 82,
+"cl": null,
+"hh": false,
+"note": "Pripps Blå",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/soders-hjarta"
+},
+{
+"barId": "lion-bar-mariatorget",
+"price": 55,
+"cl": null,
+"hh": false,
+"note": "Gränges",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/lion-bar-mariatorget"
+},
+{
+"barId": "black-brown-inn",
+"price": 78,
+"cl": null,
+"hh": false,
+"note": "Litocel Permium",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/black-brown-inn"
+},
+{
+"barId": "dovas-hornsgatan",
+"price": 54,
+"cl": null,
+"hh": false,
+"note": "Dovas",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/dovas"
+},
+{
+"barId": "dovas-hornstull",
+"price": 45,
+"cl": null,
+"hh": false,
+"note": "Falcon",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/dovas-hornstull"
+},
+{
+"barId": "southside-pub",
+"price": 55,
+"cl": null,
+"hh": false,
+"note": "Fat21",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/southside-pub"
+},
+{
+"barId": "beern-play-hornstull",
+"price": 69,
+"cl": null,
+"hh": false,
+"note": "1664 Blanc",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/beer-n-play-hornstull"
+},
+{
+"barId": "olstugan-tullen",
+"price": 52,
+"cl": null,
+"hh": false,
+"note": "Norrlands Guld",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/olstugan-tullen-hornstull"
+},
+{
+"barId": "hornstulls-bodega",
+"price": 86,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/hornstulls-bodega"
+},
+{
+"barId": "barbro",
+"price": 85,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/bistro-barbro"
+},
+{
+"barId": "debaser-nova",
+"price": 80,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/debaser"
+},
+{
+"barId": "laika",
+"price": 72,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/hornhuset-laika"
+},
+{
+"barId": "the-old-brewer-hornstull",
+"price": 75,
+"cl": null,
+"hh": false,
+"note": "St Eriks Ljus",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/the-old-brewer-hornstull"
+},
+{
+"barId": "stage-bar-och-kok",
+"price": 59,
+"cl": null,
+"hh": false,
+"note": "Fat21",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/stage"
+},
+{
+"barId": "algen-bar",
+"price": 52,
+"cl": null,
+"hh": false,
+"note": "Gränges",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/algen-bar"
+},
+{
+"barId": "boulebar-tanto",
+"price": 79,
+"cl": null,
+"hh": false,
+"note": "Kronenburg 1664",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/boulebar-tanto"
+},
+{
+"barId": "zinkens-krog",
+"price": 56,
+"cl": null,
+"hh": false,
+"note": "Falcon",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/zinkens-krog"
+},
+{
+"barId": "krukan",
+"price": 59,
+"cl": null,
+"hh": false,
+"note": "Fat21",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/krukan"
+},
+{
+"barId": "amici-nostri",
+"price": 69,
+"cl": null,
+"hh": false,
+"note": "Norrlands Guld",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/amici-nostri"
+},
+{
+"barId": "snovit",
+"price": 60,
+"cl": null,
+"hh": false,
+"note": "Smålands",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/snovit-bar-restaurant"
+},
+{
+"barId": "brewdog-sodermalm",
+"price": 95,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/brewdog-sodermalm"
+},
+{
+"barId": "restaurang-polhem-soder",
+"price": 64,
+"cl": null,
+"hh": false,
+"note": "Norrlands Guld",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/resturang-polhem-soder"
+},
+{
+"barId": "hallen-sodermalm",
+"price": 59,
+"cl": null,
+"hh": false,
+"note": "Falcon",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/hallen-sodermalm"
+},
+{
+"barId": "indigo",
+"price": 76,
+"cl": null,
+"hh": false,
+"note": "St Eriks Lager",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/indigo"
+},
+{
+"barId": "old-beefeater-inn",
+"price": 70,
+"cl": null,
+"hh": false,
+"note": "Samson",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/old-beefeater-inn"
+},
+{
+"barId": "hirschenkeller",
+"price": 59,
+"cl": null,
+"hh": false,
+"note": "Norrlands Guld",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/hirschenkeller-medborgarplatsen"
+},
+{
+"barId": "olverket",
+"price": 39,
+"cl": null,
+"hh": false,
+"note": "Fat21",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/olverket"
+},
+{
+"barId": "holidays-american-bar",
+"price": 49,
+"cl": null,
+"hh": false,
+"note": "Fat21",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/holidays-american-bar"
+},
+{
+"barId": "garlic-shots",
+"price": 69,
+"cl": null,
+"hh": false,
+"note": "Arboga",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/garlic-shots"
+},
+{
+"barId": "charles-dickens",
+"price": 69,
+"cl": null,
+"hh": false,
+"note": "Falcon",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/charles-dickens"
+},
+{
+"barId": "carmen",
+"price": 49,
+"cl": null,
+"hh": false,
+"note": "Falcon",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/carmen"
+},
+{
+"barId": "soderkallaren",
+"price": 49,
+"cl": null,
+"hh": false,
+"note": "Gränges",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/soderkallaren"
+},
+{
+"barId": "bar-agrikultur",
+"price": 65,
+"cl": null,
+"hh": false,
+"note": "Melleruds",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/bar-agrikultur"
+},
+{
+"barId": "nytorget-6",
+"price": 81,
+"cl": null,
+"hh": false,
+"note": "Carlsberg",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/restaurang-nytorget-6"
+},
+{
+"barId": "urban-deli",
+"price": 75,
+"cl": null,
+"hh": false,
+"note": "S:t Eriks Lager",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/urban-deli-nytorget"
+},
+{
+"barId": "restaurang-retro-sofo",
+"price": 54,
+"cl": null,
+"hh": false,
+"note": "Gränges",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/retro-sportbar-restaurang-sofo"
+},
+{
+"barId": "mikkeller-stockholm",
+"price": 65,
+"cl": null,
+"hh": false,
+"note": "Kærlighed",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/mikkeller-soder"
+},
+{
+"barId": "pinocchio-kok-och-bar",
+"price": 49,
+"cl": null,
+"hh": false,
+"note": "Fat21",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/pinocchio-kok-och-bar"
+},
+{
+"barId": "baras-backe",
+"price": 55,
+"cl": null,
+"hh": false,
+"note": "Norrlands Guld",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/baras-backe"
+},
+{
+"barId": "babylon",
+"price": 79,
+"cl": null,
+"hh": false,
+"note": "Pripps blå",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/babylon"
+},
+{
+"barId": "fotografiska",
+"price": 85,
+"cl": null,
+"hh": false,
+"note": "Brooklyn Lager",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/fotografiska"
+},
+{
+"barId": "tradgarden",
+"price": 85,
+"cl": null,
+"hh": false,
+"note": "Norrlands Ljus",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/tradgarden"
+},
+{
+"barId": "wirstroms-pub",
+"price": 65,
+"cl": null,
+"hh": false,
+"note": "TT Three Towns",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/wirstroms-pub"
+},
+{
+"barId": "stampen",
+"price": 82,
+"cl": null,
+"hh": false,
+"note": "Pripps Blå",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/stampen"
+},
+{
+"barId": "the-liffey",
+"price": 85,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/the-liffey"
+},
+{
+"barId": "sjatte-tunnan",
+"price": 79,
+"cl": null,
+"hh": false,
+"note": "Norrlands Guld",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/sjatte-tunnan"
+},
+{
+"barId": "s-ta-clara-bierhaus",
+"price": 84,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/s-ta-clara-restaurant"
+},
+{
+"barId": "the-international-bar-stockholm-old-town",
+"price": 55,
+"cl": null,
+"hh": false,
+"note": "Carlsberg",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/international-bar-gamla-stan"
+},
+{
+"barId": "pharmarium",
+"price": 100,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/pharmarium-cocktail-bar"
+},
+{
+"barId": "aifur",
+"price": 86,
+"cl": null,
+"hh": false,
+"note": "Aifurs aifur",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/aifur-krog-bar"
+},
+{
+"barId": "corner-bar",
+"price": 85,
+"cl": null,
+"hh": false,
+"note": "S:t Eriks Lager",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/corner-bar-gamla-stan"
+},
+{
+"barId": "engelen",
+"price": 78,
+"cl": null,
+"hh": false,
+"note": "Gränges",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/engelen"
+},
+{
+"barId": "the-temple-bar",
+"price": 82,
+"cl": null,
+"hh": false,
+"note": "Gränges",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/the-temple-bar"
+},
+{
+"barId": "movitz-pub-restaurang",
+"price": 59,
+"cl": null,
+"hh": false,
+"note": "Norrlands Guld",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/movitz-pub-restaurang"
+},
+{
+"barId": "zum-franziskaner",
+"price": 88,
+"cl": null,
+"hh": false,
+"note": "Landsort Lager",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/zum-franziskaner"
+},
+{
+"barId": "skeppsbar",
+"price": 79,
+"cl": null,
+"hh": false,
+"note": "Fat21",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/skeppsbar-gamla-stan"
+},
+{
+"barId": "roda-huset",
+"price": 90,
+"cl": null,
+"hh": false,
+"note": "Melleruds",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/roda-huset"
+},
+{
+"barId": "tak",
+"price": 84,
+"cl": null,
+"hh": false,
+"note": "Pripps Blå",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/tak-bar-terass"
+},
+{
+"barId": "stockholm-under-stjarnorna",
+"price": 92,
+"cl": null,
+"hh": false,
+"note": "Carlsberg Export",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/stockholm-under-stjarnorna"
+},
+{
+"barId": "berns",
+"price": 89,
+"cl": null,
+"hh": false,
+"note": "Gott",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/berns"
+},
+{
+"barId": "cafe-opera",
+"price": 99,
+"cl": null,
+"hh": false,
+"note": "Heineken",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/cafe-opera"
+},
+{
+"barId": "harry-b-james",
+"price": 74,
+"cl": null,
+"hh": false,
+"note": "Norrlands Guld",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/harry-b-james"
+},
+{
+"barId": "bar-nordic",
+"price": 95,
+"cl": null,
+"hh": false,
+"note": "L som i lager",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/bar-nordic"
+},
+{
+"barId": "map-petite-maison",
+"price": 80,
+"cl": null,
+"hh": false,
+"note": "Melleruds Pilsner",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/map-petite-maison"
+},
+{
+"barId": "the-flying-dog",
+"price": 89,
+"cl": null,
+"hh": false,
+"note": "Hofbräu",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/the-flying-dog"
+},
+{
+"barId": "belgobaren",
+"price": 97,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/belgobaren"
+},
+{
+"barId": "german-beer-hall-gallerian",
+"price": 59,
+"cl": null,
+"hh": false,
+"note": "GBH Prost",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/german-beer-hall-gallerian"
+},
+{
+"barId": "wirstroms-pub-city",
+"price": 72,
+"cl": null,
+"hh": false,
+"note": "St Eriks Lager",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/wirstroms-pub-city"
+},
+{
+"barId": "the-auld-dub",
+"price": 75,
+"cl": null,
+"hh": false,
+"note": "Fat21",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/the-auld-dub"
+},
+{
+"barId": "kapten-jack",
+"price": 82,
+"cl": null,
+"hh": false,
+"note": "Pripps Blå",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/kapten-jack"
+},
+{
+"barId": "kura-stockholm",
+"price": 65,
+"cl": null,
+"hh": false,
+"note": "Singha",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/kura"
+},
+{
+"barId": "the-international-bar-drottninggatan",
+"price": 55,
+"cl": null,
+"hh": false,
+"note": "Carlsberg Export",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/international-bar-drottninggatan"
+},
+{
+"barId": "international-bar",
+"price": 55,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/the-international-bar"
+},
+{
+"barId": "hard-rock-cafe-stockholm",
+"price": 76,
+"cl": null,
+"hh": false,
+"note": "Heineken",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/hard-rock-cafe-centralen"
+},
+{
+"barId": "riche",
+"price": 93,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/riche"
+},
+{
+"barId": "sturecompagniet",
+"price": 88,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/sturecompagniet"
+},
+{
+"barId": "spy-bar",
+"price": 88,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/spy-bar"
+},
+{
+"barId": "the-bull-and-bear-inn",
+"price": 78,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/the-bull-and-bear-inn"
+},
+{
+"barId": "st-andrews-inn",
+"price": 75,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/st-andrews-inn"
+},
+{
+"barId": "tilt-bar",
+"price": 90,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/tilt-bar"
+},
+{
+"barId": "the-soap-bar",
+"price": 86,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/soap-bar"
+},
+{
+"barId": "tudor-arms",
+"price": 92,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/tudor-arms-pub-and-restaurant"
+},
+{
+"barId": "the-londoner",
+"price": 75,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/the-londoner"
+},
+{
+"barId": "charles-rooftop",
+"price": 92,
+"cl": null,
+"hh": false,
+"note": "Mariestad",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/bar-charles"
+},
+{
+"barId": "tennstopet",
+"price": 90,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/tennstopet-restaurang-bar-pub"
+},
+{
+"barId": "the-bishops-arms-odengatan",
+"price": 79,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/the-bishops-arms-odengatan-stockholm"
+},
+{
+"barId": "the-flying-horse",
+"price": 64,
+"cl": null,
+"hh": false,
+"note": "Falcon",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/the-flying-horse"
+},
+{
+"barId": "bryggeriet-sportbar",
+"price": 64,
+"cl": null,
+"hh": false,
+"note": "Falcon",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/bryggeriet-sportbar-restaurang"
+},
+{
+"barId": "the-doors",
+"price": 89,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/the-doors"
+},
+{
+"barId": "man-in-the-moon",
+"price": 98,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/man-in-the-moon"
+},
+{
+"barId": "bierhaus",
+"price": 98,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/bierhaus"
+},
+{
+"barId": "savant-bar",
+"price": 65,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/savant-bar"
+},
+{
+"barId": "the-churchill-arms",
+"price": 82,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/churchill-arms-stockholm"
+},
+{
+"barId": "lundberg-pub-restaurang",
+"price": 75,
+"cl": null,
+"hh": false,
+"note": "Norrlands Guld",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/lundberg-pub-restaurang"
+},
+{
+"barId": "pub-anchor",
+"price": 72,
+"cl": null,
+"hh": false,
+"note": "Falcon",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/pub-anchor"
+},
+{
+"barId": "lion-bar-sveavagen",
+"price": 49,
+"cl": null,
+"hh": false,
+"note": "Gränges",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/lion-bar-sveavagen"
+},
+{
+"barId": "retro-bar-restaurant",
+"price": 56,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/retro-bar-restaurant-vasastan"
+},
+{
+"barId": "the-old-brewer-vasastan",
+"price": 75,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/the-old-brewer-vasastan"
+},
+{
+"barId": "lion-bar-vasastan",
+"price": 59,
+"cl": null,
+"hh": false,
+"note": "Norrlands Guld",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/lion-bar-roslagsgatan"
+},
+{
+"barId": "television-brewing-co",
+"price": 99,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/television-brewing-co-bar-och-taproom"
+},
+{
+"barId": "pub-stringfellows",
+"price": 85,
+"cl": null,
+"hh": false,
+"note": "Budvars",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/pub-stringfellows"
+},
+{
+"barId": "hilma",
+"price": 72,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/hilma"
+},
+{
+"barId": "malarpaviljongen",
+"price": 84,
+"cl": null,
+"hh": false,
+"note": "Carlsberg Hof",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/malarpaviljongen"
+},
+{
+"barId": "orangeriet",
+"price": 89,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/orangeriet"
+},
+{
+"barId": "boulebar-ralambshov",
+"price": 79,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/boulebar-ralambshov"
+},
+{
+"barId": "bar-08",
+"price": 40,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/bar-08"
+},
+{
+"barId": "lowenbrau",
+"price": 58,
+"cl": null,
+"hh": false,
+"note": "Norrlands Guld",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/restaurang-lowenbrau"
+},
+{
+"barId": "niva-22",
+"price": 25,
+"cl": null,
+"hh": false,
+"note": "Stella Artois · ovanligt lågt, kontrollera på plats",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/niva-22"
+},
+{
+"barId": "the-ship",
+"price": 59,
+"cl": null,
+"hh": false,
+"note": "Falcon",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/the-ship-sportbar-restaurang-i-stockholm"
+},
+{
+"barId": "flying-scotsman-inn",
+"price": 75,
+"cl": null,
+"hh": false,
+"note": "Gränges",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/flying-scotsman-inn"
+},
+{
+"barId": "mackinlays-inn",
+"price": 78,
+"cl": null,
+"hh": false,
+"note": "S:t Eriks Lager",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/mackinlays-inn"
+},
+{
+"barId": "eker",
+"price": 76,
+"cl": null,
+"hh": false,
+"note": "Bitburger",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/eker-bar"
+},
+{
+"barId": "old-george-inn",
+"price": 70,
+"cl": null,
+"hh": false,
+"note": "Fat21",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/old-george-inn"
+},
+{
+"barId": "lemon-bar",
+"price": 78,
+"cl": null,
+"hh": false,
+"note": "Tuborg Classic",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/lemon-bar"
+},
+{
+"barId": "the-international-bar-kungsholmen",
+"price": 55,
+"cl": null,
+"hh": false,
+"note": "Carlsberg",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/international-bar-kungsholmen"
+},
+{
+"barId": "strandbaren",
+"price": 65,
+"cl": null,
+"hh": false,
+"note": "Norrlands Guld",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/strandbaren"
+},
+{
+"barId": "olstugan-gullmarsplan",
+"price": 59,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/olstugan-gullmarsplan"
+},
+{
+"barId": "omnipollos-kyrka",
+"price": 88,
+"cl": null,
+"hh": false,
+"note": "Isac Pilsner",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/omnipollos-kyrka"
+},
+{
+"barId": "lion-bar-arenastaden",
+"price": 49,
+"cl": null,
+"hh": false,
+"note": "Grängesberg",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/lion-bar-arenastaden"
+},
+{
+"barId": "bleck",
+"price": 82,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/bleck"
+},
+{
+"barId": "la-neta-soder",
+"price": 79,
+"cl": null,
+"hh": false,
+"note": "Pistonhead Lager",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/la-neta-stockholm"
+},
+{
+"barId": "la-neta",
+"price": 79,
+"cl": null,
+"hh": false,
+"note": "Pistonhead Lager",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/la-neta"
+},
+{
+"barId": "racamaca",
+"price": 80,
+"cl": null,
+"hh": false,
+"note": "S:t Eriks Lager",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/racamaca"
+},
+{
+"barId": "meno-male",
+"price": 68,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/meno-male-mariatorget"
+},
+{
+"barId": "pastis",
+"price": 85,
+"cl": null,
+"hh": false,
+"note": "Stella Artois",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/pastis"
+},
+{
+"barId": "vapiano",
+"price": 59,
+"cl": null,
+"hh": false,
+"note": "Carlsberg Export",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/vapiano-gamla-stan"
+},
+{
+"barId": "texas-longhorn",
+"price": 74,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/texas-longhorn"
+},
+{
+"barId": "kommendoren",
+"price": 84,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/kommendoren-restaurang-bar"
+},
+{
+"barId": "restaurant-artilleriet",
+"price": 82,
+"cl": null,
+"hh": false,
+"note": "Bryggmästaren",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/restaurang-artilleriet"
+},
+{
+"barId": "schmaltz-bar-and-delicatessen",
+"price": 72,
+"cl": null,
+"hh": false,
+"note": "",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/schmaltz-bar-delicatessen"
+},
+{
+"barId": "ag",
+"price": 115,
+"cl": null,
+"hh": false,
+"note": "Jämtlands Bärnsten",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/restaurang-ag"
+},
+{
+"barId": "nem-nem-quan",
+"price": 78,
+"cl": null,
+"hh": false,
+"note": "Falkon Export",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/nem-nem-quan"
+},
+{
+"barId": "the-secret-garden",
+"price": 80,
+"cl": null,
+"hh": false,
+"note": "Gränges",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/the-secret-garden"
+},
+{
+"barId": "kyoto",
+"price": 85,
+"cl": null,
+"hh": false,
+"note": "Norrlands Guld",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/kyoto"
+},
+{
+"barId": "haket-bar-karaoke",
+"price": 59,
+"cl": null,
+"hh": false,
+"note": "Carlsberg",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/haket-sportbar-karaoke"
+},
+{
+"barId": "la-olita",
+"price": 85,
+"cl": null,
+"hh": false,
+"note": "Modelo Especial",
+"sourceDate": null,
+"readAt": "2026-12-30",
+"url": "https://vadkostarolen.se/bar/la-olita"
+}
+]
