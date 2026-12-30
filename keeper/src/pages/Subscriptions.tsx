@@ -88,7 +88,7 @@ function CostMap({ subs }: { subs: Subscription[] }) {
         const { x, y, w, h } = boxes[i]
         const label = `${t.name}, ${formatMoney(t.cost, currency)} a month`
         const inside = <span><t.icon size={18} /><b>{t.name}</b><small>{formatMoney(t.cost, currency)}</small></span>
-        const style = { left: `${x / 1.6}%`, top: `${y}%`, width: `${w / 1.6}%`, height: `${h}%`, '--share': `${14 + (t.cost / tiles[0].cost) * 34}%` } as CSSProperties
+        const style = { left: `${x / 1.6}%`, top: `${y}%`, width: `${w / 1.6}%`, height: `${h}%`, '--share': `${14 + (t.cost / tiles[0].cost) * 30}%` } as CSSProperties
         return t.to ? <Link key={t.key} to={t.to} aria-label={label} title={label} style={style}>{inside}</Link>
           : <div key={t.key} role="img" aria-label={label} title={label} style={style}>{inside}</div>
       })}</div>

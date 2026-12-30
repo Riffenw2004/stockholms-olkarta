@@ -1,21 +1,25 @@
-/* KEEPER. One accent (patina) means "safe". Amber and coral only ever mean time is running out. */
+/* KEEPER. One accent means "safe". Amber and coral only ever mean time is running out. */
 :root {
-  --bg: #121315; --surface: #1a1c1f; --raised: #24272b; --line: #ffffff14; --line-strong: #ffffff26;
-  --ink: #f5f5f3; --dim: #a7aaae; --faint: #83878c;
-  --accent: #8cc7b5; --on-accent: #10201b; --warn: #e6b765; --danger: #f0917f;
-  --calm-bg: #8cc7b51c; --warn-bg: #e6b7651a; --danger-bg: #f0917f1c;
-  --primary: #f5f5f3; --on-primary: #121315;
+  --line: #ffffff14; --line-strong: #ffffff26; --warn: #f0be62; --danger: #ff9186;
+  --calm-bg: color-mix(in srgb, var(--accent) 12%, transparent); --warn-bg: #f0be621a; --danger-bg: #ff91861c;
+  --primary: var(--ink); --on-primary: var(--bg);
   --r: 18px; --r-s: 12px; --tab: 78px;
   color-scheme: dark;
 }
 :root[data-look='light'] {
-  --bg: #f4f4f2; --surface: #fff; --raised: #ecece8; --line: #00000014; --line-strong: #0000002e;
-  --ink: #17181a; --dim: #56595d; --faint: #6c7074;
-  --accent: #2d7362; --on-accent: #fff; --warn: #8a5b08; --danger: #b43c28;
-  --calm-bg: #2d736214; --warn-bg: #c98a1a1f; --danger-bg: #b43c2814;
-  --primary: #17181a; --on-primary: #fff;
+  --line: #00000014; --line-strong: #0000002e; --warn: #845606; --danger: #b43c28;
+  --warn-bg: #c98a1a1f; --danger-bg: #b43c2814;
   color-scheme: light;
 }
+/* Palettes, chosen in Settings. Midnight is the default. */
+:root { --bg: #090c13; --surface: #111622; --raised: #1c2333; --ink: #f2f5fb; --dim: #a5aec0; --faint: #8490a5; --accent: #7ab5ff; --on-accent: #06182e; }
+:root[data-look='light'] { --bg: #f1f4f9; --surface: #ffffff; --raised: #e5eaf3; --ink: #10151f; --dim: #4d586a; --faint: #5f6a7d; --accent: #1d5bcb; --on-accent: #ffffff; }
+:root[data-palette='violet'] { --bg: #0d0a14; --surface: #171321; --raised: #251f34; --ink: #f6f3fc; --dim: #b1a9c2; --faint: #9087a4; --accent: #b99dff; --on-accent: #1c0f3d; }
+:root[data-palette='violet'][data-look='light'] { --bg: #f5f3fa; --surface: #ffffff; --raised: #e9e5f3; --ink: #17121f; --dim: #595167; --faint: #6a6179; --accent: #6a3ed3; --on-accent: #ffffff; }
+:root[data-palette='volt'] { --bg: #090a08; --surface: #131511; --raised: #21241c; --ink: #f5f7f0; --dim: #abb0a2; --faint: #878d7d; --accent: #c4f04c; --on-accent: #172200; }
+:root[data-palette='volt'][data-look='light'] { --bg: #f3f5ee; --surface: #ffffff; --raised: #e6eadc; --ink: #14170f; --dim: #525847; --faint: #626956; --accent: #496900; --on-accent: #ffffff; }
+:root[data-palette='patina'] { --bg: #121315; --surface: #1a1c1f; --raised: #24272b; --ink: #f5f5f3; --dim: #a7aaae; --faint: #83878c; --accent: #8cc7b5; --on-accent: #10201b; }
+:root[data-palette='patina'][data-look='light'] { --bg: #f4f4f2; --surface: #ffffff; --raised: #ecece8; --ink: #17181a; --dim: #56595d; --faint: #63676b; --accent: #2d7362; --on-accent: #ffffff; }
 * { box-sizing: border-box; min-width: 0; }
 html { background: var(--bg); -webkit-text-size-adjust: 100%; }
 body { margin: 0; color: var(--ink); background: var(--bg); font: 16px/1.5 'Geist Variable', system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
@@ -248,6 +252,10 @@ div.summary { display: flex; align-items: center; justify-content: space-between
 @media (max-width: 899px) { .shell:has(.actions.sticky) { --tab: 0px; } .shell:has(.actions.sticky) .dock { display: none; } }
 @media (max-width: 350px) { .tabbar span { display: none; } }
 @media (max-width: 899px) { .stacked .page-head h1 { order: 1; flex: 1 0 100%; } .stacked .page-actions { margin-left: auto; } }
+
+/* Palette picker */
+.palettes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; } .palettes button { display: grid; justify-items: center; gap: 7px; padding: 10px 2px 8px; border-radius: 16px; font-size: 13px; color: var(--dim); }
+.palettes i { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line-strong); background: linear-gradient(135deg, var(--a) 50%, var(--b) 50%); } .palettes [aria-pressed='true'] { background: var(--raised); color: var(--ink); font-weight: 560; } .palettes [aria-pressed='true'] i { box-shadow: 0 0 0 2px var(--raised), 0 0 0 4px var(--ink); }
 
 @media (hover: hover) { .row:hover, .ledger a:hover { background: color-mix(in srgb, var(--raised) 45%, transparent); } .btn.quiet:hover, .quick-actions a:hover { background: color-mix(in srgb, var(--raised) 80%, var(--ink) 8%); } .icon-btn:hover { color: var(--ink); } }
 @media (min-width: 560px) { .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } .group.cols > *, .cols > * { align-self: start; } .actions.sticky .primary { flex: none; }

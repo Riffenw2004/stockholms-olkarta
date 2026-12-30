@@ -1,11 +1,11 @@
 import { LogOut } from 'lucide-react'
-import { useState } from 'react'
+import { useState, type CSSProperties } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { AppError } from '../lib/errors.ts'
 import { CURRENCIES } from '../lib/form.ts'
 import { callFunction } from '../lib/liveRepo.ts'
 import { supabase } from '../lib/supabase.ts'
-import { getTheme, setTheme, type Theme } from '../lib/theme.ts'
+import { getPalette, getTheme, PALETTES, setPalette, setTheme, type Theme } from '../lib/theme.ts'
 import { useArchive } from '../state/archive.tsx'
 import { useSession } from '../state/session.tsx'
 import { Button, Chips, Page, PasswordField, Section, SelectField, Sheet, TextField, useBusy, useToast } from '../ui/kit.tsx'
@@ -20,6 +20,7 @@ export function Settings() {
   const { busy, run } = useBusy()
   const [name, setName] = useState(profile.display_name)
   const [theme, setLook] = useState(getTheme)
+  const [palette, setColors] = useState(getPalette)
   const [sheet, setSheet] = useState<'password' | 'delete' | null>(null)
   const change = (patch: Parameters<typeof saveProfile>[0]) => run(async () => { await saveProfile(patch); toast('Saved') })
   const days = (values: number[], current: number) =>
@@ -38,7 +39,12 @@ export function Settings() {
         </form>
       </Section>
       <Section title="Appearance">
-        <div className="card group"><Chips<Theme> label="Appearance" value={theme} onChange={(t) => { setLook(t); setTheme(t) }}
+        <div className="card group">
+          <div className="palettes" role="group" aria-label="Colors">{PALETTES.map((p) => (
+            <button type="button" key={p.value} aria-pressed={p.value === palette} onClick={() => { setColors(p.value); setPalette(p.value) }}>
+              <i style={{ '--a': p.accent, '--b': p.base } as CSSProperties} />{p.label}</button>
+          ))}</div>
+          <Chips<Theme> label="Appearance" value={theme} onChange={(t) => { setLook(t); setTheme(t) }}
           options={[{ value: 'dark', label: 'Dark' }, { value: 'light', label: 'Light' }, { value: 'system', label: 'Match device' }]} /></div>
       </Section>
       <Section title="Remind me">
