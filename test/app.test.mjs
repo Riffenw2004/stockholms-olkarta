@@ -39,3 +39,16 @@ test('API: spara, ersätta, validera, begränsa', async t => {
   assert.equal((await post({ barId: 'pelikan', kind: 'price', price: 80 })).status, 429);
   assert.equal((await fetch(base + '/..%2fserver%2fserver.mjs')).status, 404); assert.equal((await fetch(base + '/%')).status, 400);
 });
+
+test('ägarens godkännande: rätt konto och rubrik krävs, senaste beslutet vinner', async () => {
+  const { parseIssues, issueTitle } = await import('../public/js/store.js');
+  const { resolvePrice } = await import('../public/js/pricing.js');
+  const i = (title, login, at, state = 'open') => ({ title, state, user: { login }, created_at: at });
+  const r = { barId: 'carmen', price: 52, cl: 40, hh: false, kind: 'price' }, now = Date.parse('2027-01-03');
+  const a = parseIssues([i(issueTitle(r), 'Agaren', '2027-01-02T00:00:00Z'), i('Ölpris: carmen 45 kr', 'agaren', '2027-01-01T00:00:00Z'), i('Ölpris: carmen 15 kr', 'troll', '2027-01-03T00:00:00Z'), i('Ölpris: akkurat 20 kr', 'agaren', '2027-01-01T00:00:00Z', 'closed'), i('Annat', 'agaren', '2027-01-01T00:00:00Z')], 'agaren');
+  assert.equal(a.length, 1); assert.equal(a[0].price, 52); assert.equal(a[0].cl, 40);
+  const ext = [{ barId: 'carmen', price: 49, cl: null, readAt: '2026-12-30' }];
+  assert.equal(resolvePrice(ext, a, now).status, 'approved'); assert.equal(resolvePrice(ext, a, now).price, 52);
+  const d = parseIssues([i(issueTitle({ ...r, price: 49, cl: null, kind: 'dispute' }), 'agaren', '2027-01-02T00:00:00Z')], 'agaren');
+  assert.equal(resolvePrice(ext, d, now), null);
+});

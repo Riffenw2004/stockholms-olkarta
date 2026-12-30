@@ -17,7 +17,8 @@
   "sourceId": "6d1c59d5-7c6f-4c11-b59c-b80629cff5a2",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-09",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "akkurat",
@@ -37,7 +38,8 @@
   "sourceId": "e07ba47e-bcd5-4e0c-8bae-551dced0fd3c",
   "sourceDate": "2026-11-23",
   "hoursDate": "2025-12-10",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "omnipollos-hatt",
@@ -57,7 +59,8 @@
   "sourceId": "f0d919a5-fdab-4a0d-a42a-3ef6c310356c",
   "sourceDate": "2026-12-07",
   "hoursDate": "2026-10-17",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "omnipollos-flora",
@@ -77,7 +80,8 @@
   "sourceId": "92dbcef8-c5b9-481a-b052-56b1fd15de73",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "omnipollos-horna",
@@ -97,7 +101,8 @@
   "sourceId": "015215b7-aa1e-445a-8302-4a638c3a1595",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "kvarnen",
@@ -117,7 +122,8 @@
   "sourceId": "9f787b79-e89c-4ba1-8e19-4540f835335f",
   "sourceDate": "2026-11-23",
   "hoursDate": "2025-12-12",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "pelikan",
@@ -137,7 +143,8 @@
   "sourceId": "e79ff8bd-3e98-4ccf-b933-bd12ae4d2fa4",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-12",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "snaps-bar-bistro",
@@ -157,7 +164,8 @@
   "sourceId": "5fa810b1-9ac0-4a68-a204-d92d8d6f7b3b",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-11",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "sodra-teatern",
@@ -177,7 +185,11 @@
   "sourceId": "3400bc53-3eb1-494f-9bd6-48ed31aa66b5",
   "sourceDate": "2026-11-02",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": {
+   "text": "23 år på nattklubben, 21 år med gästlista. Konserter från 13 år.",
+   "url": "https://sodrateatern.com/uploads/sites/2/2025/05/Entrepolicy2025-2.pdf"
+  }
  },
  {
   "id": "mosebacketerrassen",
@@ -197,7 +209,8 @@
   "sourceId": "d7a0f3b2-8817-4775-a87d-f818d2f94aa5",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "champagnebaren",
@@ -217,7 +230,8 @@
   "sourceId": "5d58121f-6271-498d-b72a-8ad9850cc852",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "gondolen",
@@ -237,7 +251,8 @@
   "sourceId": "e32f615c-d3dc-48b6-a87f-cfdc96c458b8",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "eriks-vinbar",
@@ -257,7 +272,8 @@
   "sourceId": "216df7e0-1b95-4976-8538-b4f9a20c8b67",
   "sourceDate": "2025-05-20",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "marie-laveau",
@@ -277,7 +293,8 @@
   "sourceId": "8d1b7975-48c9-4004-a7a5-2496cffb3c8d",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "haktet",
@@ -297,7 +314,8 @@
   "sourceId": "3bd4a7d4-e151-4a75-a394-9e97f584adca",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-10",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "folkbaren",
@@ -317,7 +335,8 @@
   "sourceId": "e7366a21-c67b-4036-8142-846207cdc8d3",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "vanster",
@@ -337,7 +356,8 @@
   "sourceId": "8c3c5b8c-0218-4512-a56b-117ab5d691c2",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "paradiso",
@@ -357,7 +377,8 @@
   "sourceId": "5597725c-e106-4f46-bf4e-82cda4e31638",
   "sourceDate": "2026-10-12",
   "hoursDate": "2025-12-12",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "morfar-ginko",
@@ -377,7 +398,8 @@
   "sourceId": "48dc6c89-07a2-4a46-8dba-00d3ce27d9a9",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-12",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "lilla-wien",
@@ -397,7 +419,8 @@
   "sourceId": "5ffc3571-6367-4df0-8e56-1dcede0c792c",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "bistro-sud",
@@ -417,7 +440,8 @@
   "sourceId": "a7a535a4-337a-4616-a1ee-c56f96e5ac2d",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-12",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "half-way-inn",
@@ -437,7 +461,8 @@
   "sourceId": "bfc1af76-8e93-4719-9656-3e0122bb9e0c",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "dryck-vinbar",
@@ -457,7 +482,8 @@
   "sourceId": "2f090187-48f3-45bf-b166-7e26e5db78e6",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-12",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "oliver-twist",
@@ -477,7 +503,8 @@
   "sourceId": "8ca32f9c-f8a6-49a1-838f-afd67914bd02",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-12",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "bar-kaja",
@@ -497,7 +524,8 @@
   "sourceId": "cd477d4d-e352-4fae-86a4-96a7888ad912",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-12",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-bishops-arms-bellmansgatan",
@@ -517,7 +545,8 @@
   "sourceId": "7374e621-53c5-4c61-85a9-da19f1b51c86",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-12",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "soders-hjarta",
@@ -537,7 +566,8 @@
   "sourceId": "15e59517-05d1-4d28-b22a-28357ad5ec99",
   "sourceDate": "2026-12-07",
   "hoursDate": "2026-07-07",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "herno-gin-bar",
@@ -557,7 +587,8 @@
   "sourceId": "5045328c-164d-4858-93eb-d03901f8d33a",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "lion-bar-mariatorget",
@@ -577,7 +608,8 @@
   "sourceId": "6e1eff4c-1353-437a-96ae-c526e677542b",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "pitchers",
@@ -597,7 +629,8 @@
   "sourceId": "d2fa68b7-530b-4d9c-9441-43dc3aba41cf",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-10",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "king-kong",
@@ -617,7 +650,8 @@
   "sourceId": "278be64a-5eb0-4955-b179-6e515a3cbd9a",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "side-track",
@@ -637,7 +671,11 @@
   "sourceId": "e4c1ed2f-9dfa-4cad-8b51-8549a97f0ed0",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-12",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": {
+   "text": "18 år",
+   "url": "https://orebrofronten.se/ekonomi/gay-bar-stockholm-guide/"
+  }
  },
  {
   "id": "black-brown-inn",
@@ -657,7 +695,8 @@
   "sourceId": "182e2551-29dc-465e-a57a-8f9ad508ff3e",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-10",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "dovas-hornsgatan",
@@ -677,7 +716,8 @@
   "sourceId": "d6ed0220-9c0a-4706-926a-d661d1683f6d",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "dovas-fridhemsplan",
@@ -697,7 +737,8 @@
   "sourceId": "0bfc04a8-8f00-47e6-bb8c-6f6a21a2fcaa",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "dovas-hornstull",
@@ -717,7 +758,8 @@
   "sourceId": "e58628c8-75f9-49bd-8b63-939a95fae3f5",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "molly-malone-s-sodermalm",
@@ -737,7 +779,8 @@
   "sourceId": "2c93f113-104e-4d1a-9b71-bbaba7411030",
   "sourceDate": "2026-12-10",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "southside-pub",
@@ -757,7 +800,8 @@
   "sourceId": "fa0a4d94-824e-4519-9da3-a5db7cc867b0",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-09",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "beern-play-hornstull",
@@ -777,7 +821,8 @@
   "sourceId": "e2e916ad-ded6-41f4-95c8-607a65041e21",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "folk-friends",
@@ -797,7 +842,8 @@
   "sourceId": "1a4c2de4-9e2c-4bbc-887f-177a72221532",
   "sourceDate": "2025-09-03",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "olstugan-tullen",
@@ -817,7 +863,8 @@
   "sourceId": "985110e8-da7d-42ce-bd71-efe9eba02307",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-09",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "olkafeet",
@@ -837,7 +884,8 @@
   "sourceId": "44bf2479-429c-4f1d-9a90-9884e0d3e6d0",
   "sourceDate": "2026-11-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "hornstulls-bodega",
@@ -857,7 +905,8 @@
   "sourceId": "9d42143b-245a-45a9-a76b-44f91889be44",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "barbro",
@@ -877,7 +926,8 @@
   "sourceId": "af1a980f-073b-436b-a838-d6edb2d2f010",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-09",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "debaser-nova",
@@ -897,7 +947,11 @@
   "sourceId": "ec231d3c-7215-4c48-acc1-c285c4491c26",
   "sourceDate": "2026-11-14",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": {
+   "text": "18 år söndag–torsdag. 20 år fredag, lördag och dag före helgdag (18 år med förköpt biljett).",
+   "url": "https://www.debaser.se/faq"
+  }
  },
  {
   "id": "hornstull-beer-garden",
@@ -917,7 +971,8 @@
   "sourceId": "a6aef928-7744-4b5a-bf29-7d126e7c81ef",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "laika",
@@ -937,7 +992,8 @@
   "sourceId": "20221890-f6df-4753-a1d0-ca89ce8b0d95",
   "sourceDate": "2026-09-12",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "barrio",
@@ -957,7 +1013,8 @@
   "sourceId": "17476ad8-7284-44b6-b668-51244522df9f",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-blue-oyster-stockholm",
@@ -977,7 +1034,8 @@
   "sourceId": "5a756058-7b1c-45f4-89c5-bf4c822282eb",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-old-brewer-hornstull",
@@ -997,7 +1055,8 @@
   "sourceId": "faf50d29-0ac7-4899-b092-0f9fa7fcfb78",
   "sourceDate": "2026-11-23",
   "hoursDate": "2025-12-09",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "stage-bar-och-kok",
@@ -1017,7 +1076,8 @@
   "sourceId": "bcf4c732-5f34-4fa5-a2d0-1746820d4c3f",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "algen-bar",
@@ -1037,7 +1097,8 @@
   "sourceId": "c97a8067-cc2e-4a1a-9ce0-8317618b294a",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "pangpang-festaurang",
@@ -1057,7 +1118,8 @@
   "sourceId": "8fca3830-2d0a-4b72-b559-c06aae66f4bc",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "boulebar-tanto",
@@ -1077,7 +1139,8 @@
   "sourceId": "685c5450-6e40-4146-b2ba-30a245df0797",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "zinkens-krog",
@@ -1097,7 +1160,8 @@
   "sourceId": "c9664b3c-16fd-4684-aabe-83f751d44f83",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "krukan",
@@ -1117,7 +1181,8 @@
   "sourceId": "3105b974-7b3b-44eb-95cd-0c021375c226",
   "sourceDate": "2026-11-23",
   "hoursDate": "2025-12-12",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "bars-jarn",
@@ -1137,7 +1202,8 @@
   "sourceId": "e8418cbb-c6b6-4b37-ae75-1bab9422685d",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "far-son-ringvagen",
@@ -1157,7 +1223,8 @@
   "sourceId": "00be4546-a0da-45bf-8fe9-c5cdc7e6b2c4",
   "sourceDate": "2026-01-20",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "kingstown",
@@ -1177,7 +1244,8 @@
   "sourceId": "820ff79a-c398-4ed6-9398-c2d73ba073a1",
   "sourceDate": "2026-09-08",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "amici-nostri",
@@ -1197,7 +1265,8 @@
   "sourceId": "7aba65c6-759a-4191-a190-316b1a443bb5",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "snovit",
@@ -1217,7 +1286,8 @@
   "sourceId": "b9cca82b-0257-470b-94cc-5f8ced2605b0",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "brewdog-sodermalm",
@@ -1237,7 +1307,8 @@
   "sourceId": "680759e0-9823-4d5d-a100-faf98f51fb22",
   "sourceDate": "2024-01-16",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "restaurang-polhem-soder",
@@ -1257,7 +1328,8 @@
   "sourceId": "ccdb3785-f4c5-408a-ae89-d0bb17a87e6c",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "o-learys-skanstull",
@@ -1277,7 +1349,8 @@
   "sourceId": "f170d8b7-492a-40fc-801b-9e9adc142adb",
   "sourceDate": "2026-09-09",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "hallen-sodermalm",
@@ -1297,7 +1370,8 @@
   "sourceId": "9dd383ee-280b-446c-a34e-50a84e370318",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-11",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "indigo",
@@ -1317,7 +1391,8 @@
   "sourceId": "23daa0ba-02d6-4086-b861-a0766a715e59",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "bauer",
@@ -1337,7 +1412,8 @@
   "sourceId": "ec95b893-56f2-4b3a-82fa-ce14e72619a3",
   "sourceDate": "2025-05-20",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "old-beefeater-inn",
@@ -1357,7 +1433,8 @@
   "sourceId": "c54c43e5-9ca2-4e45-9626-f6a341563b40",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-11",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "stigbergets-fot",
@@ -1377,7 +1454,8 @@
   "sourceId": "a8a9b0a3-969b-4759-b3ff-6147e0d587a2",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-11",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "patricks-bar",
@@ -1397,7 +1475,8 @@
   "sourceId": "52e93523-7b5a-4e52-a170-6086a014f46c",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "hogbergs",
@@ -1417,7 +1496,8 @@
   "sourceId": "c18381da-fb49-4cfa-86ca-3acd18e7d5e1",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "hirschenkeller",
@@ -1437,7 +1517,8 @@
   "sourceId": "a2b30958-6b20-43ce-96a0-a0b65dd40c5f",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-11",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "olverket",
@@ -1457,7 +1538,8 @@
   "sourceId": "cc3d766d-caea-438b-a035-5cd348f54ddb",
   "sourceDate": "2026-10-27",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "karma-bar",
@@ -1477,7 +1559,8 @@
   "sourceId": "231a1437-7baa-4c02-9780-c2eeea02deac",
   "sourceDate": "2026-09-09",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "imperiet",
@@ -1497,7 +1580,8 @@
   "sourceId": "2f129e78-c3ec-45b8-b9d4-2761817e3504",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "holidays-american-bar",
@@ -1517,7 +1601,8 @@
   "sourceId": "eda7036d-aada-4e44-9fdd-009906c945cd",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-11",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "mest-bar-kok",
@@ -1537,7 +1622,8 @@
   "sourceId": "0c4fab0f-026b-45ce-981a-d464a421f0e6",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "riche-fenix",
@@ -1557,7 +1643,8 @@
   "sourceId": "78248fc4-e00d-4429-867b-be9a7e836c9e",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-11",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "garlic-shots",
@@ -1577,7 +1664,8 @@
   "sourceId": "56a9893b-1ddf-455c-bdf6-2acc27c68047",
   "sourceDate": "2026-11-23",
   "hoursDate": "2025-12-12",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "no-name-bar",
@@ -1597,7 +1685,8 @@
   "sourceId": "a92cbf1f-5095-47a4-ac87-da2dc348b7e9",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "big-ben-pub",
@@ -1617,7 +1706,8 @@
   "sourceId": "f6155b18-950c-49e4-9eac-7cfb209a532d",
   "sourceDate": "2026-12-10",
   "hoursDate": "2025-12-12",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "charles-dickens",
@@ -1637,7 +1727,8 @@
   "sourceId": "32fb11cc-dd0a-4a2c-8452-17d896dd815a",
   "sourceDate": "2026-12-07",
   "hoursDate": "2026-10-27",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-bishops-arms-folkungagatan",
@@ -1657,7 +1748,8 @@
   "sourceId": "35ed6c0b-ff4b-4fe9-a237-8ef4bbab9590",
   "sourceDate": "2024-10-13",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "retro",
@@ -1677,7 +1769,8 @@
   "sourceId": "897358e2-e875-4cab-9c77-8535135a432e",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "carmen",
@@ -1697,7 +1790,8 @@
   "sourceId": "5737ceeb-927b-407e-a6d7-c74a3a3ada65",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "soderkallaren",
@@ -1717,7 +1811,8 @@
   "sourceId": "21caaa75-51f1-483b-a542-72d45b745b40",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "pet-sounds-bar",
@@ -1737,7 +1832,8 @@
   "sourceId": "1c297558-10a2-48eb-8dc1-9c76c19b6104",
   "sourceDate": "2026-09-26",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "brannerian",
@@ -1757,7 +1853,8 @@
   "sourceId": "7de6f0a8-3008-4e39-bddf-b1be3b1a4030",
   "sourceDate": "2026-11-23",
   "hoursDate": "2025-12-13",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "folii",
@@ -1777,7 +1874,8 @@
   "sourceId": "ec18dd17-e1be-4922-8ea4-cce994f0d05b",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-13",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "bar-ninja",
@@ -1797,7 +1895,8 @@
   "sourceId": "6a1422b6-ceb1-4848-aefa-8d4667045552",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "katarina-olkafe",
@@ -1817,7 +1916,8 @@
   "sourceId": "5cee6d75-cfbc-494f-b2de-8eadf4ce7d8c",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "bara-enkelt",
@@ -1837,7 +1937,8 @@
   "sourceId": "f091c8c6-a224-4b3f-b53d-07a0336d8504",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-10",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "grannen",
@@ -1857,7 +1958,8 @@
   "sourceId": "a7b43daf-60c5-4f6a-acd5-d6cc23406d97",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "bar-agrikultur",
@@ -1877,7 +1979,8 @@
   "sourceId": "33c42501-ed8a-4957-bab3-ae773a014614",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-10",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "snotty-sound-bar",
@@ -1897,7 +2000,8 @@
   "sourceId": "da670a05-6ccf-4f18-84bf-b3176c57ee56",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "nytorget-6",
@@ -1917,7 +2021,8 @@
   "sourceId": "968055e1-f7de-4e77-8833-197d76da2a76",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-11",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "urban-deli",
@@ -1937,7 +2042,8 @@
   "sourceId": "fb8273b3-9aac-4480-a2a9-664f60dd9689",
   "sourceDate": "2026-11-23",
   "hoursDate": "2025-12-11",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "udda",
@@ -1957,7 +2063,8 @@
   "sourceId": "96ed6604-55c5-4913-ac58-e650c436e271",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-13",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "bonden-bar",
@@ -1977,7 +2084,8 @@
   "sourceId": "14352f93-7b67-4a4f-a5c3-75e47fd2ed3d",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "restaurang-retro-sofo",
@@ -1997,7 +2105,8 @@
   "sourceId": "f4fc0044-14f3-4581-82ce-8b9e85fd300a",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-11",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "lokes-bar",
@@ -2017,7 +2126,8 @@
   "sourceId": "609f6cb2-52af-4008-807a-dfe56e4c4e85",
   "sourceDate": "2025-05-20",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "nada",
@@ -2037,7 +2147,8 @@
   "sourceId": "d41dbc6a-bb8f-4a5f-8a2a-97a38ca156da",
   "sourceDate": "2026-09-09",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "mikkeller-stockholm",
@@ -2057,7 +2168,8 @@
   "sourceId": "ae1b080e-cd43-4525-afeb-a8bd0ad5b135",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-13",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "krogen-soldaten-svejk",
@@ -2077,7 +2189,8 @@
   "sourceId": "aaa9a381-2d8f-46e6-abf6-a36b825a8d31",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-12",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "pinocchio-kok-och-bar",
@@ -2097,7 +2210,8 @@
   "sourceId": "deab5cff-0468-482a-bbe1-822780fb72c3",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "lion-bar-sodermalm",
@@ -2117,7 +2231,8 @@
   "sourceId": "ee55106b-7e74-456c-b825-22309d1716d4",
   "sourceDate": "2026-05-14",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "baras-backe",
@@ -2137,7 +2252,8 @@
   "sourceId": "425cfbab-b6d9-4b89-a2fd-177f872af314",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-11",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "baras-imperium",
@@ -2157,7 +2273,8 @@
   "sourceId": "1465de5a-8fa9-476b-9853-588322299304",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-14",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "babylon",
@@ -2177,7 +2294,8 @@
   "sourceId": "badb508d-0f0a-42eb-89a7-87c51416ab40",
   "sourceDate": "2026-12-07",
   "hoursDate": "2026-04-04",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "fotografiska",
@@ -2197,7 +2315,8 @@
   "sourceId": "e15e3f51-2cbc-4ca7-9266-5a8fff016fbc",
   "sourceDate": "2026-11-02",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "huset-under-bron",
@@ -2217,7 +2336,8 @@
   "sourceId": "6ca9255b-4f5d-44ec-ac9f-099472b11339",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "tradgarden",
@@ -2237,7 +2357,11 @@
   "sourceId": "d956e293-eb1c-442c-9a07-230d3ea8743b",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": {
+   "text": "23 år rekommenderas, undantag med gästlista",
+   "url": "https://nightli.se/en/clubs/tradgarden"
+  }
  },
  {
   "id": "sjofartsterrassen",
@@ -2257,7 +2381,8 @@
   "sourceId": "ff2964d9-93b1-4657-a326-032fc9bce4aa",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "wirstroms-pub",
@@ -2277,7 +2402,8 @@
   "sourceId": "d2829f1e-e293-4486-96cd-2c4b3855ba84",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "stampen",
@@ -2297,7 +2423,11 @@
   "sourceId": "48f4379f-cdeb-4f3f-b837-3104d20070e0",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": {
+   "text": "18 år, vissa discokvällar 20 år",
+   "url": "https://www.stampen.se/"
+  }
  },
  {
   "id": "the-liffey",
@@ -2317,7 +2447,8 @@
   "sourceId": "738a0a57-1382-41d4-ad05-6052f67e4c8c",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "o-connells",
@@ -2337,7 +2468,8 @@
   "sourceId": "8ab3c875-4a8d-45ef-99e4-6ebaf44b7065",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "sjatte-tunnan",
@@ -2357,7 +2489,8 @@
   "sourceId": "4f134d75-d4a2-4155-bf54-a7c2a9c9dbf7",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "tritonia",
@@ -2377,7 +2510,8 @@
   "sourceId": "91faf4f6-2b74-497d-8ebf-6d6c23b05060",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "olverkstaden",
@@ -2397,7 +2531,8 @@
   "sourceId": "56f15fb2-70f5-43ba-bc35-48559b284e8a",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "pubologi",
@@ -2417,7 +2552,8 @@
   "sourceId": "d7588bee-431f-4ba8-8617-e4e443c455e2",
   "sourceDate": "2025-05-20",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "corner-club",
@@ -2437,7 +2573,8 @@
   "sourceId": "34fd591e-9053-4502-80c3-4615c2133bd0",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "tweed",
@@ -2457,7 +2594,8 @@
   "sourceId": "a1ae4087-2767-4f23-a1ee-735fe241f2dd",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "alghjartat",
@@ -2477,7 +2615,8 @@
   "sourceId": "9c55bbfc-689b-4947-a93a-bb37a2f62319",
   "sourceDate": "2026-09-09",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "s-ta-clara-bierhaus",
@@ -2497,7 +2636,8 @@
   "sourceId": "01065324-e13b-4f7d-883f-c4f733f1a5ec",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "gaston",
@@ -2517,7 +2657,8 @@
   "sourceId": "15f4a436-5586-4fcb-a143-36c245a158af",
   "sourceDate": "2026-09-09",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "restaurang-torget",
@@ -2537,7 +2678,8 @@
   "sourceId": "0fed1f1f-3e6a-4587-87ff-b592982d93c2",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-international-bar-stockholm-old-town",
@@ -2557,7 +2699,8 @@
   "sourceId": "e1223a5e-ef17-48d8-ad48-17408eccfb58",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "pharmarium",
@@ -2577,7 +2720,8 @@
   "sourceId": "dce56ef8-8db3-4ae0-ae8d-17868c5b75ae",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "ardbeg-embassy",
@@ -2597,7 +2741,8 @@
   "sourceId": "83420426-60c4-4475-bfa1-a2370c3d3dba",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "aifur",
@@ -2617,7 +2762,8 @@
   "sourceId": "e5daada2-9514-4d59-b4ae-46c36e44c25d",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "corner-bar",
@@ -2637,7 +2783,8 @@
   "sourceId": "2f0cc85c-b05b-4b89-b8ca-84afc0db34af",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "galdr-s-krypta",
@@ -2657,7 +2804,8 @@
   "sourceId": "6afc4fe7-0505-4d57-9561-0eab3ee17dcf",
   "sourceDate": "2026-12-10",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "engelen",
@@ -2677,7 +2825,11 @@
   "sourceId": "a66786c7-8fb9-4e45-bcc4-ac75c72497c3",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": {
+   "text": "18 år",
+   "url": "https://thatsup.se/stockholm/guide/guiden-till-nattklubbar-i-gamla-stan"
+  }
  },
  {
   "id": "lion-bar-gamla-stan",
@@ -2697,7 +2849,8 @@
   "sourceId": "0cfa3b2c-2710-4e4f-afe8-2a40ce402ecd",
   "sourceDate": "2025-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-temple-bar",
@@ -2717,7 +2870,8 @@
   "sourceId": "fe70b5aa-f06b-4bd8-8f71-ff9213f05b6e",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "corvina-enoteca",
@@ -2737,7 +2891,8 @@
   "sourceId": "c6db4f51-c4d3-4b51-a144-997954fdcddf",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "movitz-pub-restaurang",
@@ -2757,7 +2912,8 @@
   "sourceId": "c3e0068b-ff28-45c6-ab84-09da7f2f92ca",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-bishops-arms-gamla-stan",
@@ -2777,7 +2933,8 @@
   "sourceId": "a92fae1c-10e8-43fe-b033-8d7edc1138a4",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "magnus-ladulas",
@@ -2797,7 +2954,8 @@
   "sourceId": "e3ceb988-612f-4690-8640-081f61726d5e",
   "sourceDate": "2026-09-09",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "den-gyldene-freden",
@@ -2817,7 +2975,8 @@
   "sourceId": "2c20045d-14b6-4103-bad4-cd313bff18fe",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "zum-franziskaner",
@@ -2837,7 +2996,8 @@
   "sourceId": "7ae3b0fc-7abe-43e6-a66a-7db6dc750544",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "skeppsbar",
@@ -2857,7 +3017,8 @@
   "sourceId": "759939a3-8d21-4f43-97fc-782103a52fc5",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "bla-dorren",
@@ -2877,7 +3038,8 @@
   "sourceId": "8f6b68b4-6d32-4cca-8088-c79d5d056773",
   "sourceDate": "2026-11-23",
   "hoursDate": "2025-12-11",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "roda-huset",
@@ -2897,7 +3059,8 @@
   "sourceId": "b4ba8b02-4c3a-4a09-9134-2506f53906cd",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "tak",
@@ -2917,7 +3080,8 @@
   "sourceId": "faf4c19a-0b44-4f06-a34f-56c9d1f098ef",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "stockholm-under-stjarnorna",
@@ -2937,7 +3101,8 @@
   "sourceId": "8c3bcafd-5476-41ea-9b47-3f28284987fe",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "taket",
@@ -2957,7 +3122,8 @@
   "sourceId": "eda2c9cd-a779-484d-a2c1-7dd202408391",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "berns",
@@ -2977,7 +3143,11 @@
   "sourceId": "1705630c-5403-4725-99df-20cc867b4e7b",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": {
+   "text": "23 år på nattklubben, vissa kvällar från 18 år",
+   "url": "https://nattlist.se/en/clubs/berns"
+  }
  },
  {
   "id": "cafe-opera",
@@ -2997,7 +3167,11 @@
   "sourceId": "cebc6173-923e-4aa5-b273-072e8a7dcc76",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": {
+   "text": "20 år, onsdagar 18 år",
+   "url": "https://nattlist.se/sv/stockholm/20-ar"
+  }
  },
  {
   "id": "harry-b-james",
@@ -3017,7 +3191,11 @@
   "sourceId": "b1b3f70d-0fab-4670-8a54-8663b92526f1",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": {
+   "text": "18 år",
+   "url": "https://harrybjames.se/event/karaoke-night-varje-dag/"
+  }
  },
  {
   "id": "fasching",
@@ -3037,7 +3215,11 @@
   "sourceId": "fec77cde-c195-4a29-a2d8-bbe27fb2f203",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": {
+   "text": "20 år på nattklubben, oftast 18 år på konserter.",
+   "url": "https://www.fasching.se/infor-konsert/faq/"
+  }
  },
  {
   "id": "nalen",
@@ -3057,7 +3239,8 @@
   "sourceId": "a4e4496c-fe48-4313-83e9-f5425f2b9217",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "le-hibou",
@@ -3077,7 +3260,8 @@
   "sourceId": "70c46f72-2ebc-4901-835a-5783524cfa0a",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "bonnie-s",
@@ -3097,7 +3281,8 @@
   "sourceId": "b3a0952c-d832-4cff-a052-87649fa7bbd7",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "chin-chin",
@@ -3117,7 +3302,8 @@
   "sourceId": "fd426074-ae5a-4d0d-bc1b-6bb03c19d8d7",
   "sourceDate": "2026-12-10",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "guldbaren",
@@ -3137,7 +3323,8 @@
   "sourceId": "926dd55a-cea1-4d85-ad82-4b4c070969d7",
   "sourceDate": "2026-11-02",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "village",
@@ -3157,7 +3344,8 @@
   "sourceId": "09891128-4706-4996-886d-12fd439c53ad",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "hallwylska",
@@ -3177,7 +3365,8 @@
   "sourceId": "dd520e1d-cfd0-4f9d-b840-587e981203e5",
   "sourceDate": "2026-11-16",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "berzelibar",
@@ -3197,7 +3386,8 @@
   "sourceId": "693cfd5d-8c4e-498a-a5e8-98a4248c275c",
   "sourceDate": "2026-11-02",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "americain",
@@ -3217,7 +3407,8 @@
   "sourceId": "f01c7b11-144f-4ae3-8401-206037d4d7b0",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "acoustic",
@@ -3237,7 +3428,8 @@
   "sourceId": "597a1169-9eee-41de-b3ca-d6f2113fc960",
   "sourceDate": "2025-05-01",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "bar-nordic",
@@ -3257,7 +3449,8 @@
   "sourceId": "4a44a99a-4631-4cf9-939a-e26f5609bdb4",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-03",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "icebar-stockholm",
@@ -3277,7 +3470,8 @@
   "sourceId": "ed27716c-090f-40d2-ba93-4bf929ae86c8",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "high-bar-stockholm",
@@ -3297,7 +3491,8 @@
   "sourceId": "1deb6593-897c-4b1e-a816-5b36bfb43589",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-capital",
@@ -3317,7 +3512,8 @@
   "sourceId": "92290f49-ba0f-4a11-9a0f-9c5c84dbb315",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-03",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "map-petite-maison",
@@ -3337,7 +3533,8 @@
   "sourceId": "39b6a7fd-cb07-4ddc-9c88-917ccd034954",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-03",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-flying-dog",
@@ -3357,7 +3554,8 @@
   "sourceId": "4f1d4636-389a-4f8c-a7f1-3ab01897d5a1",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-03",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "internationella-pressklubben",
@@ -3377,7 +3575,8 @@
   "sourceId": "066a4391-d0aa-45ed-85bb-9a59b913e26c",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-03",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-bishops-arms-vasagatan",
@@ -3397,7 +3596,8 @@
   "sourceId": "7db465c2-8920-4213-ad2c-eb2bce664be2",
   "sourceDate": "2026-10-12",
   "hoursDate": "2025-12-03",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "belgobaren",
@@ -3417,7 +3617,8 @@
   "sourceId": "d8a800b6-8c46-4b1a-b17d-dc55480640f5",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-04",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "world-of-beer",
@@ -3437,7 +3638,8 @@
   "sourceId": "9daf60c8-17f9-4b72-aca8-7d3473434e55",
   "sourceDate": "2026-09-09",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "john-scott-s-lilla-bantorget",
@@ -3457,7 +3659,8 @@
   "sourceId": "3d83a752-91fe-41e3-827f-5dfc8a165401",
   "sourceDate": "2026-10-12",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "german-beer-hall-gallerian",
@@ -3477,7 +3680,8 @@
   "sourceId": "bc0f51ed-046a-49b1-84ad-696f4594019d",
   "sourceDate": "2026-11-14",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "crispins-place",
@@ -3497,7 +3701,8 @@
   "sourceId": "2ffa7936-120b-475f-a63d-7486a230bd48",
   "sourceDate": "2025-06-19",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "galway-s-irish-pub",
@@ -3517,7 +3722,8 @@
   "sourceId": "11abed70-9ae5-4cea-b8c5-0457e31f43bd",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "wirstroms-pub-city",
@@ -3537,7 +3743,8 @@
   "sourceId": "b48e84c3-87e5-4ebf-8991-ef4098b0499d",
   "sourceDate": "2026-12-10",
   "hoursDate": "2025-12-01",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-auld-dub",
@@ -3557,7 +3764,8 @@
   "sourceId": "75173974-9d71-4c3b-a54e-a467ceb2a2fc",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-01",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "kings-table",
@@ -3577,7 +3785,8 @@
   "sourceId": "88cbeebf-d27c-4e0b-a213-d21fbb8bc7d6",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "monks-cafe",
@@ -3597,7 +3806,8 @@
   "sourceId": "95b1fdcf-d934-4f02-9ffe-7bdf8a6d4545",
   "sourceDate": "2025-05-20",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "vallonen-pub-bistro",
@@ -3617,7 +3827,8 @@
   "sourceId": "6f39b3f3-706e-4f17-91b3-173e246cc1ab",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "jokes-aside",
@@ -3637,7 +3848,8 @@
   "sourceId": "e656da27-c5c7-4ef9-b4cf-21b411773c19",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "oxen",
@@ -3657,7 +3869,8 @@
   "sourceId": "8b25ce10-f04c-4d1a-a0cd-a5d551e46dfd",
   "sourceDate": "2025-12-13",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "melt",
@@ -3677,7 +3890,8 @@
   "sourceId": "e8544d06-abcd-4681-88a9-2dffc0d021eb",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "kapten-jack",
@@ -3697,7 +3911,8 @@
   "sourceId": "dbf67138-2f48-437d-8e82-540df3df5b21",
   "sourceDate": "2026-12-10",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "pub-oxsvansen",
@@ -3717,7 +3932,8 @@
   "sourceId": "e837448f-9397-4c26-9f74-1649f6b1c603",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "golden-hits",
@@ -3737,7 +3953,8 @@
   "sourceId": "e9982b20-4f2d-426b-b5a3-4a8586b2f744",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "cachette",
@@ -3757,7 +3974,8 @@
   "sourceId": "507bd8f0-8a07-476b-a6c5-7163f9be5acb",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "pitcher-s",
@@ -3777,7 +3995,8 @@
   "sourceId": "81b9a34d-9874-4737-b0bc-2fe3f5036458",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-04",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "solidaritet",
@@ -3797,7 +4016,8 @@
   "sourceId": "db2efa5c-f7bb-43e9-b78b-acbe24830f96",
   "sourceDate": "2025-05-20",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "kura-stockholm",
@@ -3817,7 +4037,8 @@
   "sourceId": "fdcd71f4-8515-49ca-b781-36468acec0ea",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "sallys-cocktailbar",
@@ -3837,7 +4058,8 @@
   "sourceId": "5dfa9283-0e12-4746-92d1-ec9e738fd2c6",
   "sourceDate": "2026-12-10",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-queen-s-head",
@@ -3857,7 +4079,8 @@
   "sourceId": "3860b10d-407d-499d-b2bf-d1a5536bb83c",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-02",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-international-bar-drottninggatan",
@@ -3877,7 +4100,8 @@
   "sourceId": "c1444912-abcf-412c-8cf2-42717d6393dc",
   "sourceDate": "2026-11-12",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "pickwick-restaurant-pub",
@@ -3897,7 +4121,8 @@
   "sourceId": "97ae6654-aca7-43bc-b178-8720d6a8b428",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-02",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "hojden",
@@ -3917,7 +4142,8 @@
   "sourceId": "87d8cfd0-78f1-4ef8-9d65-e20afc55bdfb",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "la-boom-stockholm",
@@ -3937,7 +4163,8 @@
   "sourceId": "e80d1222-1d66-4e75-aa4f-d0cc039f8ddf",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "mono",
@@ -3957,7 +4184,8 @@
   "sourceId": "fa51005c-5c9b-4de8-ba19-ca615675df28",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "international-bar",
@@ -3977,7 +4205,11 @@
   "sourceId": "f3da590e-25e0-4a7e-8131-131b95163374",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-01",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": {
+   "text": "18 år",
+   "url": "https://www.openstreetmap.org/node/7143409697"
+  }
  },
  {
   "id": "hard-rock-cafe-stockholm",
@@ -3997,7 +4229,8 @@
   "sourceId": "e86beb8f-938b-4c95-8ec8-2e5b46f4b87d",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "riche",
@@ -4017,7 +4250,8 @@
   "sourceId": "dd144a2e-afbb-430a-92a1-4f6e782e61ba",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "lilla-baren",
@@ -4037,7 +4271,8 @@
   "sourceId": "f6e42f8d-09db-4269-b0b9-b843c2698efa",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "teatergrillen",
@@ -4057,7 +4292,8 @@
   "sourceId": "8451a2b3-ae71-4001-b47a-3921e497aebb",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "sturehof",
@@ -4077,7 +4313,8 @@
   "sourceId": "28094702-b57a-4717-947d-612db9520092",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "obaren",
@@ -4097,7 +4334,8 @@
   "sourceId": "b6346c4d-9e31-4559-971d-2b601878584d",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "sturecompagniet",
@@ -4117,7 +4355,11 @@
   "sourceId": "336976c0-11f5-4fee-8191-34fba00b9788",
   "sourceDate": "2026-11-16",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": {
+   "text": "23 år, ibland 20 år med gästlista",
+   "url": "https://sv.app.nightli.se/clubs/atrium-sturecompagniet"
+  }
  },
  {
   "id": "v-club",
@@ -4137,7 +4379,8 @@
   "sourceId": "d70df7ea-0f2f-4a66-a485-d06b8bf8ef09",
   "sourceDate": "2026-05-28",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "hell-s-kitchen",
@@ -4157,7 +4400,11 @@
   "sourceId": "8b02f6be-a841-49bc-b4de-298837796e44",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": {
+   "text": "21 år, 18 år med godkänd gästlista",
+   "url": "https://www.nightli.se/clubs/hells-kitchen"
+  }
  },
  {
   "id": "spy-bar",
@@ -4177,7 +4424,11 @@
   "sourceId": "60e3c38b-b726-4c42-8c4f-6d58aa5ecfd5",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": {
+   "text": "25 år enligt ägaren 2019, kan ha ändrats",
+   "url": "https://www.stureplansgruppen.se/news/hon-blir-ny-nattklubbschef-pa-spybar"
+  }
  },
  {
   "id": "lucy-s-flower-shop",
@@ -4197,7 +4448,8 @@
   "sourceId": "4d3e65a7-2c5b-4e44-86e8-7e7d33a814b4",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "east",
@@ -4217,7 +4469,8 @@
   "sourceId": "b30015aa-3e09-4ec0-9f06-d9b7440b327b",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-bull-and-bear-inn",
@@ -4237,7 +4490,8 @@
   "sourceId": "359b1789-532b-409b-9bb9-0a03eae46e69",
   "sourceDate": "2026-11-30",
   "hoursDate": "2025-12-08",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-office-stureplan",
@@ -4257,7 +4511,8 @@
   "sourceId": "884735bc-a0b1-4d3f-950b-84ab7a072969",
   "sourceDate": "2026-10-12",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-sparrow-vinbar",
@@ -4277,7 +4532,8 @@
   "sourceId": "fde6251d-f638-454d-b4ec-d658df5c0c28",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "a-bar-called-gemma",
@@ -4297,7 +4553,8 @@
   "sourceId": "ca1c6687-66c7-4e65-a053-8e3d295dea9c",
   "sourceDate": "2026-09-09",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "penny-bill",
@@ -4317,7 +4574,8 @@
   "sourceId": "ef768ffb-d552-4d25-8cf7-af4cfc0a4294",
   "sourceDate": "2026-09-09",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "hillenberg",
@@ -4337,7 +4595,8 @@
   "sourceId": "8c0811c0-b0c5-43b4-8248-ac08c12cc3e8",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "prinsen",
@@ -4357,7 +4616,8 @@
   "sourceId": "46119ea8-ec4d-42b6-b733-2076a4f3d780",
   "sourceDate": "2026-11-23",
   "hoursDate": "2025-12-02",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "tyge-sessil",
@@ -4377,7 +4637,8 @@
   "sourceId": "7dc7617a-9302-451e-a02a-adc27de802b8",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-08",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "jessies-bar",
@@ -4397,7 +4658,8 @@
   "sourceId": "3bd3e599-435a-4fa0-9504-093adc4dae37",
   "sourceDate": "2026-11-15",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "st-andrews-inn",
@@ -4417,7 +4679,8 @@
   "sourceId": "20d20c7b-cf53-416c-9f73-2ed7270acbdc",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "batard",
@@ -4437,7 +4700,8 @@
   "sourceId": "a6124e54-44f2-4f24-a414-97ef515d113e",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-05",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "tilt-bar",
@@ -4457,7 +4721,8 @@
   "sourceId": "d94c0e01-2f3f-49ec-8577-8890447bd345",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-soap-bar",
@@ -4477,7 +4742,8 @@
   "sourceId": "b12cbac2-3c35-4776-af14-8dc1dd180d17",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-05",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-bishops-arms-linnegatan",
@@ -4497,7 +4763,8 @@
   "sourceId": "7d9dbe25-f274-4922-b2f4-adc6159e0eef",
   "sourceDate": "2024-10-13",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "hotellet",
@@ -4517,7 +4784,8 @@
   "sourceId": "07a62670-7409-4cb9-9e39-018d76aeb613",
   "sourceDate": "2026-09-09",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "tudor-arms",
@@ -4537,7 +4805,8 @@
   "sourceId": "5ab00534-860a-4e48-aabb-e2a3c1f9ac1a",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-londoner",
@@ -4557,7 +4826,8 @@
   "sourceId": "ef09b213-497d-4065-8785-704742776d29",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-06",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "diplomat-cocktail-bar",
@@ -4577,7 +4847,8 @@
   "sourceId": "76019624-8622-4e41-90df-f67a20b56cbd",
   "sourceDate": "2026-11-02",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "o-learys-ostermalm",
@@ -4597,7 +4868,8 @@
   "sourceId": "94047c5b-75a6-4141-90ea-52f6b67f8f85",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "hasan-s-pub",
@@ -4617,7 +4889,8 @@
   "sourceId": "8a0a6fcf-316e-4bfa-8178-d9503e399544",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "cuckoo",
@@ -4637,7 +4910,8 @@
   "sourceId": "11c7f066-3b1f-4982-b6fa-d217e8df0332",
   "sourceDate": "2025-10-03",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "laroy",
@@ -4657,7 +4931,8 @@
   "sourceId": "1d0b5b72-cc1e-4020-a329-958f556c51e6",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "room-101",
@@ -4677,7 +4952,8 @@
   "sourceId": "e3e94f10-6537-432a-b1b1-5a7b6091bdde",
   "sourceDate": "2026-10-29",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "rumble",
@@ -4697,7 +4973,8 @@
   "sourceId": "b02a96ae-246d-41d0-a021-6b1c9c4cd058",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "charles-rooftop",
@@ -4717,7 +4994,8 @@
   "sourceId": "3d307e8a-5a6d-418b-8c79-de40d1b6116a",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "strandbryggan",
@@ -4737,7 +5015,8 @@
   "sourceId": "b83a355b-4072-4274-bcb1-f976fd851a34",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "olbryggan",
@@ -4757,7 +5036,8 @@
   "sourceId": "3e01bfac-3172-4539-94de-e2dedb217abb",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "biergarten",
@@ -4777,7 +5057,8 @@
   "sourceId": "f51a9228-1ce1-4daf-9d55-d89b653a1d2f",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "moderna-bar",
@@ -4797,7 +5078,8 @@
   "sourceId": "7df4c4a6-e64a-4eb4-aa55-1d7f755d5d6a",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "tennstopet",
@@ -4817,7 +5099,8 @@
   "sourceId": "842a59d0-8faa-484e-837c-bf16fd4a6eea",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "wasahof",
@@ -4837,7 +5120,8 @@
   "sourceId": "d7376296-d715-4772-84c1-ca0afcb1535b",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-14",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "musslan",
@@ -4857,7 +5141,8 @@
   "sourceId": "fedd43c8-3b75-4f72-a8f2-d2a5569d15a4",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-14",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "tranan",
@@ -4877,7 +5162,8 @@
   "sourceId": "9a9d7a2c-44a8-445d-b3d6-2629a4dae210",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-30",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "storstad",
@@ -4897,7 +5183,8 @@
   "sourceId": "66854e36-09a2-4e61-97ac-75fc1d683af3",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-bishops-arms-odengatan",
@@ -4917,7 +5204,8 @@
   "sourceId": "afb6ff37-e478-4f77-8aef-739f97d582ab",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-06",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-flying-horse",
@@ -4937,7 +5225,8 @@
   "sourceId": "92df3560-df37-4b3d-97b3-61042dc9d0bc",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-15",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "molly-malone-s",
@@ -4957,7 +5246,8 @@
   "sourceId": "f4b81cf6-cdb7-4ac5-82a4-a4d0cfc28660",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-15",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "bryggeriet-sportbar",
@@ -4977,7 +5267,8 @@
   "sourceId": "5311555a-7d25-48fd-bd97-d3d404de069e",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-15",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-doors",
@@ -4997,7 +5288,8 @@
   "sourceId": "996c1e31-1f48-4f7c-b58b-d0af4301444d",
   "sourceDate": "2026-11-23",
   "hoursDate": "2025-11-15",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "combo-vinbaren",
@@ -5017,7 +5309,8 @@
   "sourceId": "e58dc799-ebcd-441a-a2aa-73d2ad785a23",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-15",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "parkladan",
@@ -5037,7 +5330,8 @@
   "sourceId": "76b241a5-6e91-4d1b-abea-605b81969aef",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "man-in-the-moon",
@@ -5057,7 +5351,8 @@
   "sourceId": "22e0f9de-0e7e-41d4-88fb-8cc740e3551a",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-09",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "bierhaus",
@@ -5077,7 +5372,8 @@
   "sourceId": "97ac193f-3ed0-46f2-a592-4ec4a4971a62",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-30",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "limerick-irish-pub",
@@ -5097,7 +5393,8 @@
   "sourceId": "27cf8a5b-c06e-469a-98ea-3c088133c480",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "rhonda-bar",
@@ -5117,7 +5414,8 @@
   "sourceId": "048245a8-1625-462a-9fec-9a6ede106137",
   "sourceDate": "2025-02-15",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "savant-bar",
@@ -5137,7 +5435,8 @@
   "sourceId": "4b20498c-d862-48be-9883-df5c0eeda64b",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-30",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "lilla-ljunggren",
@@ -5157,7 +5456,8 @@
   "sourceId": "0b0bf75e-69ea-4661-8f10-81d6d23acbf2",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "gregs-bar",
@@ -5177,7 +5477,8 @@
   "sourceId": "3bea5e74-fd18-47a0-9cff-e1507632c3c5",
   "sourceDate": "2026-08-15",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-churchill-arms",
@@ -5197,7 +5498,8 @@
   "sourceId": "7461009a-7e05-4d0a-9819-77e38de67ce3",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-30",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "swing-by-golfbaren",
@@ -5217,7 +5519,8 @@
   "sourceId": "c09cf92a-3e88-4b02-ab54-b76022182d68",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "boulebar-surbrunn",
@@ -5237,7 +5540,8 @@
   "sourceId": "ddb1c44e-1e13-49b0-ab7c-8496f52c6de6",
   "sourceDate": "2025-05-20",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "erlands",
@@ -5257,7 +5561,8 @@
   "sourceId": "c5b3ef1a-3e18-43d1-9345-ebebf0f5db58",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-15",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "tiki-room",
@@ -5277,7 +5582,8 @@
   "sourceId": "f6f2b68f-991a-4bf6-a43f-0ea8288389e0",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "bagpiper-s-inn",
@@ -5297,7 +5603,8 @@
   "sourceId": "d08b3f27-8ee8-4a15-9af7-81b42fc91464",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "boomerang-bar-stockholm",
@@ -5317,7 +5624,8 @@
   "sourceId": "993cf9f3-3c4e-4b69-b485-d8647f6738a1",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "lundberg-pub-restaurang",
@@ -5337,7 +5645,8 @@
   "sourceId": "abe84866-f159-40a0-a97c-e79ba93ca57f",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-international-bar-rorstrandsgatan",
@@ -5357,7 +5666,8 @@
   "sourceId": "3d2bccd4-2de8-49b4-b23f-28f80bf7e48d",
   "sourceDate": "2026-10-28",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-bishops-arms-s-t-eriksgatan",
@@ -5377,7 +5687,8 @@
   "sourceId": "0dbeb544-8d1d-451a-ba9b-bd6e9f317d6c",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-14",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "20hundra5",
@@ -5397,7 +5708,8 @@
   "sourceId": "8bdd388e-0cdc-4742-8019-e5217518f3e9",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "avec-vinbar",
@@ -5417,7 +5729,8 @@
   "sourceId": "f96eb055-2065-4d43-8012-9119442c352d",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "cliff-barnes-branneri",
@@ -5437,7 +5750,8 @@
   "sourceId": "0f8034ae-69e4-4694-a9bb-11a2488dca7d",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "pub-anchor",
@@ -5457,7 +5771,8 @@
   "sourceId": "a3c3d10d-1343-4dff-9d3d-2da8c0a88151",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-15",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "more-is-more-bar",
@@ -5477,7 +5792,8 @@
   "sourceId": "70f0c07a-3357-418b-89c2-d68dd73dfeab",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "lion-bar-sveavagen",
@@ -5497,7 +5813,8 @@
   "sourceId": "46680534-84a5-4cfb-b04d-1a9b73f57bb3",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-15",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "retro-bar-restaurant",
@@ -5517,7 +5834,8 @@
   "sourceId": "05a2878a-dbba-498f-9ecd-e359d8b3c632",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-15",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "o-learys-sveaplan",
@@ -5537,7 +5855,8 @@
   "sourceId": "0ff0c72a-d7fc-4e29-bc6b-835df5a4af35",
   "sourceDate": "2026-12-10",
   "hoursDate": "2025-11-29",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-old-brewer-vasastan",
@@ -5557,7 +5876,8 @@
   "sourceId": "4d9a5811-4f15-404a-a752-78d12372cbb2",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-30",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "lion-bar-vasastan",
@@ -5577,7 +5897,8 @@
   "sourceId": "3aac4090-cfb4-4f08-af5c-bea6d6db9bb3",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-30",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-kingstone-arms",
@@ -5597,7 +5918,8 @@
   "sourceId": "a87cb0ee-7e46-4dfe-9047-e1a7780fb469",
   "sourceDate": "2026-09-09",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "television-brewing-co",
@@ -5617,7 +5939,8 @@
   "sourceId": "ee5550ea-47a4-4b94-9644-9d8e1fb61073",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "german-beer-hall-norrtull",
@@ -5637,7 +5960,8 @@
   "sourceId": "cf59c470-ac44-4a96-a2a9-e87129e6dc68",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "local-pub-vasastan",
@@ -5657,7 +5981,8 @@
   "sourceId": "bcab1c92-564f-4873-b455-569f0be8517f",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "pub-stringfellows",
@@ -5677,7 +6002,8 @@
   "sourceId": "bd152d51-fde2-44f5-bdd8-aeabbf8ead93",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "hilma",
@@ -5697,7 +6023,8 @@
   "sourceId": "6d851c1a-a1d8-4f97-b33d-a4099bb1b568",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-29",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "goken",
@@ -5717,7 +6044,8 @@
   "sourceId": "77cab199-fef4-4d5f-a97c-e80fc16401db",
   "sourceDate": "2025-05-20",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "malarpaviljongen",
@@ -5737,7 +6065,8 @@
   "sourceId": "7d4010ec-b065-4820-a3cd-23a9661bc34e",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "orangeriet",
@@ -5757,7 +6086,8 @@
   "sourceId": "e6cbfdad-322b-49d8-93b8-11f6e6bacfb1",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "boulebar-radhuset",
@@ -5777,7 +6107,8 @@
   "sourceId": "0373b1ab-940b-48c7-9cd7-bc0ee358e9c8",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "boulebar-ralambshov",
@@ -5797,7 +6128,8 @@
   "sourceId": "bbf3dd53-2269-4c5a-8ee0-b219758f65fb",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-28",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "brewdog-kungsholmen",
@@ -5817,7 +6149,8 @@
   "sourceId": "e7cff87c-3661-449a-a878-bd0fd57f2145",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "bar-08",
@@ -5837,7 +6170,8 @@
   "sourceId": "9380d1d6-7f8c-4665-9c69-19866755b4ec",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "nya-bar-08",
@@ -5857,7 +6191,8 @@
   "sourceId": "a2b60ec9-ab23-47ae-9598-53049fe69acb",
   "sourceDate": "2023-11-22",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "lowenbrau",
@@ -5877,7 +6212,8 @@
   "sourceId": "c6efa3f6-6f60-4596-8836-f8e87dd23bcf",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-28",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "niva-22",
@@ -5897,7 +6233,8 @@
   "sourceId": "9fdba4ce-91bc-45bf-9ac0-2167b76dac15",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-28",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-ship",
@@ -5917,7 +6254,8 @@
   "sourceId": "e9064759-f3b1-4c26-9d04-220d24bffdcb",
   "sourceDate": "2026-11-23",
   "hoursDate": "2025-11-16",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "stockholm-copperfields",
@@ -5937,7 +6275,8 @@
   "sourceId": "15fdd544-da08-470f-97fc-5ec12df8e957",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "theodora-pub-bar",
@@ -5957,7 +6296,8 @@
   "sourceId": "7a2ff7bb-9ea8-4e82-b2bf-e1af0c5b82e0",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "flying-scotsman-inn",
@@ -5977,7 +6317,8 @@
   "sourceId": "ecf3dadc-d5f7-4660-9bf1-cc546fcae2bf",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-28",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "fleming-beer-food",
@@ -5997,7 +6338,8 @@
   "sourceId": "70938868-6c22-44a4-844b-303e925abd65",
   "sourceDate": "2026-09-09",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "mackinlays-inn",
@@ -6017,7 +6359,8 @@
   "sourceId": "23ece289-d823-41f0-a479-08e2027782f0",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "kungsholmens-vinbar",
@@ -6037,7 +6380,8 @@
   "sourceId": "72084bf9-1b06-4f42-a81c-40c5782efae9",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-28",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-seven",
@@ -6057,7 +6401,8 @@
   "sourceId": "fcc8c7cd-1917-49f0-b692-c793bb94711f",
   "sourceDate": "2026-09-09",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "eker",
@@ -6077,7 +6422,8 @@
   "sourceId": "0bfa7706-9e7d-4a43-9f5e-49ca2a51f257",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-27",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "old-george-inn",
@@ -6097,7 +6443,8 @@
   "sourceId": "b1394547-53c7-4dd3-8336-e4580e869898",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "lemon-bar",
@@ -6117,7 +6464,8 @@
   "sourceId": "4ef58e7f-0b3f-4cb1-bffe-ea624936e8d0",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-26",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-international-bar-kungsholmen",
@@ -6137,7 +6485,8 @@
   "sourceId": "ec6131f4-9813-49fa-a992-b96f49032aa7",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-27",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "bankomat-hornsbergs-strand",
@@ -6157,7 +6506,8 @@
   "sourceId": "cda12ce8-068a-4617-a090-212d337b0fdd",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "strandbaren",
@@ -6177,7 +6527,8 @@
   "sourceId": "57932721-5901-447a-8020-b2ac4a0ee00f",
   "sourceDate": "2026-09-24",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "slakthuset",
@@ -6197,7 +6548,8 @@
   "sourceId": "bf00aa00-cbd9-4861-97f5-485c8011bf2b",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "fallan",
@@ -6217,7 +6569,11 @@
   "sourceId": "42fe72ea-c8dc-4e1c-bf09-cc7d7394a424",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": {
+   "text": "20 år på klubbkvällar",
+   "url": "https://nattlist.se/sv/stockholm/20-ar"
+  }
  },
  {
   "id": "hosoi",
@@ -6237,7 +6593,8 @@
   "sourceId": "82a7b4f1-8e9c-4fac-a7da-744320e8f0fc",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "solen",
@@ -6257,7 +6614,8 @@
   "sourceId": "35cd8e96-9c99-4567-938d-4199ea058b37",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "o-learys-tele2-arena",
@@ -6277,7 +6635,11 @@
   "sourceId": "54e8202a-cd1f-468c-8560-561776e08235",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": {
+   "text": "20 år alla dagar från kl. 17",
+   "url": "https://olearys.com/sv-se/tolv-stockholm/fraagor-svar/"
+  }
  },
  {
   "id": "enzo-s",
@@ -6297,7 +6659,8 @@
   "sourceId": "dc580a5c-cd43-4990-98d5-25285ebd093d",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "olstugan-gullmarsplan",
@@ -6317,7 +6680,8 @@
   "sourceId": "acf200a9-b3d1-4f8d-a2ae-93064fc2d4b0",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "landet",
@@ -6337,7 +6701,8 @@
   "sourceId": "a81e49c5-c33f-49f2-a8e3-a0e4ced474e3",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "boulebar-liljeholmen",
@@ -6357,7 +6722,8 @@
   "sourceId": "46640fdb-061e-4ab1-b1ae-4fbb9f2cc959",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "biggles-bar",
@@ -6377,7 +6743,8 @@
   "sourceId": "d206ddcf-3a9d-4aa3-980c-b27651d01923",
   "sourceDate": "2025-05-20",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "omnipollos-kyrka",
@@ -6397,7 +6764,8 @@
   "sourceId": "cee66ed3-547b-4810-9ce3-d83c7a786dfc",
   "sourceDate": "2026-11-23",
   "hoursDate": "2026-04-12",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-bishops-arms-sundbyberg",
@@ -6417,7 +6785,8 @@
   "sourceId": "6d98d314-29d5-4dec-b8f7-3b1fe159391a",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "lion-bar-arenastaden",
@@ -6437,7 +6806,8 @@
   "sourceId": "8cfb2fb9-df11-473c-a942-8bfdd67099c0",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "dick-turpin-pub",
@@ -6457,7 +6827,8 @@
   "sourceId": "631358c1-3187-4b42-b3c1-7b651a77beed",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "o-learys-mall-of-scandinavia",
@@ -6477,7 +6848,8 @@
   "sourceId": "e4458556-0078-4c67-ba5a-4b2b193f8b16",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-black-swan",
@@ -6497,7 +6869,8 @@
   "sourceId": "b6822e9d-f5a8-4024-b80a-b7c97bb77185",
   "sourceDate": "2025-05-20",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "3sixty-skybar",
@@ -6517,7 +6890,8 @@
   "sourceId": "502ca715-899c-486b-a7de-df7f69426117",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "frantzen",
@@ -6537,7 +6911,8 @@
   "sourceId": "5ee755c7-05e9-4133-9049-904e002673f9",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "operakallaren",
@@ -6557,7 +6932,8 @@
   "sourceId": "63a933e1-cbfc-4ebb-a7d1-743818f1dba1",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "aira",
@@ -6577,7 +6953,8 @@
   "sourceId": "55d83fc7-b7e1-4596-b9af-aabc3f90494e",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "adam-albin",
@@ -6597,7 +6974,8 @@
   "sourceId": "80654c65-5d99-4ed3-a20d-47a466b54a4c",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "ekstedt",
@@ -6617,7 +6995,8 @@
   "sourceId": "119f476a-8208-4a1a-bec2-27dc5c775968",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-08",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "etoile",
@@ -6637,7 +7016,8 @@
   "sourceId": "948dbdba-20b3-408e-ab1c-a55184c14770",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "sushi-sho",
@@ -6657,7 +7037,8 @@
   "sourceId": "91270805-b101-441e-9a8a-7c11308f13e5",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "lilla-ego",
@@ -6677,7 +7058,8 @@
   "sourceId": "7cb2b434-f985-4213-a1df-ebacd0dcd0f2",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-16",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "farang",
@@ -6697,7 +7079,8 @@
   "sourceId": "d54aa2a4-83ec-434c-970e-b9e8858af003",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-30",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "bord",
@@ -6717,7 +7100,8 @@
   "sourceId": "f66f879f-9664-408d-804e-8bb7fe41a4db",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "brasserie-astoria",
@@ -6737,7 +7121,8 @@
   "sourceId": "007285d8-f75c-4d23-af65-a315b3786536",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-05",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "matbaren-mathias-dahlgren",
@@ -6757,7 +7142,8 @@
   "sourceId": "d0d69a89-0f9d-46bf-aee9-b21f089e7a5e",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "seafood-gastro",
@@ -6777,7 +7163,8 @@
   "sourceId": "e5b36e5e-265a-41d9-b7ad-527255d0f33c",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "verandan",
@@ -6797,7 +7184,8 @@
   "sourceId": "e0e92256-2a7e-4b87-aa5e-06003cf0cd84",
   "sourceDate": "2026-11-16",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "punk-royale",
@@ -6817,7 +7205,8 @@
   "sourceId": "04ae0a6a-6e0f-41df-a4bd-fbb354ac994d",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "persona",
@@ -6837,7 +7226,8 @@
   "sourceId": "6e887c9d-71c7-4979-b8bc-2fec5bc6dfba",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "dashi",
@@ -6857,7 +7247,8 @@
   "sourceId": "7407b6db-9dd7-4cb4-b7da-574464f30a65",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "celeste",
@@ -6877,7 +7268,8 @@
   "sourceId": "ce679316-9518-4b13-946f-0b18d19db3bf",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "restaurang-triton",
@@ -6897,7 +7289,8 @@
   "sourceId": "c8449347-5bf4-482b-8ce5-bf1e48689c35",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-10",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "miss-voon",
@@ -6917,7 +7310,8 @@
   "sourceId": "3931d07e-2bb1-45f2-8bd3-d191a39a1d1c",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-08",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "lisa-elmqvist",
@@ -6937,7 +7331,8 @@
   "sourceId": "175eac59-0916-43db-9636-7482f2c8ce66",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "wedholms-fisk",
@@ -6957,7 +7352,8 @@
   "sourceId": "ca4814a8-d5bf-4582-aae7-979e1cadd6da",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "b-a-r",
@@ -6977,7 +7373,8 @@
   "sourceId": "a091c702-fee0-4a00-83b1-8fe56a193871",
   "sourceDate": "2026-11-23",
   "hoursDate": "2025-12-06",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "ulla-winbladh",
@@ -6997,7 +7394,8 @@
   "sourceId": "873539c3-d9e7-4ca8-8e84-cff663d0dc2d",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "villa-godthem",
@@ -7017,7 +7415,8 @@
   "sourceId": "d8181388-f0ee-458d-a238-837819b9f783",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "restaurang-hasselbacken",
@@ -7037,7 +7436,8 @@
   "sourceId": "a5f62f06-171a-43bd-882b-2b1db1ebcab2",
   "sourceDate": "2026-06-02",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "bla-porten",
@@ -7057,7 +7457,8 @@
   "sourceId": "f868ca37-f153-4bd7-8e07-93c28652ef50",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "djurgardsbrunn",
@@ -7077,7 +7478,8 @@
   "sourceId": "26020398-84ac-4a49-9bb7-5603b18d724b",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "josefina",
@@ -7097,7 +7499,8 @@
   "sourceId": "77e2f28e-19e6-47ed-a683-2aca093f097d",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "rolfs-kok",
@@ -7117,7 +7520,8 @@
   "sourceId": "2ca96c49-59d5-4875-ae9f-739a7fd33c64",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-02",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "portal",
@@ -7137,7 +7541,8 @@
   "sourceId": "a3cf1b94-a97c-4f99-a0c4-41e1c5e6d6c8",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-14",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "nisch",
@@ -7157,7 +7562,8 @@
   "sourceId": "83790a30-8f81-4da4-bc13-763b045167a4",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "grus-grus",
@@ -7177,7 +7583,8 @@
   "sourceId": "96287499-bc33-4b07-8a50-7020e0fafd08",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "agrikultur",
@@ -7197,7 +7604,8 @@
   "sourceId": "b8150fbc-3d8b-465d-8b15-bb3d72d18d7b",
   "sourceDate": "2026-09-09",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "svartengrens",
@@ -7217,7 +7625,8 @@
   "sourceId": "d037a913-d5e0-4498-a633-3641ab9e1062",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-16",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "tutto-bello",
@@ -7237,7 +7646,8 @@
   "sourceId": "037b1dcf-a759-417a-96be-fc2494f68150",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-03",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "tradition",
@@ -7257,7 +7667,8 @@
   "sourceId": "86ca0cb9-cb41-4688-9799-f086e89313fc",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "doden-i-grytan",
@@ -7277,7 +7688,8 @@
   "sourceId": "5623ac67-829a-40da-aca8-f76f8d5169cd",
   "sourceDate": "2026-09-09",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "babette",
@@ -7297,7 +7709,8 @@
   "sourceId": "8bca2f1b-0b6e-4324-9242-26fac45147f1",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-30",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "lao-wai",
@@ -7317,7 +7730,8 @@
   "sourceId": "8452cb66-df97-4408-ae17-a0474f1e176d",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-30",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "arirang",
@@ -7337,7 +7751,8 @@
   "sourceId": "74b03990-fa41-4faa-9ac3-cf70d115ec6f",
   "sourceDate": "2026-09-09",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "shibumi",
@@ -7357,7 +7772,8 @@
   "sourceId": "d1fb5db4-5a44-449b-b786-64145ec137c7",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "koreana",
@@ -7377,7 +7793,8 @@
   "sourceId": "f1cb4d15-fe9b-4373-987e-de2c31846eac",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "flippin-burgers",
@@ -7397,7 +7814,8 @@
   "sourceId": "5328d72a-9c3a-49e6-91ce-fce18622a1f0",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "tennstopet-grill",
@@ -7417,7 +7835,8 @@
   "sourceId": "1e203335-8d5c-4a4d-bceb-dd436709de39",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "800-grader",
@@ -7437,7 +7856,8 @@
   "sourceId": "c3578c07-87dd-4d94-9091-8aca25016f19",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-26",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "giro",
@@ -7457,7 +7877,8 @@
   "sourceId": "ea9c6f70-afb1-4338-ac25-1ff845a29fc2",
   "sourceDate": "2026-11-23",
   "hoursDate": "2025-11-15",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "bleck",
@@ -7477,7 +7898,8 @@
   "sourceId": "12661a2e-6ac4-4801-b7d4-16ea689bad2b",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "nook",
@@ -7497,7 +7919,8 @@
   "sourceId": "9b52af35-f69f-446a-8a01-405d307c3461",
   "sourceDate": "2026-10-12",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "woodstockholm",
@@ -7517,7 +7940,8 @@
   "sourceId": "4844fac0-d378-4b1a-9503-37b23686dba3",
   "sourceDate": "2026-11-23",
   "hoursDate": "2025-12-12",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "hermans",
@@ -7537,7 +7961,8 @@
   "sourceId": "5ee39b39-dfd3-4eea-a8f8-6eda318e1545",
   "sourceDate": "2026-11-23",
   "hoursDate": "2026-04-11",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "chutney-bar-matsal",
@@ -7557,7 +7982,8 @@
   "sourceId": "83656df2-3d82-4427-9c7f-382a2e7cc2fa",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "meatballs-for-the-people",
@@ -7577,7 +8003,8 @@
   "sourceId": "b2beec64-e7d4-40c6-a1b0-d7fe945176e1",
   "sourceDate": "2026-11-23",
   "hoursDate": "2025-12-11",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "blue-light-yokohama",
@@ -7597,7 +8024,8 @@
   "sourceId": "a59c4613-3aa5-4260-8d3b-7ee610c8199c",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "koh-phangan",
@@ -7617,7 +8045,8 @@
   "sourceId": "100ce146-017d-4c9f-a0a9-f225c88a1547",
   "sourceDate": "2026-11-23",
   "hoursDate": "2025-12-10",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "franky-s-burger",
@@ -7637,7 +8066,8 @@
   "sourceId": "9ae20fcc-f101-4325-bd21-474fab2b9350",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-12",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "la-neta-soder",
@@ -7657,7 +8087,8 @@
   "sourceId": "c7a1778f-4e21-4320-a74d-ad2bd26d54d4",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "la-neta",
@@ -7677,7 +8108,8 @@
   "sourceId": "1a949484-20eb-4afb-8059-bb0abf331391",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-03",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "barrels-burgers-beer",
@@ -7697,7 +8129,8 @@
   "sourceId": "831b8c29-cbe1-402b-ac4f-6c9f50f82741",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "barrels-burgers-beer-city",
@@ -7717,7 +8150,8 @@
   "sourceId": "d5f6a406-7178-48c3-8304-8d6e9e9a2cb7",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "linje-tio",
@@ -7737,7 +8171,8 @@
   "sourceId": "d3caa338-e902-411c-b667-7cb65df50728",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "racamaca",
@@ -7757,7 +8192,8 @@
   "sourceId": "3d002430-c436-4c68-bc8b-df491b5bc35b",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "restaurang-kryp-in",
@@ -7777,7 +8213,8 @@
   "sourceId": "df6c9729-d2aa-4da1-ab15-a88a97dbcd0d",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-12",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "meno-male",
@@ -7797,7 +8234,8 @@
   "sourceId": "b715a66f-f8e0-466f-af72-772e63f33ac5",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-12",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "meno-male-kungsholmen",
@@ -7817,7 +8255,8 @@
   "sourceId": "605c5daf-04e6-4f51-8697-73afa6eb7626",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "meno-male-vasastan",
@@ -7837,7 +8276,8 @@
   "sourceId": "4832b1ce-a7ac-4c9d-9dcc-d2028ba12351",
   "sourceDate": "2026-11-23",
   "hoursDate": "2025-11-30",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "bananas",
@@ -7857,7 +8297,8 @@
   "sourceId": "b710e11e-3aed-444e-b944-b1bf772f0ca7",
   "sourceDate": "2026-11-16",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "vina",
@@ -7877,7 +8318,8 @@
   "sourceId": "58284e07-1636-42a9-a4b3-44027bc1e591",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "vaxthuset",
@@ -7897,7 +8339,8 @@
   "sourceId": "bb202339-a2e5-4c78-a280-b10c205d2ad4",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-hills",
@@ -7917,7 +8360,8 @@
   "sourceId": "7577b299-abe8-4c1b-bc7b-727a2f896228",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-11",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "kryp-in",
@@ -7937,7 +8381,8 @@
   "sourceId": "0987597c-d740-44c7-9c8e-4a9d7c4efd11",
   "sourceDate": "2026-10-31",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "slingerbulten",
@@ -7957,7 +8402,8 @@
   "sourceId": "24ca6552-d0cd-461d-92f7-6b158fd5794f",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "pastis",
@@ -7977,7 +8423,8 @@
   "sourceId": "fbcf10d7-5152-4920-961d-8ad22f10b4a6",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "tradition-gamla-stan",
@@ -7997,7 +8444,8 @@
   "sourceId": "e751cbc4-b57d-4b0b-a6f2-edf045fa77d3",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "vapiano",
@@ -8017,7 +8465,8 @@
   "sourceId": "dde58e59-21d4-4bd2-9890-56cfb61c510c",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "texas-longhorn",
@@ -8037,7 +8486,8 @@
   "sourceId": "93bc675c-d5b4-4f67-abbb-656b61cd0ebb",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "texas-longhorn-kungsholmen",
@@ -8057,7 +8507,8 @@
   "sourceId": "e2ce481a-a06e-49ab-bd18-722e6ea7965d",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-28",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "texas-longhorn-slussen",
@@ -8077,7 +8528,8 @@
   "sourceId": "60ccce0f-c20e-4ae5-8581-1fc87efd7b58",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-14",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "kb",
@@ -8097,7 +8549,8 @@
   "sourceId": "6e059d11-c245-44be-a6e2-9d12cdaa916e",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "vassa-eggen",
@@ -8117,7 +8570,8 @@
   "sourceId": "4b0c2402-456c-4a0c-9706-0a8bf3bae286",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "zink-grill",
@@ -8137,7 +8591,8 @@
   "sourceId": "9d470492-d29f-4a41-9f42-67c75a7b7d08",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "sperling-co",
@@ -8157,7 +8612,8 @@
   "sourceId": "14fc4d54-edc9-487b-a461-7897eb5aeefb",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "nosh-and-chow",
@@ -8177,7 +8633,8 @@
   "sourceId": "139d098c-410d-4247-bf2e-aa15fec2b23b",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "nour",
@@ -8197,7 +8654,8 @@
   "sourceId": "0619b89d-8571-4f04-93d1-72a850bbaef1",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-01",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "surfers-stockholm",
@@ -8217,7 +8675,8 @@
   "sourceId": "59ce73a0-cb41-4537-ba00-d302dd5a52e4",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-01",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "waipo",
@@ -8237,7 +8696,8 @@
   "sourceId": "74211f2b-9591-49cb-95ae-d2c78aaa7031",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "boqueria",
@@ -8257,7 +8717,8 @@
   "sourceId": "43b6f653-b08f-4dc8-a507-7aa27d755d30",
   "sourceDate": "2026-11-23",
   "hoursDate": "2025-12-04",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "smak",
@@ -8277,7 +8738,8 @@
   "sourceId": "08e48ce2-74bb-46af-ba9f-74ef1c6978a8",
   "sourceDate": "2026-11-23",
   "hoursDate": "2025-11-30",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "lebanon-meza-lounge",
@@ -8297,7 +8759,8 @@
   "sourceId": "6b8eae0d-7aea-4a16-bb16-56f6800633b9",
   "sourceDate": "2026-11-23",
   "hoursDate": "2025-12-04",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "grill",
@@ -8317,7 +8780,8 @@
   "sourceId": "77fbdae4-1b85-4505-b11a-5f0fbdbd7e51",
   "sourceDate": "2026-11-23",
   "hoursDate": "2025-12-02",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "restaurang-underbar",
@@ -8337,7 +8801,8 @@
   "sourceId": "a5cdecbb-6c58-4196-9327-3c02bbff4f34",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "mancini",
@@ -8357,7 +8822,8 @@
   "sourceId": "626a68fb-b586-4f69-9a69-abd2a9f395e0",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "carousel",
@@ -8377,7 +8843,8 @@
   "sourceId": "0db79069-f155-44b2-93f6-6c28f7f56fcc",
   "sourceDate": "2026-09-09",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "bakfickan",
@@ -8397,7 +8864,8 @@
   "sourceId": "ba20eea6-20b6-4bc6-9fb3-3d21cf852900",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "kajsas-fisk",
@@ -8417,7 +8885,8 @@
   "sourceId": "f14ca3bf-fde7-4934-a713-79a30c5a283f",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-04",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "bistro-bestick",
@@ -8437,7 +8906,8 @@
   "sourceId": "4b4bbe3e-ec0a-41c2-a7b6-0d9778a98b2b",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-03",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "vigarda",
@@ -8457,7 +8927,8 @@
   "sourceId": "901035e8-3609-4890-9336-f236376c5951",
   "sourceDate": "2021-12-22",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "berns-asiatiska",
@@ -8477,7 +8948,8 @@
   "sourceId": "f7766c3f-41cf-4f8c-a321-7967da5c6cb6",
   "sourceDate": "2025-09-09",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "beirut-cafe",
@@ -8497,7 +8969,8 @@
   "sourceId": "5234132f-c6e4-49de-84a0-c82e343c8f16",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "brasserie-bobonne",
@@ -8517,7 +8990,8 @@
   "sourceId": "8cb8f2bb-e2cf-48e3-a349-fdf2c0f4f1e1",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-07",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "copine",
@@ -8537,7 +9011,8 @@
   "sourceId": "d2ca36b8-6908-4bf8-93d9-2a78bc49625f",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "kommendoren",
@@ -8557,7 +9032,8 @@
   "sourceId": "165a4cb8-3b3c-48c4-9f6b-417324448af1",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-08",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "restaurang-hantverket",
@@ -8577,7 +9053,8 @@
   "sourceId": "36487b37-1202-4306-8698-1e533b22a5cb",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-08",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "restaurant-artilleriet",
@@ -8597,7 +9074,8 @@
   "sourceId": "925c88d8-ece8-4d25-85f1-7e022e179f7d",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "schmaltz-bar-and-delicatessen",
@@ -8617,7 +9095,8 @@
   "sourceId": "34568622-9fa7-44ad-873d-3cca20f0a214",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-05",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "speceriet",
@@ -8637,7 +9116,8 @@
   "sourceId": "b3be70f8-95e3-4f84-a443-e2669454d6ad",
   "sourceDate": "2026-09-09",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "doma",
@@ -8657,7 +9137,8 @@
   "sourceId": "783b2ade-d742-4f59-adc4-c87f63921c22",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "koh-phangan-ostermalm",
@@ -8677,7 +9158,8 @@
   "sourceId": "7b136041-7f3c-4161-99d7-f54d3c5c136b",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "restaurang-cypern",
@@ -8697,7 +9179,8 @@
   "sourceId": "b9809a0c-3673-4fb4-9646-33949a78b28c",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-16",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "agnes",
@@ -8717,7 +9200,8 @@
   "sourceId": "2321b6da-af15-4b38-a862-0bfe09f71050",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-28",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "ag",
@@ -8737,7 +9221,8 @@
   "sourceId": "5e366a17-1cf1-4c84-b05c-61161d633177",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "spisa-hos-helena",
@@ -8757,7 +9242,8 @@
   "sourceId": "4e339c12-8348-4920-9a33-5e1588a88b94",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "kryp-in-kungsholmen",
@@ -8777,7 +9263,8 @@
   "sourceId": "1c97ba6d-1988-49c0-97e6-7f3de8a69437",
   "sourceDate": "2026-12-10",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "stadshuskallaren",
@@ -8797,7 +9284,8 @@
   "sourceId": "df3cddfe-9891-4458-ac6e-3674758b79ed",
   "sourceDate": "2026-11-02",
   "hoursDate": "2025-11-26",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "trattorian",
@@ -8817,7 +9305,8 @@
   "sourceId": "7b433257-f119-4966-a402-d86d2e835005",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "lily-s-burger",
@@ -8837,7 +9326,8 @@
   "sourceId": "8e26cf70-d498-49a8-9fde-686116a5e738",
   "sourceDate": "2026-12-07",
   "hoursDate": "2026-09-24",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "primo-ciao-ciao",
@@ -8857,7 +9347,8 @@
   "sourceId": "d70c9ddb-b7e3-47a2-8b18-94f9739e86ce",
   "sourceDate": "2026-09-09",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "winterviken",
@@ -8877,7 +9368,8 @@
   "sourceId": "741294df-5245-4047-8290-c2e4eb5b8001",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "haga-forum",
@@ -8897,7 +9389,8 @@
   "sourceId": "d108327a-7895-45ce-8c9a-a378c3dae8cf",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "nem-nem-quan",
@@ -8917,7 +9410,8 @@
   "sourceId": "cfea9250-d0ac-4c0a-a835-e2407719d66c",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-12",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "309",
@@ -8937,7 +9431,8 @@
   "sourceId": "3677e378-0db4-4970-8e63-fc294a62e9a6",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "heaven-s-gate",
@@ -8957,7 +9452,8 @@
   "sourceId": "caa230e3-7848-4f01-867e-b9108c2feb9f",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-rabbit-hole",
@@ -8977,7 +9473,8 @@
   "sourceId": "183f8365-aba2-4cd9-9856-1d77d47b2d25",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "wall",
@@ -8997,7 +9494,8 @@
   "sourceId": "c37ae150-6bb8-43a8-a1a4-550121d4507d",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "kolingen",
@@ -9017,7 +9515,8 @@
   "sourceId": "8b718dcc-568b-4236-b8c3-c7b52fdb43b6",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-secret-garden",
@@ -9037,7 +9536,11 @@
   "sourceId": "8a691147-ba7e-4775-bd1d-52a27595b8e2",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": {
+   "text": "18 år",
+   "url": "https://thatsup.se/stockholm/guide/guiden-till-nattklubbar-i-gamla-stan"
+  }
  },
  {
   "id": "black-diamond",
@@ -9057,7 +9560,8 @@
   "sourceId": "4998509d-6232-4724-99b2-7231e35425e6",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "kristall",
@@ -9077,7 +9581,8 @@
   "sourceId": "f46be97f-142f-4b7a-a27e-3799bc860fef",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "bambaataa-bambaataa",
@@ -9097,7 +9602,8 @@
   "sourceId": "fa5ffe5e-fd95-445e-9590-ce068f8059be",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "le-bon-palais",
@@ -9117,7 +9623,8 @@
   "sourceId": "03feeb85-11af-4d07-98a7-905b9aa3f70b",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "hus-7",
@@ -9137,7 +9644,8 @@
   "sourceId": "cf4565cd-350a-478e-a0c6-228db439a9b1",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "kraken-sthlm",
@@ -9157,7 +9665,8 @@
   "sourceId": "e502be78-1d98-47fe-8556-ed32acc1af13",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "f12terrassen",
@@ -9177,7 +9686,8 @@
   "sourceId": "44bbc17a-8050-46f3-a97a-2156cc5871d0",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "hyde-stockholm",
@@ -9197,7 +9707,8 @@
   "sourceId": "43059b77-83e9-47c2-8ad9-375a2096cb38",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "glory",
@@ -9217,7 +9728,8 @@
   "sourceId": "392498c8-b25c-4d96-bba5-abcd866b2fa9",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-vault",
@@ -9237,7 +9749,8 @@
   "sourceId": "34abd284-16a3-4784-b759-ee9a6d25965c",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-white-room",
@@ -9257,7 +9770,8 @@
   "sourceId": "e924c382-bdd9-4f0f-a596-fabd62217a2c",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "rosa-stockholm",
@@ -9277,7 +9791,8 @@
   "sourceId": "7737990c-4b6e-4fb2-a722-e4c8ea165083",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "eden-by-mlc",
@@ -9297,7 +9812,8 @@
   "sourceId": "631f3313-253e-4430-a16e-3f5bd25dd934",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "end-nightclub",
@@ -9317,7 +9833,11 @@
   "sourceId": "cf14e8a9-51f6-4187-9e8a-475ce249b280",
   "sourceDate": "2025-08-26",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": {
+   "text": "18 år med godkänd gästlista",
+   "url": "https://nightli.se/en/clubs/end"
+  }
  },
  {
   "id": "moon-motel",
@@ -9337,7 +9857,8 @@
   "sourceId": "fd289c5d-74d8-4cdc-8135-e07820370aa1",
   "sourceDate": "2026-11-02",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "point-stockholm",
@@ -9357,7 +9878,8 @@
   "sourceId": "9b37f77e-6ac7-432f-b4d1-d9a6e119c6c9",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "club-x",
@@ -9377,7 +9899,8 @@
   "sourceId": "e7352af6-390c-4d3c-9356-4570c077faa6",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "nattklubb-05",
@@ -9397,7 +9920,8 @@
   "sourceId": "44ee6dd7-a555-417c-a2c1-5749e3b2d9c5",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "studio-64",
@@ -9417,7 +9941,8 @@
   "sourceId": "0a90632b-e7ff-4972-af6a-383664ed66dd",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "m5-la-casa-de-la-musica-cubana",
@@ -9437,7 +9962,8 @@
   "sourceId": "e001e3a0-2e58-40f6-8a99-2026ab1b4f07",
   "sourceDate": "2026-10-12",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "la-havana-vieja-salsa-club-se",
@@ -9457,7 +9983,8 @@
   "sourceId": "f58611e0-f824-48c9-a4e7-6347eef7604a",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "ego-nattklubb",
@@ -9477,7 +10004,8 @@
   "sourceId": "2072d38f-0219-4287-afbe-0e5a1092d207",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "kuma-stockholm",
@@ -9497,7 +10025,8 @@
   "sourceId": "071418e7-1621-4ef2-9674-3e6473b23641",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "reason-sthlm",
@@ -9517,7 +10046,8 @@
   "sourceId": "207f5754-7374-4311-a1f4-6b5e25f6af54",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "wallmans-salonger",
@@ -9537,7 +10067,8 @@
   "sourceId": "b540bfec-61b6-4ff9-b453-d744ff0adeb8",
   "sourceDate": "2026-09-09",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "fou",
@@ -9557,7 +10088,8 @@
   "sourceId": "33409cdf-5d36-42af-8622-ec68a6a83451",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "vaxthuset-nattklubb",
@@ -9577,7 +10109,8 @@
   "sourceId": "2011fdb8-3a8f-4126-93fb-4948ae8ee9ef",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "kyoto",
@@ -9597,7 +10130,8 @@
   "sourceId": "af54930f-deed-4fdd-bc9c-69620af2a16e",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "klubb-gota",
@@ -9617,7 +10151,8 @@
   "sourceId": "06cf1e0a-5d09-4a37-a15d-0fcc513892bf",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "haket-bar-karaoke",
@@ -9637,7 +10172,8 @@
   "sourceId": "106aa3ef-1684-41c0-9132-4dcf824a931e",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "phil-s-burger",
@@ -9657,7 +10193,8 @@
   "sourceId": "08c9cda5-190d-439d-bb4f-2a2c8e012155",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "happy-india",
@@ -9677,7 +10214,8 @@
   "sourceId": "cf3b5dd7-d0da-4a35-a05a-f3f04100210c",
   "sourceDate": "2026-11-23",
   "hoursDate": "2025-12-12",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "stavros-taverna",
@@ -9697,7 +10235,8 @@
   "sourceId": "1450f527-aaac-4eaa-abb3-198abd80ad68",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-12-13",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "bryggans-kok-bar",
@@ -9717,7 +10256,8 @@
   "sourceId": "7b510f60-48b1-44e9-b4ce-35a996f85d55",
   "sourceDate": "2026-11-23",
   "hoursDate": "2025-12-13",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "rydbergs-bar-matsal",
@@ -9737,7 +10277,8 @@
   "sourceId": "78da48e4-24fd-4ee2-aec4-aee860c9f4e1",
   "sourceDate": "2026-12-07",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "mellow-bar",
@@ -9757,7 +10298,8 @@
   "sourceId": "43479683-5cce-4ef4-b2bf-45bd279bd2b7",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-15",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "saffran",
@@ -9777,7 +10319,8 @@
   "sourceId": "12c53869-dc4d-495d-bbba-b433bc11ab9d",
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-26",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "brasserie-astrid",
@@ -9797,7 +10340,8 @@
   "sourceId": "623e75e1-30d4-4be4-88ef-6e0e8661acb0",
   "sourceDate": "2026-11-16",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "the-public-sundbyberg",
@@ -9817,7 +10361,8 @@
   "sourceId": "0e85c5d4-2586-405f-8eeb-f07a4d62093c",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "caliente-tapas-bar",
@@ -9837,7 +10382,8 @@
   "sourceId": "ff7177a4-765b-4179-9477-b282d34bfd30",
   "sourceDate": "2026-11-23",
   "hoursDate": "2025-12-14",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "la-olita",
@@ -9857,7 +10403,8 @@
   "sourceId": "72c2aebe-68fd-4b82-9b69-659a6b51e41c",
   "sourceDate": "2026-12-10",
   "hoursDate": "2025-12-10",
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  },
  {
   "id": "via-vai-ristorante",
@@ -9877,6 +10424,7 @@
   "sourceId": "f9572290-471c-4795-8be1-49f59f5598e1",
   "sourceDate": "2026-11-23",
   "hoursDate": null,
-  "hoursSource": null
+  "hoursSource": null,
+  "age": null
  }
 ]
