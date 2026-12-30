@@ -1,4 +1,4 @@
-import { resolvePrice, average, distance, walkMinutes, sortBars, validPrice, VERIFY_USERS, VERIFY_DAYS, days } from './pricing.js';
+import { resolvePrice, average, distance, walkMinutes, sortBars, validPrice, validCl, VERIFY_USERS, VERIFY_DAYS, days } from './pricing.js';
 import { store } from './store.js';
 import { createMap, tone } from './map.js';
 
@@ -34,7 +34,7 @@ const within = () => filtered().filter(b => b.dist != null && b.dist <= S.radius
 const date = iso => new Date(iso).toLocaleDateString('sv-SE', { day: 'numeric', month: 'short', year: 'numeric' });
 const meters = m => m < 1000 ? `${Math.max(10, Math.round(m / 10) * 10)} m` : `${(m / 1000).toFixed(1).replace('.', ',')} km`;
 const walk = b => b.dist == null ? '' : `${meters(b.dist)}, ca ${walkMinutes(b.dist)} min`;
-const STATUS = { verified: 'Verifierat', user: 'Användarrapporterat', external: 'Extern uppgift' };
+const STATUS = { verified: 'Verifierat', user: 'Användarrapporterat', external: 'Extern uppgift', approved: 'Granskat pris' };
 const age = p => !p.at ? 'odaterat' : p.old ? 'gammalt' : p.status === 'verified' ? 'verifierat' : days(p.at) < 30 ? 'nytt' : date(p.at);
 const host = u => { try { return new URL(u).hostname.replace(/^www\./, ''); } catch { return 'källa'; } };
 const safe = u => /^https:\/\//.test(u || '') ? esc(u) : '';
@@ -79,8 +79,9 @@ const views = {
       <p><span class="tag verified">Verifierat</span><br>Minst ${VERIFY_USERS} personer har angett samma pris och storlek de senaste ${VERIFY_DAYS} dagarna.</p>
       <p><span class="tag user">Användarrapporterat</span><br>En eller två personer har rapporterat, eller så är rapporterna äldre.</p>
       <p><span class="tag external">Extern uppgift</span><br>Hämtat från en länkad webbkälla. Ingen här har bekräftat det.</p>
-      <p>Finns inget underlag står det ”Pris saknas”. En färsk rapport går före en extern uppgift. Två som säger att ett obekräftat pris är fel räcker för att ta bort det.</p>
+      <p>${store.name === 'review' ? 'Prisförslag granskas av kartans ägare innan de syns och märks ”Granskat pris”. ' : ''}Finns inget underlag står det ”Pris saknas”. En färsk rapport går före en extern uppgift. Två som säger att ett obekräftat pris är fel räcker för att ta bort det.</p>
       <h2>Avstånd</h2><p>Avstånd mäts fågelvägen. Gångtiden är en uppskattning med 30 procents omväg i lugn takt.</p>
+      <h2>Åldersgränser</h2><p>Lagen kräver 18 år för att bli serverad alkohol på krogen. ${bars.filter(b => b.age).length} ställen har en egen gräns med källa. Den kan variera med kväll och evenemang, så kolla med stället.</p>
       <h2>Popularitet</h2><p>En redaktionell bedömning i tre nivåer, inte ett mätvärde.</p>
       <h2>Källor</h2><p>Karta och platser: <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a> och <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMaps bidragsgivare</a>. Externa priser kommer från <a href="https://vadkostarolen.se/" target="_blank" rel="noopener">Vad kostar ölen?</a>, menyer på TheFork och Cheap Beer in Stockholm. Källan länkas vid varje pris.</p>
       <claude-share></claude-share></div>`;
@@ -89,7 +90,8 @@ const views = {
 
 function detail(b) {
   const p = b.beer, src = p?.status === 'external' && p.source, mine = b.mine.find(r => !r.hh);
-  const when = !p ? '' : p.status === 'verified' ? `Senast bekräftat ${date(p.at)} av ${p.recent} personer` : p.status === 'user' ? `Rapporterat ${date(p.at)} av ${p.count} ${p.count === 1 ? 'person' : 'personer'}` : p.at ? `Källa från ${date(p.at)}` : `Källan saknar datum. Avläst ${date(src.readAt)}`;
+  const when = !p ? '' : p.status === 'verified' ? `Senast bekräftat ${date(p.at)} av ${p.recent} personer` : p.status === 'user' ? `Rapporterat ${date(p.at)} av ${p.count} ${p.count === 1 ? 'person' : 'personer'}` : p.status === 'approved' ? `Godkänt ${date(p.at)}` : p.at ? `Källa från ${date(p.at)}` : `Källan saknar datum. Avläst ${date(src.readAt)}`;
+  const wait = store.pending?.(b.id, p?.status === 'approved' ? p.at : '');
   const link = u => safe(u) ? `<a href="${safe(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>` : '';
   const same = r => p && r && r.price === p.price && (r.cl ?? null) === (p.cl ?? null);
   return `<button class="back" data-act="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>Tillbaka</button>
@@ -97,11 +99,13 @@ function detail(b) {
     <div class="price">${p ? `<strong class="${tone(b)}">${p.price} kr</strong><div><span class="tag ${p.status}">${STATUS[p.status]}</span><p>${p.cl ? `${p.cl} cl` : 'Storlek okänd'}${src?.note ? ` · ${esc(src.note)}` : ''}<br>${when}${src ? `, ${link(src.url)}` : ''}</p></div>` : '<div><strong class="none">Pris saknas</strong><p>Är du här? Rapportera vad ölen kostar.</p></div>'}</div>
     ${p?.old ? '<p class="warn">Priset är gammalt och kan ha ändrats.</p>' : ''}${p?.disputes ? `<p class="warn">${p.disputes} ${p.disputes === 1 ? 'person' : 'personer'} säger att priset inte stämmer.</p>` : ''}
     ${b.happy ? `<p class="muted" style="margin:8px 2px">Happy hour: <b class="cheap">${b.happy.price} kr</b>${b.happy.cl ? ` för ${b.happy.cl} cl` : ''}${b.happy.status === 'external' ? `, ${esc((b.happy.source.note || '').toLowerCase())} (${link(b.happy.source.url)})` : ''}</p>` : ''}
+    ${wait ? `<p class="muted" style="margin:8px 2px">Ditt förslag${wait.kind === 'price' ? ` (${wait.price} kr)` : ''} väntar på godkännande.</p>` : ''}
     ${p ? `<div class="btns"><button class="btn${same(mine) && mine.kind === 'price' ? ' main' : ''}" data-act="confirm">${same(mine) && mine.kind === 'price' ? 'Du har bekräftat' : 'Priset stämmer'}</button><button class="btn${same(mine) && mine.kind === 'dispute' ? ' main' : ''}" data-act="dispute">Stämmer inte</button></div>` : ''}
     <div class="btns"><button class="btn main" data-act="report">Rapportera ${p ? 'nytt ' : ''}pris</button><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;destination=${b.lat},${b.lng}">Hitta hit</a></div>
     <p>${esc(b.desc)}</p>
     <dl><dt>Adress</dt><dd>${b.address ? esc(b.address) + (b.postcode ? `, ${esc(b.postcode)}` : '') : 'Adress saknas'}</dd>
       <dt>Öppettider</dt><dd>${b.hours ? `${hours(b.hours)}<br><small class="muted">Från OpenStreetMap${b.hoursDate ? `, kontrollerat ${date(b.hoursDate)}` : ', kan ha ändrats'}</small>` : `Saknas. <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(b.name + ' ' + (b.address || '') + ' Stockholm')}">Se på Google Maps</a>`}</dd>
+      <dt>Åldersgräns</dt><dd>${b.age ? `${esc(b.age.text)}<br><small class="muted">${link(b.age.url)}. Kan variera mellan kvällar.</small>` : 'Ställets egen gräns saknas.<br><small class="muted">Lagen kräver 18 år för att bli serverad alkohol. Många ställen har högre gräns på kvällen.</small>'}</dd>
       <dt>Hemsida</dt><dd>${link(b.website) || 'Saknas'}</dd>${b.social ? `<dt>Socialt</dt><dd>${link(b.social)}</dd>` : ''}
       ${b.phone ? `<dt>Telefon</dt><dd><a href="tel:${esc(b.phone)}">${esc(b.phone)}</a></dd>` : ''}<dt>Popularitet</dt><dd>${FAME[b.fame]}</dd></dl>`;
 }
@@ -111,15 +115,35 @@ function form(b) {
     <form id="report" novalidate><div class="f"><label for="fp">Pris i kronor för en vanlig fatöl</label><input id="fp" type="number" inputmode="numeric" min="15" max="300" step="1" value="${esc(f.price)}" autocomplete="off"></div>
     <div class="f"><span>Storlek</span>${seg('cl', [[33, '33 cl'], [40, '40 cl'], [50, '50 cl'], [57, 'Pint']], f.cl)}</div>
     <label class="chk"><input id="fh" type="checkbox"${f.hh ? ' checked' : ''}>Det var ett happy hour-pris</label>
-    <p class="warn" id="ferr" role="alert" hidden></p><div class="btns"><button class="btn main" id="fsave">Spara pris</button></div>
-    <p class="muted">Dagens datum sparas. Rapporterar du igen ersätts ditt förra pris för den här baren.${store.name === 'device' ? ' <b>Priset sparas bara på den här enheten och syns inte för andra.</b>' : ''}</p></form>`;
+    <p class="warn" id="ferr" role="alert" hidden></p><div class="btns"><button class="btn main" id="fsave">${store.name === 'review' ? 'Skicka förslag' : 'Spara pris'}</button></div>
+    <p class="muted">${store.name === 'review' ? 'Förslaget skickas utan namn till kartans ägare via tjänsten ntfy.sh. Priset visas för alla om det godkänns.' : 'Dagens datum sparas. Rapporterar du igen ersätts ditt förra pris för den här baren.'}</p></form>`;
+}
+
+// ---------- granskning (ägaren kommer hit från pushnotisen) ----------
+function readReview(h) {
+  const m = store.approveUrl && /^granska\.([a-z0-9-]+)\.(\d+)\.(\d+)\.([01])\.(price|dispute)$/.exec(h);
+  if (!m || !byId.has(m[1]) || !validPrice(+m[2]) || (+m[3] && !validCl(+m[3]))) return false;
+  S.review = { barId: m[1], price: +m[2], cl: +m[3] || null, hh: m[4] === '1', kind: m[5] }; S.bar = m[1]; S.form = null; return true;
+}
+function review() {
+  const r = S.review, b = byId.get(r.barId), now = r.hh ? b.happy : b.beer, { avg, n } = average(bars.filter(x => x.area === b.area));
+  const gap = now && r.kind === 'price' ? Math.round((r.price / now.price - 1) * 100) : null;
+  const odd = r.kind === 'price' && ((gap != null && Math.abs(gap) > 30) || r.price < 35 || r.price > 130);
+  return `<button class="back" data-act="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>Till kartan</button>
+    <h1>${r.kind === 'price' ? 'Prisförslag' : 'Stämmer priset?'}</h1><p class="muted">${esc(b.name)}, ${esc(b.address || b.area)}</p>
+    <div class="price"><strong>${r.price} kr</strong><div><p>${r.cl ? r.cl + ' cl' : 'Storlek okänd'}${r.hh ? ', happy hour' : ''}${r.kind === 'dispute' ? '<br>Någon säger att priset är fel.' : ''}</p></div></div>
+    <dl><dt>På kartan nu</dt><dd>${now ? `${now.price} kr${now.cl ? ` för ${now.cl} cl` : ''}${gap ? ` (förslaget är ${Math.abs(gap)} % ${gap > 0 ? 'högre' : 'lägre'})` : ''}` : 'Pris saknas'}</dd>
+      ${n ? `<dt>Snitt i området</dt><dd>${Math.round(avg)} kr, ${esc(b.area)}</dd>` : ''}</dl>
+    ${odd ? '<p class="warn">Priset sticker ut. Kolla en extra gång innan du godkänner.</p>' : ''}
+    <div class="btns"><a class="btn main" target="_blank" rel="noopener" href="${esc(store.approveUrl(r))}">${r.kind === 'price' ? 'Godkänn' : 'Ta bort priset'}</a><button class="btn" data-act="deny">${r.kind === 'price' ? 'Neka' : 'Behåll'}</button></div>
+    <p class="muted">Godkänn öppnar GitHub. Tryck på Create där, så syns ändringen för alla inom någon minut. Bara kartans ägare kan godkänna.</p>`;
 }
 
 // ---------- rendering ----------
 let lastKey = '';
 function render({ keep = false } = {}) {
-  const b = S.bar && byId.get(S.bar), key = [S.tab, S.bar, !!S.form].join(), body = $('#body'), top = body.scrollTop;
-  body.innerHTML = `<div class="${key !== lastKey ? 'enter' : ''}">${b ? (S.form ? form(b) : detail(b)) : views[S.tab]()}</div>`;
+  const b = S.bar && byId.get(S.bar), key = [S.tab, S.bar, !!S.form, !!S.review].join(), body = $('#body'), top = body.scrollTop;
+  body.innerHTML = `<div class="${key !== lastKey ? 'enter' : ''}">${S.review ? review() : b ? (S.form ? form(b) : detail(b)) : views[S.tab]()}</div>`;
   body.scrollTop = key === lastKey && keep ? top : 0; lastKey = key;
   document.querySelectorAll('#tabs button').forEach(x => x.dataset.tab === S.tab ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'));
   $('#locate').classList.toggle('on', !!S.me);
@@ -140,12 +164,12 @@ let tt; function toast(t) { const e = $('#toast'); e.textContent = t; e.classLis
 
 function openBar(id, { fly = true } = {}) {
   const b = byId.get(id); if (!b) return;
-  S.bar = id; S.form = null; snap('half'); update(); history.replaceState(null, '', '#' + id);
+  S.bar = id; S.form = S.review = null; snap('half'); update(); history.replaceState(null, '', '#' + id);
   if (fly) M?.fly(b);
 }
-function closeBar() { S.bar = S.form = null; history.replaceState(null, '', location.pathname + location.search); update(); }
+function closeBar() { S.bar = S.form = S.review = null; history.replaceState(null, '', location.pathname + location.search); update(); }
 function setTab(t) {
-  S.tab = t; S.bar = S.form = null; S.shown = PAGE; history.replaceState(null, '', location.pathname + location.search);
+  S.tab = t; S.bar = S.form = S.review = null; S.shown = PAGE; history.replaceState(null, '', location.pathname + location.search);
   snap(t === 'about' || t === 'prices' ? 'full' : 'half'); const ring = (update(), paint());
   if (t === 'near' && !S.me) locate(); else if (t === 'near') M?.fit(ring);
 }
@@ -174,11 +198,12 @@ function unpick() { picking = false; $('#app').classList.remove('picking'); $('#
 
 // ---------- rapportering ----------
 async function save(r, ok) {
-  try { await store.save({ barId: S.bar, hh: false, ...r }); toast(ok); return true; } catch (e) { toast(e.message || 'Kunde inte spara. Försök igen.'); return false; }
+  try { await store.save({ barId: S.bar, hh: false, ...r }, byId.get(S.bar)); toast(store.name === 'review' ? 'Tack! Förslaget väntar på godkännande.' : ok); if (store.name === 'review') render({ keep: true }); return true; } catch (e) { toast(e.message || 'Kunde inte spara. Försök igen.'); return false; }
 }
 
 // ---------- händelser ----------
 const act = {
+  deny() { closeBar(); toast('Inget ändrades på kartan.'); },
   more() { S.shown += PAGE; render({ keep: true }); },
   clear() { Object.assign(S, { q: '', area: '', type: '', priced: false, fresh: false }); $('#q').value = ''; chips(); update(); },
   gps: locate, pick, back: closeBar,
@@ -230,7 +255,8 @@ async function start(saved) {
   snap(S.snap);
   try { raw = await store.load(); } catch (e) { $('#body').innerHTML = `<h1>Kunde inte hämta barerna</h1><p class="muted">${esc(e.message)}</p>`; return; }
   rebuild(); chips();
-  const hash = location.hash.slice(1); if (byId.has(hash)) S.bar = hash;
+  const route = () => { const h = location.hash.slice(1); if (readReview(h)) snap('full'); else if (byId.has(h)) S.bar = h; else return false; return true; };
+  route(); addEventListener('hashchange', () => { if (route()) update(); });
   render();
   store.onChange(r => { raw.reports = r; rebuild(); paint(); if (!S.form) render({ keep: true }); });
   if (store.name !== 'artifact') { if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {}); }

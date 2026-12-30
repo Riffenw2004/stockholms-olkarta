@@ -11,6 +11,10 @@ export const validCl = c => Number.isInteger(c) && c >= 20 && c <= 100;
 
 /** Väger ihop källor och rapporter till ett aktuellt pris, eller null ("Pris saknas"). */
 export function resolvePrice(external, reports, now = Date.now()) {
+  // Ägarens senaste beslut går före allt annat.
+  const ok = reports.find(r => r.approved);
+  if (ok?.kind === 'price') return { price: ok.price, cl: ok.cl ?? null, status: 'approved', at: ok.at, count: 1, recent: 1, disputes: 0, source: null, old: days(ok.at, now) > OLD_DAYS };
+  if (ok) { external = external.filter(e => e.price !== ok.price); reports = reports.filter(r => !r.approved); }
   const groups = new Map();
   const key = (p, c) => p + '/' + (c ?? '?');
   const group = (price, cl) => {
