@@ -3,8 +3,8 @@ import { call, connect } from './net.js';
 import { timeline, sceneAt, nextMoment, spinAt } from './reveal.js';
 
 const MODES = {
-  'after-dark': ['After Dark', 'Dating, sex, cheating'], 'no-filter': ['No Filter', 'Secrets and confessions'], 'party-animals': ['Party Animals', 'Nights that went too far'],
-  'moral-dilemma': ['Moral Dilemma', 'No right answers'], 'dirty-minds': ['Dirty Minds', 'Explicit. You were warned.'], 'wild-card': ['Wild Card', 'All of it, at random'],
+  'after-dark': ['After Dark', 'Exes, cheating, hookups'], 'no-filter': ['No Filter', 'Crimes and secrets'], 'party-animals': ['Party Animals', 'Drugs and blackouts'],
+  'moral-dilemma': ['Moral Dilemma', 'How far would you go?'], 'dirty-minds': ['Dirty Minds', 'Explicit. You were warned.'], 'wild-card': ['Wild Card', 'All of it, at random'],
 };
 const DRINKS = ['', 'Ta 2 klunkar', 'Ta 4 klunkar', 'Drick halva glaset', 'Drick hela glaset'];
 const LENGTHS = [[10, 'Quick'], [15, 'Classic'], [25, 'Long night']];
