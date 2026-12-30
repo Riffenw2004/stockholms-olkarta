@@ -1,0 +1,11 @@
+# Render Blueprint: New > Blueprint > välj repot. Disken gör att rapporterna överlever omstarter.
+services:
+  - type: web
+    name: stockholms-olkarta
+    runtime: docker
+    plan: starter
+    region: frankfurt
+    healthCheckPath: /
+    envVars:
+      - { key: TRUST_PROXY, value: "1" }
+    disk: { name: data, mountPath: /data, sizeGB: 1 }

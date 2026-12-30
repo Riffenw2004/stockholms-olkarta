@@ -1,0 +1,504 @@
+# namn i Overture ; del av adressen ; typ ; kändisnivå 1-3 (redaktionell) ; beskrivning (tom = neutral text)
+Tjoget;Hornsbruksgatan;cocktail;3;Flerfaldigt prisad cocktailbar vid Hornstull, i samma lokaler som vinbar och matsal.
+Akkurat;Hornsgatan 18;ol;3;Klassisk ölbar nära Slussen, känd för belgisk öl, suröl och ett stort whiskysortiment.
+Omnipollos hatt;Hökens;ol;3;Bryggeriet Omnipollos egen bar på Södermalm med egna och gästande tappar, och pizza.
+Omnipollos Flora;Humlegården;ol;2;Omnipollos uteservering i Humlegården. Säsongsöppet.
+Omnipollos Hörna;Närkesgatan;ol;1;
+Kvarnen;Tjärhovsgatan 4;krog;3;Ölhall från 1908 vid Medborgarplatsen med svensk husmanskost. Klassiskt tillhåll för Hammarbysupportrar.
+Pelikan;Blekingegatan;krog;3;Traditionell ölhall på Södermalm med högt i tak och svensk husmanskost.
+Snaps Bar & Bistro;Götgatan 48;krog;2;Restaurang, bar och uteservering vid Medborgarplatsen.
+Södra Teatern;Mosebacke;klubb;3;Teater, konsertscen och barer vid Mosebacke torg.
+Mosebacketerrassen;Mosebacke;takbar;3;Stor uteservering vid Södra Teatern med utsikt över inloppet. Säsongsöppet.
+Champagnebaren;Mosebacke;vin;1;
+Gondolen;Stadsgården 6;takbar;3;Restaurang och bar uppe vid Katarinahissen med utsikt över Slussen och Gamla stan.
+Eriks Vinbar;Stadsgården 6;vin;1;
+Marie Laveau;Hornsgatan 66;klubb;3;Bar, restaurang och källarklubb nära Mariatorget.
+Häktet;Hornsgatan 82;cocktail;2;Bar och restaurang med innergård i en byggnad som en gång var häkte.
+Folkbaren;Hornsgatan 72;krog;1;Bar i Folkoperans hus på Hornsgatan.
+Vänster;Hornsgatan 82;cocktail;1;
+Paradiso;Timmermansgatan;cocktail;2;
+Morfar Ginko;Swedenborgsgatan 13;krog;3;Populär bar med uteservering och innergård vid Mariatorget.
+Lilla Wien;Swedenborgsgatan 20;krog;2;Kvarterskrog och bar på Swedenborgsgatan.
+Bistro Süd;Swedenborgsgatan 8;krog;2;
+Half Way Inn;Swedenborgsgatan 6;pub;2;
+Dryck Vinbar;Swedenborgsgatan 1;vin;1;
+Oliver Twist;Repslagargatan 6;ol;3;Engelskinspirerad ölpub nära Slussen med ett brett utbud av svensk och importerad öl.
+Bar Kaja;Repslagargatan;krog;1;
+The Bishops Arms Bellmansgatan;Bellmansgatan 12;pub;2;
+Söders Hjärta;Bellmansgatan 22;krog;2;
+Hernö Gin Bar;Hornsgatan 1;cocktail;2;Ginbar från svenska destilleriet Hernö.
+Lion Bar Mariatorget;Hornsgatan 55;pub;2;
+Pitchers;Mariatorget;sport;2;
+King Kong;Mariatorget;klubb;1;
+Side Track;Wollmar;klubb;2;Gaybar i källarlokal vid Mariatorget.
+Black & Brown Inn;Hornsgatan 50B;pub;2;Skotskinspirerad pub vid Mariatorget.
+Dovas;Hornsgatan 84;pub;2;Enkel kvarterspub på Hornsgatan, känd för låga priser.
+Dovas;Eriksgatan 53A;pub;2;Enkel kvarterspub vid Fridhemsplan, känd för låga priser.
+Dovas Hornstull;Långholmsgatan 12;pub;1;
+Molly Malone's Södermalm;Hornsgatan;pub;1;
+Southside Pub;Hornsgatan 104;pub;1;
+Beern Play Hornstull;Hornsgatan 138;sport;1;
+Folk & Friends;Hornsgatan 180;ol;1;
+Ölstugan Tullen;Hornsgatan 143;ol;2;Ölbar vid Hornstull.
+Ölkaféet;Hornsbruksgatan;ol;1;
+Hornstulls Bodega;Hornsbruksgatan;vin;2;
+Barbro;Hornstulls Strand;krog;2;
+Debaser Nova;Hornstulls Strand 4;klubb;3;Livescen och klubb vid vattnet i Hornstull.
+Hornstull Beer Garden;Hornstulls Strand 13;ol;1;
+Laika;Långholmsgatan 15B;cocktail;1;
+Barrio;Långholmsgatan 15B;krog;1;
+The Blue Oyster Stockholm;Långholmsgatan 15B;cocktail;1;
+The Old Brewer - Hornstull;Långholmsgatan 3;pub;1;
+Stage bar och kök;Långholmsgatan 24;krog;1;
+Älgen bar;Långholmsgatan 42;krog;1;
+PangPang Festaurang;Långholmsgatan 34;ol;1;
+Boulebar Tanto;Tantogatan;krog;2;Boulebar med mat och dryck vid Tantolunden.
+Zinkens Krog;Ringvägen 14;krog;1;
+Krukan;Rosenlundsgatan 14;sport;2;Sportbar på Rosenlundsgatan, nära Zinkensdamm.
+Bärs & Järn;Ringvägen 39;pub;1;
+Far & Son Ringvägen;Ringvägen 104;pub;1;
+Kingstown;Ringv. 104;krog;1;
+Amici Nostri;Ringvägen 104;krog;1;
+Snövit;Ringvägen;krog;1;
+BrewDog Södermalm;Ringvägen 149B;ol;2;Skotska bryggeriet BrewDogs bar vid Skanstull.
+Restaurang Polhem Söder;Ringvägen 153;pub;1;
+O'Learys;Götgatan 93;sport;2;
+Hallen Södermalm;Götgatan 85A;sport;1;
+Indigo;Götgatan 19;cocktail;1;
+Bauer;Götgatan 15;krog;1;
+Old Beefeater Inn;Götgatan 11;pub;2;
+Stigbergets Fot;Götgatan 5;ol;2;Ölbar från Göteborgsbryggeriet Stigbergets, vid Slussen.
+Patricks Bar;Götgatan 29;pub;1;
+Högbergs;Götgatan 33;pub;1;
+Hirschenkeller;Götgatan 46;ol;1;Källarbar med tysk och österrikisk inriktning.
+Ölverket;Götgatan 62;ol;1;
+Karma Bar;Götgatan 68;krog;1;
+Imperiet;Götgatan 78;klubb;1;
+Holidays American Bar;Götgatan 67;krog;1;
+Mest Bar & Kök;Götgatan 44;krog;1;
+Riche Fenix;Götgatan 40;krog;2;
+Bröderna Olssons Garlic & Shots;Folkungagatan 84;krog;3;Vitlöksrestaurang och bar, känd för sina vitlökssnapsar och shots.
+No Name Bar;Folkungagatan 69;krog;1;
+Big Ben Pub;Folkungagatan;pub;2;Engelskinspirerad pub med livemusik och ståuppkomik.
+Charles Dickens;Folkungagatan 55;pub;2;
+The Bishops Arms - Folkungagatan;Folkungagatan 105;pub;2;
+Retro;Folkungagatan 49;sport;1;
+Carmen;Tjärhovsgatan 14;pub;3;Rustik kvarterspub nära Medborgarplatsen, ett budgetalternativ på Söder.
+Söderkällaren;Tjärhovsgatan 12;krog;1;
+Pet Sounds Bar;Katarinahuset;krog;2;
+Brännerian;Folkungagatan 136;cocktail;2;Bar hos Stockholms Bränneri, som gör egen gin.
+Folii;Erstagatan 21;vin;2;Vinbar på Erstagatan.
+Bar Ninja;Katarina Bangata;vin;1;
+Katarina Ölkafé;Katarina Bangata 27;ol;3;Litet ölkafé på Söder med hantverksöl och rejäla smörgåsar.
+Bara Enkelt;Skånegatan 59;krog;1;
+Grannen;Skånegatan 51;krog;1;
+Bar Agrikultur;Skånegatan 79;cocktail;2;
+Snotty Sound Bar;Skånegatan 90;krog;2;Liten bar vid Nytorget med musiktema.
+Restaurang Nytorget 6;Nytorget 6;krog;2;Kvarterskrog och bar vid Nytorget.
+Urban Deli;Nytorget 4;krog;2;Restaurang, bar och saluhall vid Nytorget.
+Udda;Kocksgatan;krog;1;
+Bonden Bar;Bondegatan;klubb;3;Källarbar och klubb på Bondegatan.
+Restaurang Retro SoFo;Bondegatan 25;sport;1;
+Lokes Bar;Bondegatan 57;pub;1;
+Nada;Åsögatan 140;krog;2;Liten bar i SoFo.
+Mikkeller Stockholm;Östgötagatan 33;ol;1;Danska bryggeriet Mikkellers bar på Södermalm.
+Krogen Soldaten Svejk;Östgötagatan 35;ol;3;Tjeckisk ölkrog på Söder med tjeckisk fatöl och mat.
+Pinocchio kök och bar;Östgötagatan 32;krog;1;
+Lion Bar;Östgötagatan 27;pub;1;
+Baras Backe;Götgatan 33;pub;1;
+Baras Imperium;Medborgarplatsen 25;krog;1;
+Babylon;Björns;krog;2;Bar med stor uteservering vid Björns trädgård.
+Fotografiskas café och restaurang;Stadsgårdshamnen;krog;1;
+Huset Under Bron;Hammarby Slussväg 2;klubb;3;Nattklubb under Skanstullsbron.
+Trädgården;Hammarby Slussväg 2;klubb;3;Stor utomhusklubb under Skanstullsbron. Sommarsäsong.
+Sjöfartsterrassen;Katarinavägen 26;takbar;1;
+# Gamla stan
+Wirströms Pub;Stora Nygatan 13;pub;3;Irländsk pub med källarvalv och livemusik i Gamla stan.
+Stampen;Stora Nygatan 5;krog;3;Klassisk jazz- och bluesscen med bar i Gamla stan.
+The Liffey;Stora Nygatan 40;pub;2;Irländsk pub i Gamla stan med livemusik.
+O'Connells Irish Pub Stockholm;Stora Nygatan 21;pub;2;Irländsk pub med sport på skärmar i Gamla stan.
+Sjätte Tunnan;Stora Nygatan 43;krog;2;Medeltidsinspirerad källarkrog i Gamla stan.
+Tritonia;Stora Nygatan 20;ol;1;
+Ölverkstaden;Stora Nygatan 20;ol;2;Ölbar i Gamla stan.
+Pubologi;Stora Nygatan 20;krog;1;
+Corner Club;Lilla Nygatan 16;cocktail;2;Intim cocktailbar i Gamla stan.
+Tweed;Lilla Nygatan;cocktail;2;Bar i brittisk klubbstil i Gamla stan.
+Älghjärtat;Lilla Nygatan 16;ol;1;
+S:ta Clara Restaurant, Bierhaus and Live Musik Venue;Lilla Nygatan 17;ol;1;Ölhall med livemusik i Gamla stan.
+Gaston - Wine Exploring;Mälartorget 15;vin;2;Vinbar i Gamla stan.
+Restaurang Torget;Mälartorget 13;krog;2;Välkänd gaykrog och bar i Gamla stan.
+The International Bar Stockholm Old Town;Mälartorget 13;pub;1;
+Pharmarium;Stortorget 7;cocktail;3;Cocktailbar vid Stortorget med apotekstema.
+Ardbeg Embassy;Västerlånggatan 68;krog;2;Krog i Gamla stan med stort whiskysortiment och svensk öl.
+Aifur;Västerlånggatan 68B;krog;3;Källarkrog med vikingatema i Gamla stan.
+Corner Bar;Västerlånggatan 66;pub;1;
+Galdr's Krypta;Västerlånggatan;cocktail;1;
+Engelen;Kornhamnstorg 59;klubb;3;Pub och livemusik vid Kornhamnstorg, med nattklubben Kolingen i valven under.
+Lion Bar;Kornhamnstorg 61;pub;1;
+The Temple Bar;Kornhamnstorg 55;pub;1;
+Corvina Enoteca;Kornhamnstorg 47;vin;1;
+Movitz Pub & Restaurang;Tyska Brinken;pub;1;
+Bishop Arms Gamla Stan;Tyska Brinken 36;pub;2;
+Magnus Ladulås;Österlångg;krog;1;
+Den Gyldene Freden;Österlånggatan 51;krog;3;Anrik krog i Gamla stan, öppen sedan 1722 och ägd av Svenska Akademien.
+Zum Franziskaner;Skeppsbron 44;ol;3;Anrik tyskinspirerad ölkrog på Skeppsbron.
+Skeppsbar;Skeppsbron 44;klubb;1;
+Blå Dörren;Södermalmstorg 6;krog;2;Traditionell ölkrog med husmanskost vid Slussen.
+# City / Norrmalm
+Röda Huset;Malmskillnadsgatan 9;cocktail;3;Prisad cocktailbar vid Sergels torg med fokus på nordiska råvaror.
+Tak;Brunkebergstorg 4;takbar;3;Takbar och restaurang vid Brunkebergstorg med nordisk-japansk inriktning.
+Stockholm Under Stjärnorna;Brunkebergstorg;takbar;2;Takterrass med barer vid Brunkebergstorg.
+Taket;Sergels Torg 1;takbar;1;
+Berns Hotel;Näckströmsgatan;klubb;3;Anrikt nöjespalats vid Berzelii park med barer, restaurang och klubb.
+Café Opera;Karl;klubb;3;Klassisk nattklubb i Operans hus med anor från 1980.
+Harry B James;Kungsträdgården;pub;2;Rockbar i Kungsträdgården.
+Fasching;Kungsgatan 63;klubb;3;Jazzklubb och livescen med klubbkvällar, öppen sedan 1977.
+Nalen Bar;Regeringsgatan 74;krog;2;
+Le Hibou;Arsenalsgatan 6;cocktail;3;Cocktailbar högst upp i Bank Hotel.
+Bonnie's;Arsenalsgatan 6;krog;1;
+Chin Chin;Arsenalsgatan;cocktail;1;
+Guldbaren;Norrmalmstorg;cocktail;2;Hotellbar på Nobis Hotel vid Norrmalmstorg.
+Village;Norrmalmstorg 4;klubb;1;
+Hallwylska;Hamngatan 4;krog;2;Bar och restaurang på Hallwylska museets innergård.
+Berzelibar;Hamngatan 2;krog;1;
+Americain;Hötorget 13-15;cocktail;2;Bar på hotellet Haymarket vid Hötorget.
+Acoustic;Kungsgatan 70;krog;1;
+Bar Nordic;Vasagatan 52;cocktail;1;
+ICEBAR Stockholm;Vasaplan 4;cocktail;3;Bar byggd av is från Torneälven, med minusgrader året runt.
+HIGH Bar Stockholm;Vasagatan 1;takbar;1;
+The Capital;Vasagatan 22;takbar;1;
+MAP Petite Maison;Vasagatan 38;cocktail;1;
+The Flying Dog;Vasagatan 52;pub;1;
+Internationella Pressklubben;Vasagatan 50;krog;1;
+The Bishops Arms;Vasagatan 7;pub;2;
+Belgobaren;;ol;2;
+World of Beer;Lilla Bantorget;ol;1;
+John Scott's Lilla Bantorget;Torsgatan 1;pub;2;
+German Beer Hall Gallerian;Regeringsgatan 29;ol;1;
+Crispin’s Place;Regeringsgatan 19;ol;1;
+Galway's Irish Pub;Kungsgatan 24;pub;2;
+Wirströms Pub City;Kungsgatan;pub;1;
+The Auld Dub;Holländargatan 1;pub;2;Irländsk pub nära Hötorget.
+Kings Table;Sveavägen 64;pub;1;
+Monks Café;Sveav. 39;ol;2;Bryggpub och ölbar på Sveavägen.
+Vallonen Pub & Bistro;Kungsgatan 56;pub;1;
+Jokes Aside;Regeringsgatan 52;cocktail;1;
+Oxen;Malmskillnadsgatan 46;cocktail;1;
+MELT;Malmskillnadsgatan 45;cocktail;1;
+Kapten Jack;Malmskillnadsgatan;pub;1;
+Pub Oxsvansen;Malmskillnadsgatan 46;pub;1;
+Golden Hits;Kungsgatan 29;klubb;2;Nattklubb och nöjesrestaurang på Kungsgatan.
+Cachette;Regeringsgatan 111;vin;1;
+Pitcher's;Regeringsgatan 113;sport;1;
+Solidaritet;Lästmakargatan 3;klubb;2;Nattklubb nära Stureplan med inriktning på elektronisk musik.
+Kura Stockholm;Jakobsbergsgatan 15;cocktail;1;
+Sally’s Cocktailbar;Tegelbacken;cocktail;1;
+The Queen's Head;Drottninggatan 108;pub;2;
+The International Bar & Restaurant;Drottninggatan;pub;1;
+Pickwick Restaurant & Pub;Drottninggatan 6;pub;2;
+Höjden;Sveavägen 44;cocktail;2;Bar högst upp i Sveavägen 44.
+La boom Stockholm;Sveavägen 41;klubb;1;
+Mono;Norrlandsgatan 24;klubb;1;
+International Bar;Norrlandsgatan 23;pub;1;
+Hard Rock Cafe Stockholm;Vasagatan 26;krog;2;
+# Östermalm
+Riche;Birger Jarlsgatan 4;krog;3;Brasseri och bar vid Stureplan, en klassisk mötesplats i Stockholms uteliv.
+Lilla Baren;Birger Jarlsgatan 4;cocktail;3;Riches mindre bar, med dj:ar och konst på väggarna.
+Teatergrillen;Nybrogatan 3;krog;2;Klassisk krog med teatertema, granne med Riche.
+Sturehof Utebaren;;krog;3;
+Obaren;Stureplan 2;klubb;3;Bar i Sturehof med dj och livemusik.
+Sturecompagniet;Sturegatan 4;klubb;3;Stor nattklubb i flera plan vid Stureplan.
+V Club;Sturegatan 4;klubb;1;
+Hell's Kitchen;Sturegatan 4;klubb;2;
+Spy Bar;Birger Jarlsgatan 20;klubb;3;Klassisk nattklubb vid Stureplan.
+Lucy's Flower Shop;Birger Jarlsgatan 20;cocktail;3;Prisad cocktailbar i källarplan vid Stureplan.
+East;Stureplan 13;klubb;2;Asiatisk restaurang som blir bar och klubb till sent.
+The Bull and Bear Inn;Birger Jarlsgatan 16;pub;1;
+The Office Stureplan;Birger Jarlsgatan 22;krog;1;
+The Sparrow Vinbar;Birger Jarlsgatan 24;vin;1;
+A Bar Called Gemma;Grev Turegatan 30;cocktail;3;Uppmärksammad cocktailbar på Grev Turegatan.
+Penny & Bill;Grev Turegatan 30;cocktail;2;
+Hillenberg;Humlegårdsgatan 14;krog;2;Brasseri och bar nära Humlegården.
+Restaurang Prinsen;Mäster Samuelsgatan;krog;3;Klassisk krog från 1897 med konstnärs- och författartradition.
+Tyge & Sessil;Brahegatan 4;vin;3;Vinbar på Östermalm.
+Jessie’s Bar;Brahegatan 3;krog;1;
+St Andrews Inn;Nybrogatan 46;pub;1;
+Batard;Nybrogatan 5;vin;1;
+Tilt Bar;Nybrogatan 16;krog;1;
+The Soap Bar;Nybrogatan 1;klubb;2;
+The Bishops Arms - Linnégatan;Linnégatan 1;pub;1;
+Hotellet;Linnégatan 18;klubb;1;
+Tudor Arms;Grevgatan 31;pub;3;Traditionell engelsk pub på Östermalm, öppnad 1969.
+The Londoner;Karlavägen 52;pub;2;
+Diplomat Cocktail Bar;Strandvägen 7C;cocktail;2;Hotellbar på Hotel Diplomat vid Strandvägen.
+O'Learys Östermalm;Storgatan 27;sport;1;
+Hasan's Pub;Riddargatan 17;pub;1;
+Cuckoo;Artillerigatan 56;krog;1;
+Laroy;Biblioteksgatan 21;klubb;2;
+Room 101;Humlegårdsgatan 23;klubb;1;
+Rumble;Birger Jarlsgatan;cocktail;1;
+Charles • Rooftop • Stockholm;Nybrokajen 9;takbar;2;
+Strandbryggan;;krog;2;
+Ölbryggan;Djurgårdsstrand 9;ol;1;Uteservering vid Spritmuseum på Djurgården.
+Biergarten;Allmänna;ol;1;
+Moderna Bar;Skeppsholmen;vin;1;
+# Vasastan
+Tennstopet;Dalagatan 50;krog;3;Anrik krog vid Odenplan med husmanskost, pub och dart.
+Wasahof;Dalagatan 46;krog;2;Bistro och bar i Vasastan med inriktning på skaldjur.
+Musslan;Dalagatan 46;klubb;2;Liten bar bredvid Wasahof.
+Tranan;Karlbergsvägen 14;krog;3;Klassisk krog vid Odenplan med källarbar.
+Storstad;Odengatan 41;krog;3;Populär bar och restaurang på Odengatan.
+The Bishops Arms, Odengatan (Stockholm);Odengatan 41;pub;1;
+The Flying Horse;Odengatan 44;pub;2;
+Molly Malone's;Odengatan 83;pub;1;
+Bryggeriet Sportbar;Odengatan 60;sport;1;
+The Doors;Odengatan 35;pub;1;
+Combo Vinbaren;Odengatan 52;vin;1;
+Parklådan;Vasaparken;krog;1;
+Man in the Moon;Tegnérgatan 2C;pub;3;Pub och restaurang på Tegnérgatan med brett ölutbud.
+Bierhaus;Tegnérgatan 10;ol;1;
+Limerick Irish Pub;Tegnérgatan 10;pub;2;
+Rhonda Bar;Tegnérgatan 9;krog;1;
+Savant Bar;Tegnérgatan 4;vin;2;Vinbar på Tegnérgatan.
+Lilla Ljunggren;Tegnérgatan 11;krog;1;
+Greg’s Bar;Tulegatan;cocktail;1;
+The Churchill Arms;Tulegatan 21;pub;1;
+Swing By Golfbaren;Surbrunnsgatan 46;krog;1;Bar med minigolf inomhus.
+Boulebar Surbrunn;Surbrunnsgatan 46;krog;2;Boulebar med mat och dryck i Vasastan.
+Erlands;Gästrikegatan 1;cocktail;2;Liten cocktailbar i Vasastan.
+Tiki Room;Birkagatan 10;cocktail;2;Tikibar med romdrinkar i Birkastan.
+Bagpiper's Inn;Rörstrandsgatan 21;pub;2;Skotskinspirerad pub på Rörstrandsgatan.
+Boomerang Bar Stockholm;Rörstrandsgatan 21;pub;1;
+Lundberg pub & restaurang;Rörstrandsgatan 12;pub;1;
+The International Bar & Restaurant;Rörstrandsgatan 11;pub;1;
+The Bishops Arms;Sankt Eriksgatan 115;pub;2;
+20hundra5;Sankt Eriksgatan 102;cocktail;1;
+Avec vinbar;Sankt Eriksgatan 100;vin;1;
+Cliff Barnes Bränneri;;krog;1;
+Pub Anchor;Sveavägen 90;pub;2;Rockpub på Sveavägen med livemusik.
+More is More Bar;Sveavägen 53;krog;1;
+Lion Bar;Sveavägen 74;pub;1;
+Retro Bar & Restaurant;Sveavägen 120;sport;1;
+O'Learys Sveaplan;Sveavägen 143;sport;1;
+The Old Brewer - Vasastan;Luntmakargatan 98;pub;1;
+Lion Bar Vasastan;Roslagsgatan 20;pub;1;
+The Kingstone Arms;Kungstensgatan 55;pub;1;
+Television Brewing Co;Västmannagatan 69;ol;1;
+German Beer Hall Norrtull;Norrtullsgatan 24;ol;1;
+Local Pub Vasastan;Ynglingagatan 24;pub;1;
+Pub Stringfellows;Torsgatan 48;pub;1;
+Hilma;Torsgatan 10;cocktail;1;
+# Kungsholmen
+Göken;Pontonjärgatan 28;krog;2;Kvarterskrog och bar på Kungsholmen.
+Mälarpaviljongen;Norr Mälarstrand 64;krog;3;Uteservering på bryggor i Mälaren, känd HBTQ-mötesplats. Säsongsöppet.
+Orangeriet;Norr Mälarstrand;krog;3;Bar och restaurang vid vattnet på Norr Mälarstrand.
+Boulebar Rådhuset;Nere I T-Banan;krog;2;Boulebar med mat och dryck vid Rådhusets tunnelbana.
+Boulebar Rålambshov;Smedsudd;krog;2;Boulebar med mat och dryck i Rålambshovsparken.
+BrewDog Kungsholmen;Eriksgatan 56;ol;2;Skotska bryggeriet BrewDogs bar vid Fridhemsplan.
+Bar 08;Fridhemsgatan 18;sport;1;
+Nya Bar 08;Hantverkargatan 90;sport;1;
+Restaurang Löwenbräu;Fridhemsplan;ol;2;Tyskinspirerad ölkrog vid Fridhemsplan.
+Nivå 22;Fridhemsgatan 17;krog;1;
+The Ship;Eriksgatan 36;pub;1;
+Stockholm Copperfields;Sankt Eriksgatan;pub;2;
+Theodora Pub & Bar;Sankt Eriksgatan;pub;1;
+Flying Scotsman Inn;Fleminggatan 28;pub;1;
+Fleming Beer & Food;Fleminggatan 7;ol;1;
+Mackinlays Inn;Fleminggatan 85;pub;1;
+Kungsholmens Vinbar;Fleminggatan 62;vin;1;
+The Seven;Fleminggatan 39;cocktail;1;
+Eker;Fleminggatan 45;cocktail;1;
+Old George Inn;Scheelegatan 12;pub;1;
+Lemon Bar;Scheelegatan 8;krog;2;Kvartersbar med dansgolv på Scheelegatan.
+The International Bar Kungsholmen;Hantverkargatan 36;pub;1;
+Bankomat Hornsbergs Strand;;ol;1;
+Strandbaren;Hornsbergsstrand 91;krog;1;
+# Söderort / Slakthusområdet / Solna
+Slakthuset;Slakthusgatan 6;klubb;3;Nattklubb i Slakthusområdet med takterrass.
+Fållan;Hallgränd;klubb;3;Konsertscen och nattklubb i Slakthusområdet.
+Hosoi;Förbindelsehallen;klubb;2;Musikbar med fokus på ljudkvalitet i Slakthusområdet.
+Solen;;krog;1;
+12 Olearys Tele 2;Arenaslingan 6;sport;1;
+Enzo's;Arenavägen 75;sport;1;
+Ölstugan Gullmarsplan;Gullmarsplan 8;ol;1;
+Landet;Ericssons;klubb;2;Krog med bar och klubbscen vid Telefonplan.
+Boulebar Liljeholmen;Liljeholmsvägen 14;krog;1;
+Biggles Bar;Jan-Inghe;sport;1;
+Omnipollos Kyrka;Sturegatan 41;ol;2;Omnipollos bryggeri och ölbar i en tidigare kyrka i Sundbyberg.
+The Bishops Arms;Landsvägen 49;pub;1;
+Lion Bar Arenastaden;Evenemangsgatan 30;sport;1;
+Dick Turpin Pub;Solnavägen 55;pub;1;
+O'Learys;Stjärntorget 2;sport;1;
+The Black Swan;Sjövikskajen 24;pub;1;
+3Sixty Skybar;Sjövikskajen;takbar;1;
+# Restauranger
+Frantzén;Klara Norra;restaurang;3;Björn Frantzéns gourmetrestaurang med tre stjärnor i Guide Michelin.
+Operakällaren;Karl Xii:S Torg 3;restaurang;3;Klassisk finkrog i Operahuset.
+AIRA;Biskopsvägen;restaurang;3;Gourmetrestaurang vid vattnet på Djurgården.
+Adam/Albin;Rådmansgatan 16;restaurang;3;
+Ekstedt;Humlegårdsgatan 17;restaurang;3;Restaurang där maten lagas över öppen eld.
+Etoile;Norra Stationsgatan;restaurang;2;
+Sushi Sho;Upplandsgatan 45;restaurang;3;Liten sushirestaurang i Vasastan.
+Lilla Ego;Västmannagatan 69;restaurang;3;Populär kvarterskrog i Vasastan.
+Restaurang Farang;Tulegatan 7;restaurang;3;Sydostasiatisk restaurang i ett tidigare elverk.
+Bord;Roslagsgatan 43;restaurang;2;
+Brasserie Astoria;Nybrogatan 15;restaurang;3;Brasseri i den gamla biografen Astoria.
+Mathias Dahlgren Matbaren;Blasieholmshamnen;restaurang;3;Mathias Dahlgrens restaurang på Grand Hôtel.
+Seafood Gastro;Blasieholmshamnen;restaurang;2;
+Restaurant Verandan;Blasieholmshamnen;restaurang;2;Grand Hôtels veranda, känd för smörgåsbord.
+Punk Royale;Folkungagatan 128;restaurang;3;Avsmakningsrestaurang med lekfull och högljudd stil.
+Persona;Torstenssonsgatan;restaurang;2;
+Dashi;Rådmansgatan 23;restaurang;2;
+Celeste;Torkel;restaurang;2;
+Restaurang Triton;Ringvägen 87;restaurang;1;
+Miss Voon;Sturegatan 22;restaurang;2;
+Lisa Elmqvist;Nybrogatan 31;restaurang;3;Klassisk fiskrestaurang i Östermalms saluhall.
+Wedholms Fisk & Restaurang;Nybrokajen 17;restaurang;3;Klassisk fiskrestaurang vid Nybroviken.
+Restaurang B.a.r.;Blasieholmsgatan;restaurang;2;Fisk- och skaldjursrestaurang på Blasieholmen.
+Wärdshuset Ulla Winbladh;Rosendalsvägen 8;restaurang;3;Värdshus på Djurgården med svensk husmanskost.
+Villa Godthem;Rosendalsvägen 9;restaurang;2;
+Restaurang Hasselbacken;Hazeliusbacken;restaurang;2;
+Blå Porten;Djurgårdsvägen 64;restaurang;2;Trädgårdskafé och restaurang intill Liljevalchs.
+Djurgårdsbrunn;Djurgårdsbrunnsvägen;restaurang;2;
+Josefina;Galärvarvsvägen;restaurang;2;Restaurang och uteservering på Djurgården.
+Rolfs Kök;Tegnérgatan 41;restaurang;3;Välkänd kvarterskrog i Vasastan.
+Portal;Sankt Eriksplan 1;restaurang;2;
+NISCH;Dalagatan 42;restaurang;1;
+Grus Grus;Karlbergsvägen 14;vin;2;
+Agrikultur;Roslagsgatan 43;restaurang;2;
+Svartengrens;Tulegatan 24;restaurang;2;Köttrestaurang i Vasastan.
+Tutto Bello;Tegnérlunden;restaurang;1;
+Tradition;Tulegatan 10;restaurang;1;
+Döden i Grytan;Norrtullsgatan 61;restaurang;2;Italiensk restaurang i Vasastan.
+Babette;Roslagsgatan 6;restaurang;2;
+Lao Wai;Luntmakargatan 74;restaurang;2;Vegetarisk kinesisk restaurang.
+Arirang;Luntmakargatan 65;restaurang;2;Koreansk restaurang.
+Shibumi;Kungstensgatan 2;restaurang;1;
+Koreana;Luntmakargatan 76;restaurang;1;
+Flippin' Burgers;Observatoriegatan 8;restaurang;3;Hamburgerrestaurang i Vasastan.
+Tennstopet Grill;Odengatan 72;restaurang;1;
+800 Grader;Sigtunagatan 17;restaurang;1;
+Giro;Sveavägen 46;restaurang;1;
+Bleck;Katarina Bangata;restaurang;2;Restaurang och bar med stor uteservering på Söder.
+Nook;Åsögatan 176;restaurang;1;
+Woodstockholm;Mosebacke Torg;restaurang;2;
+Hermans;Fjällgatan 23B;restaurang;3;Vegetarisk buffé på Fjällgatan med utsikt över inloppet.
+Chutney Bar & Matsal;Katarina Bangata;restaurang;2;Vegansk restaurang på Söder.
+Meatballs For The People;Nytorgsgatan 30;restaurang;3;Restaurang specialiserad på köttbullar.
+Blue Light Yokohama;Åsögatan 170;restaurang;2;
+Koh Phangan;Skånegatan 57;restaurang;3;Thairestaurang med strandinspirerad inredning.
+Franky's Burger;Blekingegatan 36;restaurang;1;
+La Neta Söder;Östgötagatan 12B;restaurang;2;
+La Neta;Barnhusgatan 2;restaurang;2;Taqueria i city.
+Barrels Burgers & Beer;Stora Nygatan 20;restaurang;2;
+Barrels Burgers & Beer;Smålandsgatan 22;restaurang;1;
+Linje Tio;Hornsbruksgatan 24;restaurang;2;Matsal vid Hornstull, i samma lokaler som Tjoget.
+Racamaca;Wollmar;restaurang;2;
+Restaurang Kryp In;Timmermansgatan 22;restaurang;1;
+Meno Male;Krukmakargatan 1;restaurang;1;
+Meno Male;Hantverkargatan 14;restaurang;2;
+Meno Male;Roslagsgatan 15;restaurang;1;
+Bananas;Katarina Bangata 20;restaurang;1;
+Vina;Sofiagatan 1;vin;2;
+Växthuset;Hammarby Slussväg 2;restaurang;1;
+The Hills;Götgatan 29;restaurang;1;
+Kryp In;Prästgatan 17;restaurang;2;Liten restaurang i Gamla stan med svensk mat.
+Slingerbulten;Stora Nygatan 24;restaurang;1;
+Pastis;Baggensgatan;restaurang;2;
+Restaurant Tradition;Österlånggatan 1;restaurang;1;
+Vapiano;Munkbrogatan 8;restaurang;1;
+Texas Longhorn;Svartmangatan 11;restaurang;1;
+Texas Longhorn;Fleminggatan 27;restaurang;1;
+Texas Longhorn Slussen;Sankt Paulsgatan;restaurang;1;
+KB;Smålandsgatan 7;restaurang;3;Klassisk krog i Konstnärshuset.
+Vassa Eggen;Birger Jarlsgatan 29;restaurang;3;Köttrestaurang vid Stureplan.
+Zink Grill;Biblioteksgatan 5;restaurang;2;
+Sperling & Co;Sturegatan 6;restaurang;1;
+Nosh and Chow;Norrlandsgatan 24;restaurang;2;
+Nour;Norrlandsgatan 24;restaurang;2;
+Surfers Stockholm;Norrlandsgatan 24;restaurang;1;
+Waipo;Jakobsbergsgatan 15;restaurang;2;
+Boqueria;Jakobsbergsgatan 17;restaurang;2;Tapasrestaurang i Mood-gallerian.
+Smak;Oxtorgsgatan 14;restaurang;2;
+Lebanon Meza Lounge;Hamngatan 6;restaurang;1;
+Grill;Drottninggatan 89;restaurang;2;
+Restaurang Underbar;Drottninggatan 102;restaurang;2;
+Mancini;Tunnelgatan;restaurang;1;
+Carousel;Gustav Adolfs Torg 20;restaurang;1;
+Bakfickan;Jakobs Torg 12;restaurang;2;Operakällarens mindre krog med svensk husmanskost.
+Restaurant Kajsas Fisk;Hötorget 3;restaurang;2;Fiskrestaurang i Hötorgshallen.
+Bistro Bestick;Bryggargatan 8;restaurang;1;
+Vigårda;Norrlandsgatan 13;restaurang;1;
+Berns Asiatiska;Berzelii Park 9;restaurang;2;
+Beirut Café;Nybrogatan 29;restaurang;1;
+Brasserie bobonne;Storgatan 12;restaurang;2;
+Copine;Kommendörsgatan 23;restaurang;1;
+Kommendören;Kommendörsgatan 7;restaurang;2;
+Restaurang Hantverket;Sturegatan 15;restaurang;2;
+Restaurant Artilleriet;Artillerigatan 12;restaurang;1;
+Schmaltz Bar and Delicatessen;Nybrogatan 19;restaurang;2;
+Speceriet;Artillerigatan 14;restaurang;2;
+Doma;Nybrogatan 48;restaurang;1;
+Koh Phangan;Nybrogatan 8;restaurang;1;
+Restaurang Cypern;Valhallavägen 50;restaurang;1;
+Agnes;Norra Agnegatan 43;restaurang;2;
+Restaurant Ag;Kronobergsgatan 37;restaurang;3;Köttrestaurang på Kungsholmen.
+Spisa hos Helena;Scheelegatan 18;restaurang;2;
+Kryp In - Kungsholmen;Norra Agnegatan;restaurang;1;
+Stadshuskällaren;Hantverkargatan 1;restaurang;2;Restaurang i Stadshuset som även serverar Nobelmenyer.
+Trattorian;Norr Mälarstrand;restaurang;2;Italiensk restaurang vid vattnet.
+Lily's Burger;Hornsbergs Strand 47;restaurang;1;
+Primo Ciao Ciao;Hornsbergs Strand 77;restaurang;1;
+Winterviken;Vinterviksvägen;restaurang;2;Restaurang i en gammal fabriksbyggnad i Vinterviken.
+Haga Forum;Annerovägen 4;restaurang;1;
+Nem Nem Quan;Åsögatan 90;restaurang;1;
+# Fler nattklubbar
+309;Sturegatan 4;klubb;1;
+Heaven's Gate;Sturegatan 4;klubb;1;
+The Rabbit Hole;Sturegatan 4;klubb;1;
+Wall;Sturegatan 4;klubb;2;
+Kolingen;Kornhamnstorg 59;klubb;2;Nattklubb i valven under Engelen.
+The Secret Garden;Kornhamnstorg 59;klubb;1;
+Black Diamond;Kungsgatan 56;klubb;1;
+Kristall;Kungsgatan 56;klubb;1;
+Bambaataa Bambaataa;Kungsgatan 63;klubb;1;
+Le Bon Palais;Barnhusgatan 2;klubb;2;
+Hus 7;Styckmästargatan 10;klubb;2;Klubb- och konsertlokal i Slakthusområdet.
+Kraken Sthlm;Rökerigatan;klubb;1;
+F12terrassen;Fredsgatan 12;klubb;2;Uteklubb vid Konstakademien. Sommarsäsong.
+Hyde Stockholm;Jakobsbergsgatan 15;klubb;1;
+GLORY;Sveavägen 36;klubb;1;
+The Vault;Sveavägen 36;klubb;1;
+The White Room;Jakobsbergsgatan 29;klubb;2;
+ROSA Stockholm;Jakobsbergsgatan 27;klubb;1;
+Eden By Mlc;Jakobsbergsgatan 13;klubb;1;
+END Nightclub;Jakobs Torg 10;klubb;1;
+MOON MOTEL;Lästmakargatan 3;klubb;1;
+POINT Stockholm;Lästmakargatan 8;klubb;1;
+Club X;Regeringsgatan 61;klubb;1;
+Nattklubb 05;Eriksgatan 51;klubb;1;
+Studio 64;Fleminggatan 64;klubb;1;
+M5 La Casa de la Musica Cubana;Malmtorgsgatan 5;klubb;1;
+La Havana Vieja Salsa Club SE;Sveavägen 108;klubb;1;
+Ego Nattklubb;Hornsgatan 66B;klubb;1;
+Kuma Stockholm;Hornsgatan 66B;klubb;1;
+Reason STHLM;Götgatan 99;klubb;1;
+Wallmans Salonger;Teaterg. 3;klubb;2;Showkrog med mat, uppträdanden och nattklubb.
+Fou;Hamngatan 2;klubb;1;
+Växthuset;Humlegårdsgatan 26;klubb;1;
+Kyoto;Linnégatan 18;klubb;1;
+Klubb Göta;Folkungagatan 45;klubb;1;
+Haket Bar & Karaoke;Folkungagatan 69;klubb;1;
+# Tillagda för att menyn med ölpris finns publicerad
+Phil's Burger;Magnus Ladulåsgatan 2;restaurang;1;Hamburgerrestaurang och sportbar på Söder.
+Happy India;Sankt Paulsgatan 35A;restaurang;1;Indisk restaurang vid Mariatorget.
+Stavros Taverna;Fatburstrappan 20;restaurang;1;Grekisk taverna nära Medborgarplatsen.
+Bryggans Kök & Bar;Tegelviksgatan 85;restaurang;1;
+Rydbergs Bar & Matsal;Drottninggatan 88;restaurang;1;
+Mellow Bar;Birkagatan 10;krog;1;
+Saffran;Kungsholmsgatan 24;restaurang;1;
+Brasserie Astrid;Mälartrappan 5;restaurang;1;
+The Public Sundbyberg;Esplanaden;restaurang;1;
+Caliente Tapas Bar;Adolf Fredriks;restaurang;1;
+La Olita;Skånegatan;restaurang;1;
+Via Vai Ristorante;Vanadisvägen 18;restaurang;1;
