@@ -37,13 +37,13 @@ function Detail({ purchase: p }: { purchase: Purchase }) {
   ]
 
   return (
-    <Page title={p.product_name} back="/purchases" actions={<>
+    <Page title={p.product_name} back="/purchases" stacked actions={<>
       <IconButton icon={Trash2} label="Delete purchase" onClick={() => setSheet('delete')} />
       <LinkButton to={`/purchases/${p.id}/edit`} icon={Pencil}>Edit</LinkButton>
     </>}>
       <div className="detail">
         <div>
-          <div className="card hero">
+          <div className="card hero ticket">
             <PurchaseImage purchase={p} large />
             <div className="hero-price"><b>{formatMoney(p.price, p.currency)}</b><span>{[p.store, formatDate(p.purchase_date, now)].filter(Boolean).join(', ')}</span></div>
             <Lifeline purchase={p} warranties={warranties} />

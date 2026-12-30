@@ -1,4 +1,4 @@
-import { PackagePlus, Plus, RotateCcw, ScanLine, Search, ShieldCheck } from 'lucide-react'
+import { LayoutGrid, List, PackagePlus, Plus, RotateCcw, ScanLine, Search, ShieldCheck } from 'lucide-react'
 import { useState, type ReactNode } from 'react'
 import { NavLink } from 'react-router-dom'
 import { daysBetween, formatDate, relativeDays } from '@domain/dates.ts'
@@ -9,7 +9,7 @@ import type { Purchase, PurchaseCategory, Warranty } from '@domain/types.ts'
 import { optionsOf, PURCHASE } from '../lib/labels.ts'
 import { useArchive } from '../state/archive.tsx'
 import { Chips, Empty, Glyph, LinkButton, Page, Pill, Row, Section } from '../ui/kit.tsx'
-import { daysText, PurchaseImage, PurchaseRow, toneFor, useReturn, WindowBar } from '../ui/items.tsx'
+import { daysText, PurchaseImage, PurchaseRow, PurchaseTile, toneFor, useReturn, WindowBar } from '../ui/items.tsx'
 
 const Tabs = () => (
   <nav className="tabs" aria-label="Purchases">
@@ -17,7 +17,12 @@ const Tabs = () => (
   </nav>
 )
 
+const VIEW = 'keeper-purchase-view'
+const savedView = () => { try { return localStorage.getItem(VIEW) === 'list' ? 'list' : 'shelf' } catch { return 'shelf' } }
+
 export function Purchases() {
+  const [view, setView] = useState<'shelf' | 'list'>(savedView)
+  const show = (v: typeof view) => { setView(v); try { localStorage.setItem(VIEW, v) } catch { /* private mode */ } }
   const { archive, now } = useArchive()
   const [text, setText] = useState('')
   const [category, setCategory] = useState<PurchaseCategory | 'all'>('all')
@@ -47,8 +52,13 @@ export function Purchases() {
             options={[{ value: 'all' as const, label: 'All' }, ...optionsOf(PURCHASE).filter((o) => used.has(o.value))]} />
           {rows.length ? (
             <>
-              <p className="summary">{rows.length} {rows.length === 1 ? 'purchase' : 'purchases'}, {formatTotals(totals, archive.profile.currency)}</p>
-              <div className="card list">{rows.slice(0, limit).map((p) => <PurchaseRow key={p.id} purchase={p} />)}</div>
+              <div className="summary"><p>{rows.length} {rows.length === 1 ? 'purchase' : 'purchases'}, {formatTotals(totals, archive.profile.currency)}</p>
+                <div className="switch" role="group" aria-label="Layout">
+                  <button type="button" aria-label="Shelf" aria-pressed={view === 'shelf'} onClick={() => show('shelf')}><LayoutGrid size={18} /></button>
+                  <button type="button" aria-label="List" aria-pressed={view === 'list'} onClick={() => show('list')}><List size={18} /></button>
+                </div></div>
+              {view === 'shelf' ? <div className="shelf">{rows.slice(0, limit).map((p) => <PurchaseTile key={p.id} purchase={p} />)}</div>
+                : <div className="card list">{rows.slice(0, limit).map((p) => <PurchaseRow key={p.id} purchase={p} />)}</div>}
               {rows.length > limit && <button type="button" className="btn quiet center" onClick={() => setLimit(limit + 60)}>Show more</button>}
             </>
           ) : <Empty icon={Search} title="No matches">Try another word or category.</Empty>}

@@ -1,9 +1,10 @@
-import { Bell, CalendarCheck, CreditCard, FilePlus2, PackagePlus, ReceiptText, ScanLine, ShieldCheck } from 'lucide-react'
+import { CalendarCheck, CreditCard, FilePlus2, PackagePlus, ReceiptText, ScanLine, ShieldCheck } from 'lucide-react'
+import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { addDays, daysBetween, formatShortDate, relativeDays } from '@domain/dates.ts'
 import { formatMoney } from '@domain/money.ts'
 import { queryPurchases, querySubscriptions } from '@domain/query.ts'
-import { upcoming } from '@domain/reminders.ts'
+import { upcoming, type Reminder, type UpcomingEvent } from '@domain/reminders.ts'
 import { warrantyStatus } from '@domain/status.ts'
 import { REMINDER_ICON } from '../lib/labels.ts'
 import { useArchive } from '../state/archive.tsx'
@@ -24,22 +25,17 @@ export function Home() {
   return (
     <Page title={name ? `${greeting()}, ${name}` : greeting()}>
       {nothing ? <FirstSteps /> : (
-        <div className="home">
+        <div className="home dash">
           <div className="home-main">
-            <Section title="Needs your attention" more={reminders.length > 4 && <Link to="/notifications">All {reminders.length}</Link>}>
+            <Section title="Needs your attention" more={reminders.length > 1 && <Link to="/notifications">All {reminders.length}</Link>}>
               {reminders.length ? (
-                <div className="attention">
-                  {reminders.slice(0, 4).map((r) => {
-                    const Icon = REMINDER_ICON[r.kind]
-                    return (
-                      <Link key={r.key} to={r.link} className={r.urgent ? 'danger' : 'warn'}>
-                        <span className="count">
-                          {r.daysLeft > 0 ? <><b>{r.daysLeft}</b><small>{r.daysLeft === 1 ? 'day' : 'days'}</small></> : <Icon size={24} />}
-                        </span>
-                        <span className="row-main"><b>{r.title}</b><small>{r.detail}</small></span>
-                      </Link>
-                    )
-                  })}
+                <div className="deck" role="group" aria-label="Needs your attention">
+                  {reminders.slice(0, 8).map((r) => (
+                    <Link key={r.key} to={r.link} className={r.urgent ? 'danger' : 'warn'}>
+                      <Countdown reminder={r} />
+                      <span className="row-main"><b>{r.title}</b><small>{r.detail}</small></span>
+                    </Link>
+                  ))}
                 </div>
               ) : (
                 <div className="card clear"><CalendarCheck size={22} /><span><b>Nothing needs you right now</b><small>Reminders show up here before a deadline.</small></span></div>
@@ -52,9 +48,9 @@ export function Home() {
               <Link to="/subscriptions/new"><CreditCard size={20} />Subscription</Link>
               <Link to="/documents/new"><FilePlus2 size={20} />Document</Link>
             </nav>
-            <Recent />
+            <div className="recent"><Recent /></div>
           </div>
-          <Upcoming />
+          <div className="side"><Calendar /></div>
         </div>
       )}
     </Page>
@@ -91,24 +87,57 @@ function Overview() {
   )
 }
 
-function Upcoming() {
+const WEEKDAYS = ['M', 'T', 'W', 'T', 'F', 'S', 'S']
+
+/** Five weeks from this Monday. Tap a marked day to see only that day. */
+function Calendar() {
   const { archive, now } = useArchive()
-  const events = upcoming(archive, now, 30)
-  const shown = events.slice(0, 8)
+  const [picked, setPicked] = useState<string | null>(null)
+  const start = addDays(now, -((new Date(`${now}T12:00:00Z`).getUTCDay() + 6) % 7))
+  const days = Array.from({ length: 35 }, (_, i) => addDays(start, i))
+  const events = upcoming(archive, now, daysBetween(now, days[34]))
+  const byDay = new Map<string, UpcomingEvent[]>()
+  for (const e of events) byDay.set(e.date, [...(byDay.get(e.date) ?? []), e])
+  const day = picked && byDay.has(picked) ? picked : null
+  const shown = day ? byDay.get(day)! : events.slice(0, 4)
   return (
-    <Section title="Coming up">
-      {shown.length ? (
-        <ol className="card agenda">
-          {shown.map((e, i) => (
+    <Section title="Coming up" more={day && <button type="button" className="link" onClick={() => setPicked(null)}>Show next</button>}>
+      <div className="card calendar">
+        <div className="weekdays" aria-hidden>{WEEKDAYS.map((d, i) => <span key={i}>{d}</span>)}</div>
+        <div className="days">{days.map((d) => {
+          const on = byDay.get(d)
+          const number = Number(d.slice(8))
+          const label = <>{number}{number === 1 && <small>{formatShortDate(d).slice(0, 3)}</small>}</>
+          const look = d === now ? 'now' : d < now ? 'past' : ''
+          if (!on) return <span key={d} className={look}>{label}</span>
+          const due = on.some((e) => e.kind !== 'payment')
+          return (
+            <button type="button" key={d} className={`${look} ${due ? 'due' : 'pay'}`} aria-pressed={d === day} aria-label={`${formatShortDate(d)}: ${on.map((e) => e.title).join(', ')}`}
+              onClick={() => setPicked(d === day ? null : d)}>{label}</button>
+          )
+        })}</div>
+        <p className="legend"><span className="due">Deadline</span><span className="pay">Payment</span></p>
+        {shown.length ? (
+          <ol className="agenda" aria-live="polite">{shown.map((e, i) => (
             <li key={e.id}>
               <time dateTime={e.date} className={i && shown[i - 1].date === e.date ? 'same' : ''}><b>{formatShortDate(e.date)}</b><small>{relativeDays(daysBetween(now, e.date))}</small></time>
               <Link to={e.link}><b>{e.title}</b><small>{e.detail}</small></Link>
             </li>
-          ))}
-          {events.length > shown.length && <li className="more">{events.length - shown.length} more before {formatShortDate(addDays(now, 30))}</li>}
-        </ol>
-      ) : <Empty icon={Bell} title="Nothing in the next 30 days" />}
+          ))}</ol>
+        ) : <p className="agenda dim">Nothing planned in these weeks.</p>}
+      </div>
     </Section>
+  )
+}
+
+/** A ring that empties over the last 30 days. */
+const Countdown = ({ reminder: r }: { reminder: Reminder }) => {
+  const Icon = REMINDER_ICON[r.kind]
+  return (
+    <span className="ring">
+      <svg viewBox="0 0 80 80" aria-hidden><circle cx="40" cy="40" r="35" /><circle cx="40" cy="40" r="35" pathLength={100} strokeDasharray={`${Math.max(0, Math.min(100, (r.daysLeft / 30) * 100))} 100`} /></svg>
+      <span>{r.daysLeft > 0 ? <><b>{r.daysLeft}</b><small>{r.daysLeft === 1 ? 'day' : 'days'}</small></> : <Icon size={26} />}</span>
+    </span>
   )
 }
 

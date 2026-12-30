@@ -1,5 +1,5 @@
 import { CreditCard, Plus, Trash2 } from 'lucide-react'
-import { useRef, useState } from 'react'
+import { useRef, useState, type CSSProperties } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { addDays, daysBetween, formatDate, formatShortDate, isIsoDate, relativeDays, today } from '@domain/dates.ts'
 import { formatMoney } from '@domain/money.ts'
@@ -8,6 +8,7 @@ import { isActive, monthlyCost, nextPayment, paymentsUntil } from '@domain/statu
 import type { BillingCycle, Subscription, SubscriptionCategory } from '@domain/types.ts'
 import { amountText, newId, parseAmount } from '../lib/form.ts'
 import { CYCLE, optionsOf, SUBSCRIPTION } from '../lib/labels.ts'
+import { treemap } from '../lib/treemap.ts'
 import { useArchive } from '../state/archive.tsx'
 import { MoneyField, Toggle } from '../ui/fields.tsx'
 import { Button, Chips, ConfirmSheet, Empty, Glyph, IconButton, LinkButton, Page, Pill, Row, Section, SelectField, TextArea, TextField, useBusy, useToast } from '../ui/kit.tsx'
@@ -21,7 +22,6 @@ export function Subscriptions() {
   const payments = active.flatMap((s) => paymentsUntil(s, now, addDays(now, 30)).map((date) => ({ s, date }))).sort((a, b) => a.date.localeCompare(b.date))
   const [month, ...otherMonths] = totals.monthly_totals.length ? totals.monthly_totals : [{ amount: 0, currency }]
   const [year] = totals.yearly_totals.length ? totals.yearly_totals : [{ amount: 0, currency }]
-  const top = Math.max(...active.map(monthlyCost), 1)
 
   return (
     <Page title="Subscriptions" actions={<LinkButton to="/subscriptions/new" look="primary" icon={Plus}>Add</LinkButton>}>
@@ -36,6 +36,7 @@ export function Subscriptions() {
             <div className="hero-price small"><span>Per year</span><b>{formatMoney(year.amount, year.currency)}</b></div>
             {otherMonths.length > 0 && <p className="hint">Also {otherMonths.map((t) => formatMoney(t.amount, t.currency)).join(' and ')} a month. KEEPER doesn’t convert currencies.</p>}
           </div>
+          <CostMap subs={active.filter((s) => s.currency === month.currency)} />
           <div className="home">
             <div className="home-main">
               <Section title="Active">
@@ -44,8 +45,7 @@ export function Subscriptions() {
                   const trial = s.trial_ends_on && s.trial_ends_on >= now
                   return (
                     <Row key={s.id} to={`/subscriptions/${s.id}`} glyph={<Glyph icon={SUBSCRIPTION[s.category].icon} />} title={s.name}
-                      detail={<>{s.cancelled_on ? `Ends ${formatDate(s.cancelled_on, now)}` : `Next payment ${formatShortDate(date)}`}
-                        {s.currency === month.currency && <i className="share" style={{ width: `${(monthlyCost(s) / top) * 100}%` }} />}</>}
+                      detail={s.cancelled_on ? `Ends ${formatDate(s.cancelled_on, now)}` : `Next payment ${formatShortDate(date)}`}
                       end={<>{formatMoney(s.price, s.currency)}<em> / {CYCLE[s.billing_cycle]}</em></>}
                       sub={trial && <Pill tone="warn">Trial ends {formatShortDate(s.trial_ends_on!)}</Pill>} />
                   )
@@ -66,6 +66,34 @@ export function Subscriptions() {
         </>
       )}
     </Page>
+  )
+}
+
+/** Every subscription as a box, sized by what it costs a month. */
+function CostMap({ subs }: { subs: Subscription[] }) {
+  const costs = subs.map((s) => ({ s, cost: monthlyCost(s) })).filter((c) => c.cost > 0).sort((a, b) => b.cost - a.cost)
+  if (costs.length < 2) return null
+  const lead = costs.length > 9 ? costs.slice(0, 8) : costs
+  const rest = costs.slice(lead.length)
+  const total = costs.reduce((sum, c) => sum + c.cost, 0)
+  const tiles = [
+    ...lead.map(({ s, cost }) => ({ key: s.id, name: s.name, cost, to: `/subscriptions/${s.id}`, icon: SUBSCRIPTION[s.category].icon })),
+    ...(rest.length ? [{ key: 'rest', name: `${rest.length} more`, cost: rest.reduce((sum, c) => sum + c.cost, 0), to: null, icon: CreditCard }] : []),
+  ].sort((a, b) => b.cost - a.cost)
+  const boxes = treemap(tiles.map((t) => t.cost), 160, 100)
+  const { currency } = subs[0]
+  return (
+    <Section title="Where it goes each month">
+      <div className="cost-map">{tiles.map((t, i) => {
+        const { x, y, w, h } = boxes[i]
+        const label = `${t.name}, ${formatMoney(t.cost, currency)} a month`
+        const inside = <span><t.icon size={18} /><b>{t.name}</b><small>{formatMoney(t.cost, currency)}</small></span>
+        const style = { left: `${x / 1.6}%`, top: `${y}%`, width: `${w / 1.6}%`, height: `${h}%`, '--share': `${14 + (t.cost / tiles[0].cost) * 34}%` } as CSSProperties
+        return t.to ? <Link key={t.key} to={t.to} aria-label={label} title={label} style={style}>{inside}</Link>
+          : <div key={t.key} role="img" aria-label={label} title={label} style={style}>{inside}</div>
+      })}</div>
+      <p className="hint">{tiles[0].to ? `${tiles[0].name} is ${Math.round((tiles[0].cost / total) * 100)}% of what you pay in ${currency}.` : ''}</p>
+    </Section>
   )
 }
 

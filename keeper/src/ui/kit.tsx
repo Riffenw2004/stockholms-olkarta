@@ -28,12 +28,12 @@ export const IconButton = ({ label, icon: Icon, ...rest }: { label: string; icon
 
 // Page frame --------------------------------------------------------------------
 
-export function Page({ title, back, actions, children, narrow }: { title: string; back?: string; actions?: ReactNode; children: ReactNode; narrow?: boolean }) {
+export function Page({ title, back, actions, children, narrow, stacked }: { title: string; back?: string; actions?: ReactNode; children: ReactNode; narrow?: boolean; stacked?: boolean }) {
   const navigate = useNavigate()
   const { key } = useLocation()
   useEffect(() => { document.title = `${title} · KEEPER` }, [title])
   return (
-    <main className={`page ${narrow ? 'narrow' : ''}`}>
+    <main className={`page ${narrow ? 'narrow' : ''} ${stacked ? 'stacked' : ''}`}>
       <header className="page-head">
         {back && <IconButton icon={ChevronLeft} label="Back" onClick={() => (key === 'default' ? navigate(back) : navigate(-1))} />}
         <h1>{title}</h1>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { Link } from 'react-router-dom'
 import { daysBetween, formatDate, formatShortDate } from '@domain/dates.ts'
 import { formatMoney } from '@domain/money.ts'
 import { RETURN_STATUS_LABEL, returnStatus } from '@domain/status.ts'
@@ -56,6 +57,16 @@ export const PurchaseRow = ({ purchase: p }: { purchase: Purchase }) => {
       end={formatMoney(p.price, p.currency)} sub={<ReturnPill purchase={p} />} />
   )
 }
+
+/** The purchase as a tile on the shelf. */
+export const PurchaseTile = ({ purchase: p }: { purchase: Purchase }) => (
+  <Link to={`/purchases/${p.id}`} className="card tile">
+    <PurchaseImage purchase={p} large />
+    <ReturnPill purchase={p} />
+    <span className="row-main"><b>{p.product_name}</b><small>{p.store}</small></span>
+    <span className="price">{formatMoney(p.price, p.currency)}</span>
+  </Link>
+)
 
 export const DocumentRow = ({ document: d }: { document: VaultDocument }) => {
   const { now } = useArchive()

@@ -1,4 +1,4 @@
-import { Bell, CreditCard, Files, House, MessageCircle, Package, Plus, Search as SearchIcon, Settings as Cog, type LucideIcon } from 'lucide-react'
+import { Bell, CreditCard, FilePlus2, Files, House, MessageCircle, Package, PackagePlus, Plus, ScanLine, Search as SearchIcon, Settings as Cog, ShieldCheck, type LucideIcon } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Link, Navigate, NavLink, Outlet, Route, Routes, useLocation, useNavigate } from 'react-router-dom'
 import { authLink } from './lib/supabase.ts'
@@ -21,6 +21,7 @@ import { ArchiveProvider, useArchive } from './state/archive.tsx'
 import { useSession } from './state/session.tsx'
 import { Logo } from './ui/Logo.tsx'
 import { Splash } from './ui/Splash.tsx'
+import { Sheet } from './ui/kit.tsx'
 
 export function App() {
   const { ready, repo, user } = useSession()
@@ -77,11 +78,19 @@ const NAV: { to: string; label: string; short?: string; icon: LucideIcon; also?:
   { to: '/', label: 'Home', icon: House },
   { to: '/purchases', label: 'Purchases', icon: Package, also: ['/returns', '/warranties', '/scan'] },
   { to: '/subscriptions', label: 'Subscriptions', short: 'Subs', icon: CreditCard },
-  { to: '/documents', label: 'Documents', icon: Files },
+  { to: '/documents', label: 'Documents', short: 'Docs', icon: Files },
   { to: '/ask', label: 'Ask KEEPER', short: 'Ask', icon: MessageCircle },
 ]
 
+const ADD: { to: string; label: string; icon: LucideIcon }[] = [
+  { to: '/purchases/new', label: 'Purchase', icon: PackagePlus },
+  { to: '/subscriptions/new', label: 'Subscription', icon: CreditCard },
+  { to: '/documents/new', label: 'Document', icon: FilePlus2 },
+  { to: '/warranties/new', label: 'Warranty', icon: ShieldCheck },
+]
+
 function Shell() {
+  const [adding, setAdding] = useState(false)
   const { unread, repo } = useArchive()
   const { user, endDemo } = useSession()
   const { pathname } = useLocation()
@@ -124,7 +133,18 @@ function Shell() {
         )}
         <Outlet />
       </div>
-      <nav className="tabbar" aria-label="Main">{NAV.map((n) => <Link key={n.to} to={n.to} aria-label={n.label} aria-current={active(n) ? 'page' : undefined}><n.icon size={22} /><span>{n.short ?? n.label}</span></Link>)}</nav>
+      <div className="dock">
+        <nav className="tabbar" aria-label="Main">{NAV.map((n) => <Link key={n.to} to={n.to} aria-label={n.label} aria-current={active(n) ? 'page' : undefined}><n.icon size={22} /><span>{n.short ?? n.label}</span></Link>)}</nav>
+        <button type="button" className="add" aria-label="Add something" onClick={() => setAdding(true)}><Plus size={26} /></button>
+      </div>
+      {adding && (
+        <Sheet title="Add to KEEPER" onClose={() => setAdding(false)}>
+          <nav className="add-grid" aria-label="Add" onClick={(e) => (e.target as Element).closest('a') && setAdding(false)}>
+            <Link to="/scan" className="lead"><ScanLine size={28} /><span><b>Scan a receipt</b><small>Take a photo or choose a file</small></span></Link>
+            {ADD.map((a) => <Link key={a.to} to={a.to}><a.icon size={22} /><b>{a.label}</b></Link>)}
+          </nav>
+        </Sheet>
+      )}
     </div>
   )
 }
