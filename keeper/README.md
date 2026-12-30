@@ -11,6 +11,8 @@ A private archive for purchases, receipts, returns, warranties, subscriptions an
 
 Without a backend the app runs with the built-in demo. Accounts need Supabase.
 
+The published app uses the Supabase project in `.env.production`. The steps below set up a project of your own.
+
 ## Connect Supabase
 
 1. Create a project at supabase.com. Pick an EU region if your users are in the EU.
@@ -20,9 +22,9 @@ Without a backend the app runs with the built-in demo. Accounts need Supabase.
        npx supabase link --project-ref <project ref>
        npx supabase db push
 
-3. Copy `.env.example` to `.env` and fill in the project URL and **publishable** key (Project settings, API keys). Both are meant to be public.
+3. For local work, copy `.env.example` to `.env`. For the published app, edit `.env.production`. Fill in the project URL and **publishable** key (Project settings, API keys). Both are meant to be public.
 4. In Authentication, URL configuration, set the site URL to where the app is hosted and add the same address to the redirect list. Confirmation and password reset emails link there.
-5. Before launch, set up your own SMTP server under Authentication, Emails. The built-in sender only allows a few emails an hour.
+5. Before launch, set up your own SMTP server under Authentication, Emails. The built-in sender only writes to members of the Supabase organization, so nobody else can confirm an account or reset a password until this is done.
 
 ## Switch on AI
 
@@ -44,7 +46,7 @@ Deploy the functions even without an AI key: `delete-account` is one of them. Wi
 
 `sh tools/publish_pages.sh` builds the app and puts it at `/keeper/` on this repository's GitHub Pages site, next to the beer map.
 
-`npm run build` writes a static site to `dist/`. It uses relative paths and hash routes, so it works from any folder on any static host, GitHub Pages included. Put the values from step 3 in the environment when you build.
+`npm run build` writes a static site to `dist/`. It uses relative paths and hash routes, so it works from any folder on any static host, GitHub Pages included. It is built with the values in `.env.production`.
 
 ## Structure
 

@@ -16,7 +16,10 @@ const TEXT: Record<string, string> = {
   over_email_send_rate_limit: 'Too many emails sent. Try again in a few minutes.',
   over_request_rate_limit: 'Too many attempts. Try again in a few minutes.',
   same_password: 'That’s already your password.',
+  email_address_invalid: 'This email address can’t be used. Check it and try again.',
   signup_disabled: 'New accounts are closed right now.',
+  // The project still uses Supabase's test mailer, which only writes to its own team.
+  email_address_not_authorized: 'KEEPER can’t send email to this address yet, so accounts aren’t open to everyone. You can still explore the demo.',
 }
 const check = (error: AuthError | null) => {
   if (!error) return

@@ -1,7 +1,7 @@
 #!/bin/sh
 # Builds KEEPER and puts it in the keeper/ folder of the gh-pages branch.
 # Everything else on that branch (Stockholms ölkarta) is left alone.
-# Supabase values come from .env or the environment; without them only the demo works.
+# Supabase values come from .env.production.
 set -e
 cd "$(dirname "$0")/.."
 npm run build
