@@ -1,6 +1,6 @@
 # The Verdict
 
-An anonymous party game for 2 to 20 adults, each on their own phone. Everyone votes yes or no in secret. If the room disagrees, one person from the smaller side is exposed and has to answer one question from each of the others, or drink.
+An anonymous party game for 2 to 20 adults, each on their own phone. Everyone votes yes or no in secret. If the room disagrees, one person from the smaller side is exposed and has to explain the vote, and then answer one question from each of the others or drink.
 
     npm start        # http://localhost:3000 (Node 22.5+, no dependencies to install)
     npm test

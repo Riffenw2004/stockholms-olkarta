@@ -40,7 +40,7 @@ const RULES = [
   ['Kom igång', 'En person skapar rummet och är värd. Resten skannar QR-koden eller skriver in rumskoden och trycker på ”I am ready”. Ni kan vara 2 till 20, var och en på sin egen mobil.'],
   ['1. Rösta', 'Alla får samma fråga och svarar Yes eller No. Ett tryck låser svaret. Ingen ser vad du röstat, bara att du har röstat.'],
   ['2. Avslöjandet', 'Korten vänds. Är alla överens går ni vidare. Är ni oense avslöjas en person från den mindre sidan. Är den sidan fler än en snurrar namnen och en åker dit. De andra förblir hemliga. Är det lika kan vem som helst bli vald.'],
-  ['3. Stå till svars', 'Alla andra får ställa varsin fråga till den som avslöjats, till exempel varför den svarade så. Mobilen ger förslag om du inte kommer på något. Den som vägrar svara måste dricka.'],
+  ['3. Stå till svars', 'Den som avslöjats måste alltid förklara varför den svarade så. Sedan får alla andra ställa varsin fråga till. Mobilen ger förslag om du inte kommer på något. Den som vägrar svara på dem måste dricka.'],
   ['Hur mycket?', 'Det beror på hur grov frågan ni röstade om var: 2 klunkar, 4 klunkar, halva glaset eller hela glaset. Är du helt ensam om ditt svar blir det ett steg värre. Ingen får mer än ett helt glas per spel.'],
   ['Överraskningar', 'Ibland måste alla som röstade likadant dricka också, och ibland får du peka ut någon som dricker i stället.'],
   ['Vad räknas som ett glas?', 'Det du redan dricker: läsk, vatten, öl eller cider. Inte ren sprit. Den som inte vill trycker på Pass. Värden kan byta ut drickandet mot utmaningar.'],
@@ -104,8 +104,10 @@ function voting(s) {
 const NONE = [['Everyone agrees.', 'Suspicious, but nobody is exposed.'], ['Not a single traitor.', 'You all think exactly alike.'], ['One mind.', 'Nobody dared to stand alone. Or nobody had to.']];
 const nextBtn = (s, cls = 'red') => s.you.host ? btn('next', s.round >= s.settings.rounds ? 'See the final verdict' : 'Next question', cls) : h`<p class="note">${host(s)} takes you to ${s.round >= s.settings.rounds ? 'the final verdict' : 'the next question'}.</p>`;
 const ordeal = (s, mine) => {
-  const p = s.trial, amount = DRINKS[p.amount].toLowerCase().replace('drick ', 'dricka '), price = p.dare ? p.dare : p.twist === 'point' ? `peka ut någon som får ${amount}` : amount;
-  return h`<div class="order" lang="sv"><p>${mine ? 'Alla får ställa en fråga till dig. Svara ärligt.' : `Fråga ${p.targetName} varför. En fråga var.`}</p>${!mine && p.ask && h`<span>Kommer du inte på någon? ”${p.ask}”</span>`}<b>Vägrar ${mine ? (p.dare ? 'du:' : 'du får du') : `${p.targetName} blir det`} ${mine ? price : p.dare ? 'en utmaning' : p.twist === 'point' ? 'någon annan som dricker' : DRINKS[p.amount].toLowerCase().replace(/^(ta|drick) /, '')}${mine && p.dare ? '' : '.'}${p.twist === 'allies' && ' Då dricker också alla som röstade likadant. Ni vet vilka ni är.'}</b></div>`;
+  const p = s.trial;
+  if (!p.explained) return h`<div class="order" lang="sv" data-k="why"><p>${mine ? 'Förklara varför du svarade så.' : `${p.targetName} måste förklara sitt svar.`}</p><b>${mine ? 'Högt, inför alla. Det går inte att slippa.' : 'Lyssna noga. Sedan får alla ställa en fråga till.'}</b></div>`;
+  const amount = DRINKS[p.amount].toLowerCase().replace('drick ', 'dricka '), price = p.dare ? p.dare : p.twist === 'point' ? `peka ut någon som får ${amount}` : amount;
+  return h`<div class="order" lang="sv" data-k="ask"><p>${mine ? 'Nu får alla ställa en fråga till. Svara ärligt.' : `Ställ en fråga till ${p.targetName}. En var.`}</p>${!mine && p.ask && h`<span>Kommer du inte på någon? ”${p.ask}”</span>`}<b>Vägrar ${mine ? (p.dare ? 'du:' : 'du får du') : `${p.targetName} blir det`} ${mine ? price : p.dare ? 'en utmaning' : p.twist === 'point' ? 'någon annan som dricker' : DRINKS[p.amount].toLowerCase().replace(/^(ta|drick) /, '')}${mine && p.dare ? '' : '.'}${p.twist === 'allies' && ' Då dricker också alla som röstade likadant. Ni vet vilka ni är.'}</b></div>`;
 };
 function reveal(s) {
   const r = s.result, tl = timeline(r, s.round), t = age(), scene = sceneAt(tl, t), o = r.outlier, mine = o?.id === s.you.id, few = Math.min(r.yes, r.no), even = r.yes === r.no, p = s.trial, allies = o ? (o.vote === 'yes' ? r.yes : r.no) - 1 : 0;
@@ -116,8 +118,8 @@ function reveal(s) {
   if (scene === 'verdict') return h`<main class="screen ${mine ? 'accused' : ''}" data-k="verdict">${bar(s)}<div class="mid">
       <p class="lead red">${few === 1 && !r.duel ? 'The outlier has been found.' : 'Somebody had to be exposed.'}</p><h1 class="giant" ${fit(o.name)}>${o.name}</h1>
       <p class="lead">voted <b>${o.vote}</b>${allies ? h`. ${allies === 1 ? 'One more' : `${allies} more`} of you did too, and ${allies === 1 ? 'is' : 'are'} keeping quiet.` : r.duel ? ' and you two disagree' : `, alone against ${r.yes + r.no - 1}`}</p><p class="recall" lang="sv">${s.question.text}</p>${ordeal(s, mine)}</div>
-    <div class="foot" lang="sv">${mine ? h`${btn('choose', `Jag vägrar: ${p.dare ? 'gör utmaningen' : p.twist === 'point' ? 'peka ut någon' : DRINKS[p.amount].toLowerCase()}`, 'red', arg('drink'))}<div class="pair">${btn('choose', 'Jag har svarat', '', arg('answer'))}${btn('choose', 'Pass', '', arg('pass'))}</div>`
-    : h`<p class="note">${o.name} trycker vidare när alla har frågat.</p>${s.you.host && nextBtn(s, 'ghost')}`}</div></main>`;
+    <div class="foot" lang="sv">${mine ? !p.explained ? btn('explained', 'Jag har förklarat', 'red') : h`${btn('choose', `Jag vägrar: ${p.dare ? 'gör utmaningen' : p.twist === 'point' ? 'peka ut någon' : DRINKS[p.amount].toLowerCase()}`, 'red', arg('drink'))}<div class="pair">${btn('choose', 'Jag har svarat', '', arg('answer'))}${btn('choose', 'Pass', '', arg('pass'))}</div>`
+    : h`<p class="note">${o.name} trycker vidare ${p.explained ? 'när alla har frågat' : 'när förklaringen är klar'}.</p>${s.you.host && nextBtn(s, 'ghost')}`}</div></main>`;
   const up = tl.flips.filter(f => f <= t).length, shown = tl.cards.slice(0, up), y = shown.filter(Boolean).length, done = scene === 'none';
   const line = done && NONE[s.round % 3];
   return h`<main class="screen" data-k="tally${s.ballot}">${bar(s)}<div class="mid tally">
@@ -210,7 +212,7 @@ const actions = {
   act: v => send({ type: v }), end: () => { ui.sheet = null; send({ type: 'end' }); }, ready: v => send({ type: 'ready', ready: !!v }),
   vote: v => { buzz(30); send({ type: 'vote', yes: v === 'yes', ballot: ui.s.ballot }); },
   next: () => { ui.sheet = null; send({ type: 'next', ballot: ui.s.ballot }); },
-  choose: v => send({ type: 'choose', choice: v }),
+  explained: () => send({ type: 'explained' }), choose: v => send({ type: 'choose', choice: v }),
   kick: v => { ui.confirm = null; send({ type: 'kick', id: v }); },
   leave: () => busy(async () => { await call(`/${ui.session.code}/act`, { type: 'leave' }, ui.session.token); exit(); }),
   share: async () => {

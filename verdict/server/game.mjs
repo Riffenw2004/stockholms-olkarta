@@ -93,7 +93,7 @@ function closeRoundIfDone(room, now) {
 }
 
 const WHOLE_GLASS = 4;
-/** Everyone gets to ask the exposed player one question. Refusing to answer means drinking. The amount follows how rough the vote was: 1 two sips, 2 four sips, 3 half a glass, 4 the whole glass.
+/** The exposed player always explains the vote first. Then everyone gets to ask one more question. Refusing those to answer means drinking. The amount follows how rough the vote was: 1 two sips, 2 four sips, 3 half a glass, 4 the whole glass.
     Standing completely alone costs one step more. Nobody is dealt a second whole glass in the same game. */
 export function penalty(room, target) {
   const { yes, no } = room.result, { level } = room.question, { drinks } = room.settings, side = room.result.outlier.vote === 'yes' ? yes : no;
@@ -104,7 +104,7 @@ export function penalty(room, target) {
   const twist = drinks && amount < WHOLE_GLASS && randomInt(5) === 0 ? (side > 1 && !room.duel && randomInt(2) ? 'allies' : 'point') : null;
   // Each of the others gets an idea for a question: every second one about the vote, every second one simply awkward.
   const asks = Object.fromEntries(room.players.filter(p => p.id !== target.id).map((p, i) => [p.id, deal(i % 2 ? PENALTIES.questions[level] : PENALTIES.why)]));
-  return { targetId: target.id, targetName: target.name, asks, amount: drinks ? amount : 0, dare: drinks ? null : deal(PENALTIES.dares), twist, outcome: null };
+  return { targetId: target.id, targetName: target.name, explained: false, asks, amount: drinks ? amount : 0, dare: drinks ? null : deal(PENALTIES.dares), twist, outcome: null };
 }
 
 /** Built only from what the whole room has already seen, so it can never leak a secret vote. */
@@ -172,8 +172,10 @@ export function act(room, me, a, now) {
       host(); inPhase('question');
       room.voters = room.voters.filter(id => id in room.votes || byId(room, id).online); closeRoundIfDone(room, now); break;
     }
+    case 'explained': inPhase('reveal'); isOutlier(); room.trial.explained = true; break;
     case 'choose': {
       inPhase('reveal'); isOutlier(); if (!['answer', 'drink', 'pass'].includes(a.choice)) fail('Unknown choice.', 400);
+      if (!room.trial.explained) fail('Explain your vote first.');
       const t = room.trial; t.outcome = a.choice; room.log.at(-1).hid = a.choice !== 'answer';
       if (a.choice === 'drink' && t.amount === WHOLE_GLASS && t.twist !== 'point') room.glasses[me.id] = 1;
       setPhase(room, 'done', now); break;
@@ -206,7 +208,7 @@ export function view(room, me, now) {
     duel: voting && !!room.duel,
     question: inGame && q ? { text: q.text, category: q.category, level: q.level } : null,
     result: inGame && !voting ? room.result : null,
-    trial: inGame && !voting && t ? { ...t, asks: undefined, ask: t.asks[me.id] ?? null } : null,
+    trial: inGame && !voting && t ? { ...t, asks: undefined, ask: t.explained ? t.asks[me.id] ?? null : null } : null,
     stats: room.phase === 'end' ? room.stats : null,
   };
 }

@@ -68,7 +68,7 @@ test('votes: no duplicates, no late votes, no votes from outsiders, nothing leak
 test('two players: agreeing exposes nobody, disagreeing puts one of them on trial by chance', () => {
   const picked = new Set();
   for (let i = 0; i < 60; i++) { const x = room(2); x.do(0, { type: 'start' }); assert.equal(g.view(x.r, x.ps[1], 0).duel, true); x.vote(1); assert.equal(g.view(x.r, x.ps[1], 0).result, null); x.do(1, { type: 'vote', yes: false, ballot: x.r.ballot });
-    const o = x.r.result.outlier; assert.equal(o.vote, o.name === 'P0' ? 'yes' : 'no'); picked.add(o.name); x.do(o.name === 'P0' ? 0 : 1, { type: 'choose', choice: 'answer' });
+    const o = x.r.result.outlier; assert.equal(o.vote, o.name === 'P0' ? 'yes' : 'no'); picked.add(o.name); x.do(o.name === 'P0' ? 0 : 1, { type: 'explained' }); x.do(o.name === 'P0' ? 0 : 1, { type: 'choose', choice: 'answer' });
     x.next(); x.vote(1, 1); assert.equal(x.r.result.outlier, null); assert.equal(x.r.result.void, false); }
   assert.equal(picked.size, 2);
 });
@@ -88,11 +88,11 @@ test('the penalty: a question or a drink that follows how rough the vote was, on
   const twists = new Set(); for (let i = 0; i < 300; i++) { twists.add(deal(1, [1, 1, 0, 0, 0]).r.trial.twist); assert.notEqual(deal(1, [1, 0, 0]).r.trial.twist, 'allies'); assert.equal(deal(4, [1, 1, 0, 0, 0]).r.trial.twist, null); } assert.deepEqual([...twists].map(String).sort(), ['allies', 'null', 'point']);
 });
 test('everyone but the exposed player gets one idea for a question, and sees only their own', () => {
-  const x = room(5); x.do(0, { type: 'start' }); x.vote(1, 0, 0, 0, 0); const v = x.ps.map(p => g.view(x.r, p, 0).trial); assert.equal(v[0].ask, null); assert.equal(new Set(v.map(t => t.ask)).size, 5); assert.ok(v.every(t => !('asks' in JSON.parse(JSON.stringify(t)))));
+  const x = room(5); x.do(0, { type: 'start' }); x.vote(1, 0, 0, 0, 0); assert.ok(x.ps.every(p => g.view(x.r, p, 0).trial.ask === null)); x.do(0, { type: 'explained' }); const v = x.ps.map(p => g.view(x.r, p, 0).trial); assert.equal(v[0].ask, null); assert.equal(new Set(v.map(t => t.ask)).size, 5); assert.ok(v.every(t => !('asks' in JSON.parse(JSON.stringify(t)))));
 });
 test('the choice: only the exposed chooses, once, and may always pass', () => {
   for (const choice of ['answer', 'drink', 'pass']) {
-    const x = room(4); x.do(0, { type: 'start' }); x.r.question = { ...x.r.question, level: 4 }; x.vote(1, 0, 0, 0); throws(() => x.do(1, { type: 'choose', choice }), /exposed/); throws(() => x.do(0, { type: 'choose', choice: 'x' }), /Unknown/);
+    const x = room(4); x.do(0, { type: 'start' }); x.r.question = { ...x.r.question, level: 4 }; x.vote(1, 0, 0, 0); throws(() => x.do(0, { type: 'choose', choice }), /Explain/); throws(() => x.do(1, { type: 'explained' }), /exposed/); x.do(0, { type: 'explained' }); throws(() => x.do(1, { type: 'choose', choice }), /exposed/); throws(() => x.do(0, { type: 'choose', choice: 'x' }), /Unknown/);
     x.do(0, { type: 'choose', choice }); assert.equal(x.r.phase, 'done'); assert.equal(x.r.trial.outcome, choice); assert.equal(!!x.r.glasses[x.ps[0].id], choice === 'drink'); throws(() => x.do(0, { type: 'choose', choice }), /passed/); assert.equal(x.r.log[0].hid, choice !== 'answer');
   }
 });
@@ -110,7 +110,7 @@ test('dropping out: votes stand, the missing are excluded after a while, the hos
 test('a full game: no repeats, skipping keeps the round number, correct statistics', () => {
   const x = room(5, { rounds: 10 }); x.do(0, { type: 'start' }); x.next(); assert.equal(x.r.round, 1);
   const rounds = [[1, 1, 1, 1, 0], [0, 0, 0, 0, 0], [1, 1, 0, 0, 0], [1, 1, 1, 1, 0], [0, 1, 1, 1, 1], ...Array(5).fill([1, 1, 1, 1, 1])];
-  rounds.forEach((v, i) => { x.vote(...v); if (i === 4) x.do(0, { type: 'choose', choice: 'drink' }); x.next(); });
+  rounds.forEach((v, i) => { x.vote(...v); if (i === 4) { x.do(0, { type: 'explained' }); x.do(0, { type: 'choose', choice: 'drink' }); } x.next(); });
   assert.equal(x.r.phase, 'end'); const s = x.r.stats; assert.equal(new Set(x.r.used).size, 11);
   assert.equal(s.rounds, 10); assert.equal(s.exposures, 4); assert.ok(s.mostExposed.names.includes('P4')); assert.equal(s.mostExposed.count, 2); assert.deepEqual(s.mostToHide, { names: ['P0'], count: 1 }); assert.equal(s.biggestOutlier.against, 4); assert.equal(s.mostUnanimous.count, 5); assert.equal(s.mostDivided.yes, 2);
   x.do(0, { type: 'again' }); assert.equal(x.r.phase, 'lobby'); assert.ok(x.r.players.every(p => !p.ready));
