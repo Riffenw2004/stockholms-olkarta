@@ -9,3 +9,15 @@ services:
     envVars:
       - { key: TRUST_PROXY, value: "1" }
     disk: { name: data, mountPath: /data, sizeGB: 1 }
+
+  # The Verdict (partyspelet i verdict/). Gratisplanen räcker: rummen är tillfälliga, så ingen disk behövs.
+  - type: web
+    name: the-verdict
+    runtime: docker
+    dockerfilePath: ./verdict/Dockerfile
+    dockerContext: ./verdict
+    plan: free
+    region: frankfurt
+    healthCheckPath: /
+    envVars:
+      - { key: TRUST_PROXY, value: "1" }
