@@ -68,8 +68,7 @@ test('votes: no duplicates, no late votes, no votes from outsiders, nothing leak
 test('two players: agreeing exposes nobody, disagreeing puts one of them on trial by chance', () => {
   const picked = new Set();
   for (let i = 0; i < 60; i++) { const x = room(2); x.do(0, { type: 'start' }); assert.equal(g.view(x.r, x.ps[1], 0).duel, true); x.vote(1); assert.equal(g.view(x.r, x.ps[1], 0).result, null); x.do(1, { type: 'vote', yes: false, ballot: x.r.ballot });
-    const o = x.r.result.outlier; assert.equal(o.vote, o.name === 'P0' ? 'yes' : 'no'); picked.add(o.name);
-    const me = o.name === 'P0' ? 0 : 1; x.do(me, { type: 'plea', plea: 'defend' }); x.do(me, { type: 'rest' }); x.do(1 - me, { type: 'sentence', pick: 'acquit' }); assert.equal(x.r.trial.outcome, 'acquitted');
+    const o = x.r.result.outlier; assert.equal(o.vote, o.name === 'P0' ? 'yes' : 'no'); picked.add(o.name); x.do(o.name === 'P0' ? 0 : 1, { type: 'choose', choice: 'answer' });
     x.next(); x.vote(1, 1); assert.equal(x.r.result.outlier, null); assert.equal(x.r.result.void, false); }
   assert.equal(picked.size, 2);
 });
@@ -77,31 +76,27 @@ test('6-1 exposes the right person in both directions', () => {
   for (const lone of [0, 3, 6]) for (const way of [true, false]) { const x = room(7); x.do(0, { type: 'start' }); x.vote(...x.ps.map((_, i) => (i === lone) === way)); assert.deepEqual(x.r.result.outlier, { id: x.ps[lone].id, name: `P${lone}`, vote: way ? 'yes' : 'no' }); }
 });
 
-test('defend: the jury can acquit or convict, ties acquit, the accused has no vote', () => {
-  for (const [picks, phase, outcome] of [[['acquit', 'acquit', 0], 'done', 'acquitted'], [['acquit', 1, 1], 'consequence', undefined], [[2, 2, 2], 'consequence', undefined]]) {
-    const x = room(4); x.do(0, { type: 'start' }); x.vote(0, 1, 1, 1);
-    throws(() => x.do(1, { type: 'plea', plea: 'accept' }), /exposed/); x.do(0, { type: 'plea', plea: 'defend' }); x.do(0, { type: 'rest' });
-    throws(() => x.do(0, { type: 'sentence', pick: 'acquit' }), /no say/);
-    picks.forEach((pick, i) => x.do(i + 1, { type: 'sentence', pick })); assert.equal(x.r.phase, phase); assert.equal(x.r.trial.outcome, outcome);
-    if (phase === 'consequence') { assert.ok(x.r.trial.card.text); throws(() => x.do(2, { type: 'consequence', done: true }), /sentenced/); x.do(0, { type: 'consequence', done: false }); assert.equal(x.r.trial.outcome, 'passed'); }
+test('the penalty: a question or a drink that follows how rough the vote was, one step more when alone', () => {
+  const deal = (level, votes, settings, glasses = {}) => { const x = room(votes.length, settings); x.do(0, { type: 'start' }); x.r.question = { ...x.r.question, level }; for (const i of Object.keys(glasses)) x.r.glasses[x.ps[i].id] = 1; x.vote(...votes); return x; };
+  for (const [level, pair, alone] of [[1, 1, 2], [2, 2, 3], [3, 3, 4], [4, 4, 4]]) {
+    assert.equal(deal(level, [1, 1, 0, 0, 0]).r.trial.amount, pair); const t = deal(level, [1, 0, 0, 0, 0]).r.trial; assert.equal(t.amount, alone); assert.equal(t.targetName, 'P0'); assert.ok(!('P0' in t.asks)); const asks = Object.values(t.asks); assert.equal(asks.length, 4); assert.equal(new Set(asks).size, 4);
   }
-  const t = room(3, { consequences: [] }); t.do(0, { type: 'start' }); t.vote(0, 1, 1); t.do(0, { type: 'plea', plea: 'defend' }); t.do(0, { type: 'rest' });
-  t.do(1, { type: 'sentence', pick: 'guilty' }); t.do(2, { type: 'sentence', pick: 'acquit' }); assert.equal(t.r.trial.outcome, 'acquitted');
+  assert.equal(deal(1, [1, 0]).r.trial.amount, 1); // with two players both stand alone, so nobody pays extra for it
+  assert.equal(deal(4, [1, 0, 0, 0], {}, { 0: 1 }).r.trial.amount, 3); // never a second whole glass
+  const dry = deal(4, [1, 0, 0, 0], { drinks: false }).r.trial; assert.equal(dry.amount, 0); assert.ok(g.PENALTIES.dares.includes(dry.dare)); assert.equal(dry.twist, null);
+  assert.equal(deal(2, [1, 1, 1]).r.trial, null);
+  const twists = new Set(); for (let i = 0; i < 300; i++) { twists.add(deal(1, [1, 1, 0, 0, 0]).r.trial.twist); assert.notEqual(deal(1, [1, 0, 0]).r.trial.twist, 'allies'); assert.equal(deal(4, [1, 1, 0, 0, 0]).r.trial.twist, null); } assert.deepEqual([...twists].map(String).sort(), ['allies', 'null', 'point']);
 });
-test('nobody who just defended themselves is sentenced to explain again', () => { for (let i = 0; i < 30; i++) { const x = room(3); x.do(0, { type: 'start' }); x.vote(0, 1, 1); x.do(0, { type: 'plea', plea: 'defend' }); x.do(0, { type: 'rest' }); assert.ok(x.r.trial.cards.length === 3 && x.r.trial.cards.every(c => c.kind !== 'explain')); } });
-test('interrogation: every other player gets a different question to ask, the accused gets none', () => {
-  assert.ok(g.INTERROGATION.every(q => q.length <= 90)); const x = room(5); x.do(0, { type: 'start' }); x.vote(0, 1, 1, 1, 1); x.do(0, { type: 'plea', plea: 'defend' }); const ask = x.ps.map(p => g.view(x.r, p, 0).trial.ask); assert.equal(ask[0], null); assert.equal(new Set(ask).size, 5);
+test('everyone but the exposed player gets one idea for a question, and sees only their own', () => {
+  const x = room(5); x.do(0, { type: 'start' }); x.vote(1, 0, 0, 0, 0); const v = x.ps.map(p => g.view(x.r, p, 0).trial); assert.equal(v[0].ask, null); assert.equal(new Set(v.map(t => t.ask)).size, 5); assert.ok(v.every(t => !('asks' in JSON.parse(JSON.stringify(t)))));
 });
-test('challenge: the outlier alone sentences someone else, or lets everyone go', () => {
-  const x = room(4); x.do(0, { type: 'start' }); x.vote(1, 1, 0, 1); x.do(2, { type: 'plea', plea: 'challenge' });
-  throws(() => x.do(2, { type: 'blame', id: x.ps[2].id }), /someone else/); x.do(2, { type: 'blame', id: x.ps[1].id });
-  throws(() => x.do(0, { type: 'sentence', pick: 0 }), /no say/); x.do(2, { type: 'sentence', pick: 0 }); x.do(1, { type: 'consequence', done: true }); assert.equal(x.r.trial.outcome, 'served');
-  x.next(); x.vote(1, 1, 0, 1); x.do(2, { type: 'plea', plea: 'challenge' }); x.do(2, { type: 'blame', id: null }); assert.equal(x.r.trial.outcome, 'peace');
+test('the choice: only the exposed chooses, once, and may always pass', () => {
+  for (const choice of ['answer', 'drink', 'pass']) {
+    const x = room(4); x.do(0, { type: 'start' }); x.r.question = { ...x.r.question, level: 4 }; x.vote(1, 0, 0, 0); throws(() => x.do(1, { type: 'choose', choice }), /exposed/); throws(() => x.do(0, { type: 'choose', choice: 'x' }), /Unknown/);
+    x.do(0, { type: 'choose', choice }); assert.equal(x.r.phase, 'done'); assert.equal(x.r.trial.outcome, choice); assert.equal(!!x.r.glasses[x.ps[0].id], choice === 'drink'); throws(() => x.do(0, { type: 'choose', choice }), /passed/); assert.equal(x.r.log[0].hid, choice !== 'answer');
+  }
 });
-test('consequences: host settings are respected, drinking is off by default and never without an alternative', () => {
-  assert.ok(!room(3).r.settings.consequences.includes('drink')); for (const c of g.CONSEQUENCES.drink) assert.match(c, /alkoholfri|vatten|bestämmer ni själva/i);
-  for (const consequences of [['dare'], ['dare', 'story'], []]) { const x = room(3, { consequences }); x.do(0, { type: 'start' }); x.vote(0, 1, 1); x.do(0, { type: 'plea', plea: 'accept' }); if (!consequences.length) assert.equal(x.r.trial.outcome, 'accepted'); else { assert.equal(x.r.trial.cards.length, 3); assert.ok(x.r.trial.cards.every(c => consequences.includes(c.kind))); } }
-});
+test('penalty texts: ten questions per level, all different', () => { const all = Object.values(g.PENALTIES.questions).flat(); assert.equal(all.length, 40); assert.equal(new Set(all).size, 40); for (const q of all) assert.ok(q.length <= 90, q); });
 
 test('dropping out: votes stand, the missing are excluded after a while, the host role moves on', () => {
   const x = room(5); x.do(0, { type: 'start' }); x.do(4, { type: 'vote', yes: false, ballot: x.r.ballot }); g.setOnline(x.r, x.ps[4], false, 0); g.setOnline(x.r, x.ps[0], false, 0);
@@ -109,15 +104,15 @@ test('dropping out: votes stand, the missing are excluded after a while, the hos
   assert.equal(g.sweep(x.r, 1000), false); assert.equal(x.r.phase, 'question');
   assert.equal(g.sweep(x.r, g.AWAY_MS), true); assert.equal(x.r.phase, 'reveal'); assert.equal(x.r.result.outlier.name, 'P4'); assert.equal(x.r.hostId, x.ps[1].id);
   const y = room(4); y.do(0, { type: 'start' }); y.vote(1); g.setOnline(y.r, y.ps[1], false, 0); g.setOnline(y.r, y.ps[2], false, 0); y.do(3, { type: 'vote', yes: false, ballot: y.r.ballot }); y.do(0, { type: 'without' }); assert.deepEqual(y.r.result, { duel: false, void: true, yes: 0, no: 0, outlier: null }); assert.equal(y.r.log.length, 0);
-  const z = room(4); z.do(0, { type: 'start' }); z.vote(1, 1, 1, 0); z.do(3, { type: 'plea', plea: 'defend' }); z.do(3, { type: 'leave' }); assert.equal(z.r.trial.outcome, 'escaped');
+  const z = room(4); z.do(0, { type: 'start' }); z.vote(1, 1, 1, 0); z.do(3, { type: 'leave' }); z.next(); assert.equal(z.r.phase, 'question');
 });
 
 test('a full game: no repeats, skipping keeps the round number, correct statistics', () => {
   const x = room(5, { rounds: 10 }); x.do(0, { type: 'start' }); x.next(); assert.equal(x.r.round, 1);
   const rounds = [[1, 1, 1, 1, 0], [0, 0, 0, 0, 0], [1, 1, 0, 0, 0], [1, 1, 1, 1, 0], [0, 1, 1, 1, 1], ...Array(5).fill([1, 1, 1, 1, 1])];
-  rounds.forEach((v, i) => { x.vote(...v); if (i === 4) { x.do(0, { type: 'plea', plea: 'defend' }); x.do(0, { type: 'rest' }); for (const j of [1, 2, 3, 4]) x.do(j, { type: 'sentence', pick: 0 }); } x.next(); });
+  rounds.forEach((v, i) => { x.vote(...v); if (i === 4) x.do(0, { type: 'choose', choice: 'drink' }); x.next(); });
   assert.equal(x.r.phase, 'end'); const s = x.r.stats; assert.equal(new Set(x.r.used).size, 11);
-  assert.equal(s.rounds, 10); assert.equal(s.exposures, 4); assert.ok(s.mostExposed.names.includes('P4')); assert.equal(s.mostExposed.count, 2); assert.deepEqual(s.mostControversial, { names: ['P0'], count: 4 }); assert.equal(s.biggestOutlier.against, 4); assert.equal(s.mostUnanimous.count, 5); assert.equal(s.mostDivided.yes, 2);
+  assert.equal(s.rounds, 10); assert.equal(s.exposures, 4); assert.ok(s.mostExposed.names.includes('P4')); assert.equal(s.mostExposed.count, 2); assert.deepEqual(s.mostToHide, { names: ['P0'], count: 1 }); assert.equal(s.biggestOutlier.against, 4); assert.equal(s.mostUnanimous.count, 5); assert.equal(s.mostDivided.yes, 2);
   x.do(0, { type: 'again' }); assert.equal(x.r.phase, 'lobby'); assert.ok(x.r.players.every(p => !p.ready));
 });
 

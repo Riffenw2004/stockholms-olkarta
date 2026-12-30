@@ -1,6 +1,6 @@
 # The Verdict
 
-An anonymous party game for 2 to 20 adults, each on their own phone. Everyone votes yes or no in secret. If the room disagrees, one person from the smaller side is exposed and questioned by the others.
+An anonymous party game for 2 to 20 adults, each on their own phone. Everyone votes yes or no in secret. If the room disagrees, one person from the smaller side is exposed and has to answer one question from each of the others, or drink.
 
     npm start        # http://localhost:3000 (Node 22.5+, no dependencies to install)
     npm test
@@ -28,9 +28,12 @@ A phone that reconnects gets its seat back. A cast vote still counts if its owne
 |---|---|
 | Rules, phases, statistics | `server/game.mjs` |
 | HTTP, live updates (server-sent events), storage | `server/server.mjs` |
-| Questions and consequences | `data/questions.json`, `data/consequences.json`, `data/interrogation.json` |
+| Questions and penalties | `data/questions.json`, `data/penalties.json` |
 | Screens and actions | `public/js/app.js` |
 | Reveal timing | `public/js/reveal.js` |
+
+## The penalty
+The amount follows the level of the question that was voted on, plus one step for standing alone: two sips, four sips, half a glass, a whole glass. Passing is always possible, any drink counts, and nobody is dealt more than one whole glass in a game. The host can swap drinking for dares.
 
 ## Adding questions
 Add a line to `data/questions.json` and restart. `level` runs from 1 (light) to 4 (brutal); a game climbs through the levels. The text must be answerable with yes or no, and at most 100 characters so it fits on a small phone. `npm test` checks this.

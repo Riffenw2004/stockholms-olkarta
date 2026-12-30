@@ -6,9 +6,8 @@ const MODES = {
   'after-dark': ['After Dark', 'Dating, sex, cheating'], 'no-filter': ['No Filter', 'Secrets and confessions'], 'party-animals': ['Party Animals', 'Nights that went too far'],
   'moral-dilemma': ['Moral Dilemma', 'No right answers'], 'dirty-minds': ['Dirty Minds', 'Explicit. You were warned.'], 'wild-card': ['Wild Card', 'All of it, at random'],
 };
-const KINDS = { explain: 'Explain your vote', story: 'Embarrassing story', followup: 'Follow-up question', group: 'The group asks', dare: 'Dare', point: 'Drag someone else in', drink: 'Drink' };
+const DRINKS = ['', 'Ta 2 klunkar', 'Ta 4 klunkar', 'Drick halva glaset', 'Drick hela glaset'];
 const LENGTHS = [[10, 'Quick'], [15, 'Classic'], [25, 'Long night']];
-const DEFENSE_MS = 60_000;
 const store = { get: () => { try { return JSON.parse(localStorage.getItem('verdict')); } catch { return null; } }, set: v => { try { v ? localStorage.setItem('verdict', JSON.stringify(v)) : localStorage.removeItem('verdict'); } catch { /* private mode: the session lives until the tab closes */ } } };
 
 const ui = { screen: 'home', session: store.get(), name: store.get()?.name || '', code: '', settings: { modes: ['wild-card'], rounds: 15 }, sheet: null, s: null, start: 0, live: true, busy: false, confirm: null };
@@ -32,8 +31,8 @@ const list = names => names.length < 2 ? names[0] : `${names.slice(0, -1).join('
 const settingsForm = (v, full) => h`
   <fieldset><legend>Pick your poison</legend><div class="modes">${Object.entries(MODES).map(([k, [n, d]]) => h`<button type="button" class="mode" data-a="mode" ${arg(k)} aria-pressed="${String(v.modes.includes(k))}"><b>${n}</b><span>${d}</span></button>`)}</div></fieldset>
   <fieldset><legend>Questions</legend><div class="seg">${LENGTHS.map(([n, d]) => h`<button type="button" data-a="rounds" ${arg(n)} aria-pressed="${String(v.rounds === n)}"><b>${n}</b> ${d}</button>`)}</div></fieldset>
-  ${full && h`<fieldset><legend>Consequences</legend><div class="chips">${Object.entries(KINDS).map(([k, n]) => h`<button type="button" data-a="kind" ${arg(k)} aria-pressed="${String(v.consequences.includes(k))}">${n}</button>`)}</div>
-  <p class="note">Every consequence can be passed. Drink cards always have an alcohol-free option. Switch everything off to play without consequences.</p></fieldset>`}`;
+${full && h`<fieldset><legend>If you refuse to answer</legend><div class="seg two">${[[1, 'Drink'], ['', 'Do a dare']].map(([v2, n]) => h`<button type="button" data-a="drinks" ${arg(v2)} aria-pressed="${String(v.drinks === !!v2)}">${n}</button>`)}</div>
+  <p class="note">Any drink counts, soda too. You can always pass.</p></fieldset>`}`;
 
 // Shown from the start page, the lobby and the menu during a game. Keep in step with server/game.mjs.
 const RULES = [
@@ -41,11 +40,10 @@ const RULES = [
   ['Kom igång', 'En person skapar rummet och är värd. Resten skannar QR-koden eller skriver in rumskoden och trycker på ”I am ready”. Ni kan vara 2 till 20, var och en på sin egen mobil.'],
   ['1. Rösta', 'Alla får samma fråga och svarar Yes eller No. Ett tryck låser svaret. Ingen ser vad du röstat, bara att du har röstat.'],
   ['2. Avslöjandet', 'Korten vänds. Är alla överens går ni vidare. Är ni oense avslöjas en person från den mindre sidan. Är den sidan fler än en snurrar namnen och en åker dit. De andra förblir hemliga. Är det lika kan vem som helst bli vald.'],
-  ['3. Vid skampålen', 'Den som avslöjats väljer:'],
-  ['Defend yourself', 'Du förhörs. Varje mobil visar en egen fråga att ställa till dig. Sedan röstar de andra: tror de på dig går du fri, annars får du ett straff. Vid lika går du fri.'],
-  ['Accept your fate', 'Du slipper förhöret och tar straffet som gruppen väljer.'],
-  ['Challenge the group', 'De andra får förklara sina svar. Du pekar ut den sämsta ursäkten, och den personen får straffet i stället. Du kan också låta alla gå.'],
-  ['Straffen', 'Det kan vara en utmaning, en följdfråga eller en pinsam historia. Man får alltid trycka på Pass. Värden väljer vilka sorter som är med, och dryckeskorten är avstängda från början.'],
+  ['3. Stå till svars', 'Alla andra får ställa varsin fråga till den som avslöjats, till exempel varför den svarade så. Mobilen ger förslag om du inte kommer på något. Den som vägrar svara måste dricka.'],
+  ['Hur mycket?', 'Det beror på hur grov frågan ni röstade om var: 2 klunkar, 4 klunkar, halva glaset eller hela glaset. Är du helt ensam om ditt svar blir det ett steg värre. Ingen får mer än ett helt glas per spel.'],
+  ['Överraskningar', 'Ibland måste alla som röstade likadant dricka också, och ibland får du peka ut någon som dricker i stället.'],
+  ['Vad räknas som ett glas?', 'Det du redan dricker: läsk, vatten, öl eller cider. Inte ren sprit. Den som inte vill trycker på Pass. Värden kan byta ut drickandet mot utmaningar.'],
   ['Bra att veta', 'Frågorna blir värre ju längre ni spelar. Den som redan har avslöjats skonas om det finns någon annan att välja. Tappar någon uppkopplingen kan värden fortsätta utan den personen. Är ni bara två avslöjas en av er när ni svarar olika.'],
 ];
 const rules = () => h`<div class="shade" data-a="sheet" data-v="" data-k="shade"></div><div class="sheet rulebook" role="dialog" aria-modal="true" aria-label="Spelregler" lang="sv" data-k="sheet-rules"><h2>Spelregler</h2>
@@ -80,7 +78,7 @@ function lobby(s) {
   const on = s.players.filter(p => p.online), waiting = on.filter(p => !p.host && !p.ready), missing = 2 - on.length;
   return h`<main class="screen" data-k="lobby">${bar(s)}<div class="scroll">
     <section class="invite">${qrCode(invite(s))}<div><p>Room code</p><strong class="roomcode">${s.code}</strong>${btn('share', 'Share invite', 'small')}</div></section>
-    <button type="button" class="rules" data-a="sheet" data-v="settings" ${s.you.host ? '' : h`disabled`}><span><b>${s.settings.modes.map(m => MODES[m][0]).join(', ')}</b>${s.settings.rounds} questions, ${s.settings.consequences.length ? 'consequences on' : 'no consequences'}</span>${s.you.host && h`<em>Change</em>`}</button>
+    <button type="button" class="rules" data-a="sheet" data-v="settings" ${s.you.host ? '' : h`disabled`}><span><b>${s.settings.modes.map(m => MODES[m][0]).join(', ')}</b>${s.settings.rounds} questions, ${s.settings.drinks ? 'answer or drink' : 'answer or dare'}</span>${s.you.host && h`<em>Change</em>`}</button>
     <button type="button" class="rules" data-a="sheet" data-v="rules"><span><b>Spelregler</b>Så funkar det</span><em>Läs</em></button>
     <h2 class="count">${s.players.length === 1 ? 'Just you so far' : `${s.players.length} in the room`}</h2>
     ${people(s.players.map(p => ({ ...p, on: p.host || p.ready, off: !p.online })), p => h`<small>${!p.online ? 'Offline' : p.host ? 'Host' : p.ready ? 'Ready' : 'Not ready'}</small>`)}
@@ -105,19 +103,21 @@ function voting(s) {
 
 const NONE = [['Everyone agrees.', 'Suspicious, but nobody is exposed.'], ['Not a single traitor.', 'You all think exactly alike.'], ['One mind.', 'Nobody dared to stand alone. Or nobody had to.']];
 const nextBtn = (s, cls = 'red') => s.you.host ? btn('next', s.round >= s.settings.rounds ? 'See the final verdict' : 'Next question', cls) : h`<p class="note">${host(s)} takes you to ${s.round >= s.settings.rounds ? 'the final verdict' : 'the next question'}.</p>`;
+const ordeal = (s, mine) => {
+  const p = s.trial, amount = DRINKS[p.amount].toLowerCase().replace('drick ', 'dricka '), price = p.dare ? p.dare : p.twist === 'point' ? `peka ut någon som får ${amount}` : amount;
+  return h`<div class="order" lang="sv"><p>${mine ? 'Alla får ställa en fråga till dig. Svara ärligt.' : `Fråga ${p.targetName} varför. En fråga var.`}</p>${!mine && p.ask && h`<span>Kommer du inte på någon? ”${p.ask}”</span>`}<b>Vägrar ${mine ? (p.dare ? 'du:' : 'du får du') : `${p.targetName} blir det`} ${mine ? price : p.dare ? 'en utmaning' : p.twist === 'point' ? 'någon annan som dricker' : DRINKS[p.amount].toLowerCase().replace(/^(ta|drick) /, '')}${mine && p.dare ? '' : '.'}${p.twist === 'allies' && ' Då dricker också alla som röstade likadant. Ni vet vilka ni är.'}</b></div>`;
+};
 function reveal(s) {
-  const r = s.result, tl = timeline(r, s.round), t = age(), scene = sceneAt(tl, t), o = r.outlier, mine = o?.id === s.you.id, few = Math.min(r.yes, r.no), even = r.yes === r.no, allies = o ? (o.vote === 'yes' ? r.yes : r.no) - 1 : 0;
+  const r = s.result, tl = timeline(r, s.round), t = age(), scene = sceneAt(tl, t), o = r.outlier, mine = o?.id === s.you.id, few = Math.min(r.yes, r.no), even = r.yes === r.no, p = s.trial, allies = o ? (o.vote === 'yes' ? r.yes : r.no) - 1 : 0;
   if (scene === 'void') return h`<main class="screen" data-k="void">${bar(s)}<div class="mid"><h1 class="q l">Mistrial.</h1><p class="lead">Too few votes came in, so nothing is revealed.</p></div><div class="foot">${nextBtn(s)}</div></main>`;
   if (scene === 'disagreed') return h`<main class="screen flood" data-k="dis"><div class="mid"><h1 class="shout">${r.duel ? 'You two disagree.' : even ? 'The room is split.' : few === 1 ? 'One person disagreed.' : `${few} people disagreed.`}</h1>${(even || few > 1) && h`<p class="shout small">One of you pays for it.</p>`}</div></main>`;
   if (scene === 'spin') { const n = s.players[(spinAt(t - tl.scenes.find(x => x[1] === 'spin')[0]) + s.round) % s.players.length].name; return h`<main class="screen flood hit" data-k="spin"><div class="mid"><h1 class="giant spin" ${fit(n)}>${n}</h1></div></main>`; }
   if (scene === 'name') return h`<main class="screen flood hit ${mine ? 'mine' : ''}" data-k="name"><div class="mid"><h1 class="giant" ${fit(o.name)}>${o.name}</h1><p class="shout small">${mine ? 'You have been exposed.' : 'has been exposed.'}</p></div></main>`;
   if (scene === 'verdict') return h`<main class="screen ${mine ? 'accused' : ''}" data-k="verdict">${bar(s)}<div class="mid">
       <p class="lead red">${few === 1 && !r.duel ? 'The outlier has been found.' : 'Somebody had to be exposed.'}</p><h1 class="giant" ${fit(o.name)}>${o.name}</h1>
-      <p class="lead">voted <b>${o.vote}</b>${allies ? h`. ${allies === 1 ? 'One more' : `${allies} more`} of you did too, and ${allies === 1 ? 'is' : 'are'} keeping quiet.` : r.duel ? ' and you two disagree' : `, alone against ${r.yes + r.no - 1}`}</p><p class="recall" lang="sv">${s.question.text}</p></div>
-    <div class="foot">${mine ? h`<button type="button" class="plea" data-a="plea" data-v="defend"><b>Defend yourself</b><span>Get questioned, then be judged</span></button>
-      <button type="button" class="plea" data-a="plea" data-v="accept"><b>Accept your fate</b><span>No excuses. The group decides</span></button>
-      <button type="button" class="plea" data-a="plea" data-v="challenge"><b>Challenge the group</b><span>Make them all explain</span></button>`
-    : h`<p class="note">${o.name} is choosing: defend, accept or challenge ${r.duel ? 'you' : 'you all'}.</p>${s.you.host && nextBtn(s, 'ghost')}`}</div></main>`;
+      <p class="lead">voted <b>${o.vote}</b>${allies ? h`. ${allies === 1 ? 'One more' : `${allies} more`} of you did too, and ${allies === 1 ? 'is' : 'are'} keeping quiet.` : r.duel ? ' and you two disagree' : `, alone against ${r.yes + r.no - 1}`}</p><p class="recall" lang="sv">${s.question.text}</p>${ordeal(s, mine)}</div>
+    <div class="foot" lang="sv">${mine ? h`${btn('choose', `Jag vägrar: ${p.dare ? 'gör utmaningen' : p.twist === 'point' ? 'peka ut någon' : DRINKS[p.amount].toLowerCase()}`, 'red', arg('drink'))}<div class="pair">${btn('choose', 'Jag har svarat', '', arg('answer'))}${btn('choose', 'Pass', '', arg('pass'))}</div>`
+    : h`<p class="note">${o.name} trycker vidare när alla har frågat.</p>${s.you.host && nextBtn(s, 'ghost')}`}</div></main>`;
   const up = tl.flips.filter(f => f <= t).length, shown = tl.cards.slice(0, up), y = shown.filter(Boolean).length, done = scene === 'none';
   const line = done && NONE[s.round % 3];
   return h`<main class="screen" data-k="tally${s.ballot}">${bar(s)}<div class="mid tally">
@@ -128,47 +128,18 @@ function reveal(s) {
     <div class="foot">${done && nextBtn(s)}</div></main>`;
 }
 
-function defense(s) {
-  const o = s.result.outlier, mine = o.id === s.you.id, left = Math.max(0, Math.ceil((DEFENSE_MS - age()) / 1000));
-  return h`<main class="screen ${mine ? 'accused' : ''}" data-k="defense">${bar(s)}<div class="mid"><p class="lead red">${mine ? 'Defend yourself' : `${o.name} has the floor`}</p>
-    <div class="clock ${left <= 10 ? 'late' : ''}">${left || 'Time'}</div><p class="recall" lang="sv">${s.question.text}</p><p class="lead">${mine ? `You voted ${o.vote}. Everyone gets to ask you one question. No dodging.` : `Ask ${o.name} this, out loud:`}</p>${s.trial.ask && h`<p class="ask" lang="sv">${s.trial.ask}</p>`}</div>
-    <div class="foot">${mine ? btn('act', 'I rest my case', 'red', arg('rest')) : s.you.host && btn('act', 'Go to judgment', left ? 'ghost' : 'red', arg('rest'))}</div></main>`;
-}
-function challenge(s) {
-  const o = s.result.outlier, mine = o.id === s.you.id;
-  return h`<main class="screen ${mine ? 'accused' : ''}" data-k="challenge">${bar(s)}<div class="scroll center"><h1 class="q l">The group is on trial.</h1>
-    <p class="recall" lang="sv">${s.question.text}</p>
-    ${mine ? h`<p class="lead">Make them explain, one at a time. Then pick the weakest excuse. That person takes the consequence.</p><div class="picks">${s.players.filter(p => p.id !== o.id).map(p => btn('blame', p.name, '', arg(p.id)))}</div>`
-    : h`<p class="lead">${Math.min(s.result.yes, s.result.no) === 1 ? 'Explain out loud why you voted against them, one at a time.' : 'Say out loud how you voted and why, one at a time. Nobody can check if you lie.'} ${o.name} decides whose excuse was the weakest.</p>`}</div>
-    <div class="foot">${mine ? btn('blame', 'Fair enough, nobody', 'ghost', arg('')) : s.you.host && nextBtn(s, 'ghost')}</div></main>`;
-}
-function sentencing(s) {
-  const t = s.trial, target = t.targetId === s.you.id;
-  if (!s.you.juror || s.you.judged) return h`<main class="screen ${target ? 'accused' : ''}" data-k="sw">${bar(s)}<div class="mid"><h1 class="q l">${target ? (t.judgeId ? 'Your sentence is being picked.' : 'The group is deciding your fate.') : s.you.judged ? 'Your verdict is in.' : 'Sentence is being passed.'}</h1>
-    <p class="lead">${t.judgeId ? '' : `${t.cast} of ${t.of} have decided`}</p></div><div class="foot">${s.you.host && nextBtn(s, 'ghost')}</div></main>`;
-  return h`<main class="screen" data-k="sentence">${bar(s)}<div class="scroll center"><h1 class="q l">${t.canAcquit ? `Judge ${t.targetName}` : `Sentence ${t.targetName}`}</h1>
-    <p class="lead">${t.canAcquit ? 'Did you buy that? If not, pick what happens now.' : 'Pick what happens now. Most votes wins.'}</p>
-    <div class="cards">${t.cards.map((c, i) => h`<button type="button" class="sent" data-a="sentence" ${arg(i)} ${ui.busy ? h`disabled` : ''}><b>${KINDS[c.kind]}</b><span lang="sv">${c.text}</span></button>`)}</div></div>
-    <div class="foot">${t.canAcquit && !t.cards.length && btn('sentence', 'Guilty', 'red', arg('guilty'))}${t.canAcquit && btn('sentence', 'I believe it. Let them go', '', arg('acquit'))}</div></main>`;
-}
-function consequence(s) {
-  const t = s.trial, target = t.targetId === s.you.id;
-  return h`<main class="screen ${target ? 'accused' : ''}" data-k="cons">${bar(s)}<div class="mid"><p class="lead red">${target ? 'Your sentence' : `${t.targetName}, your sentence`}</p>
-    <div class="order"><b>${KINDS[t.card.kind]}</b><p lang="sv">${t.card.text}</p></div>${t.tally && h`<p class="lead">Guilty by ${t.tally.guilty} to ${t.tally.free}</p>`}</div>
-    <div class="foot">${(target || s.you.host) && h`${btn('serve', 'Done', 'red', arg(1))}${btn('serve', 'Pass', 'ghost', arg(''))}`}${target && h`<p class="note">Passing is always allowed.</p>`}</div></main>`;
-}
 function done(s) {
-  const t = s.trial, n = t.targetName, o = s.result.outlier.name;
-  const [a, b] = { acquitted: ['Case dismissed.', `${n} walks free.`], convicted: ['Guilty.', `The group did not buy it, ${n}.`], accepted: ['Fate accepted.', `${n} takes it without a word.`],
-    served: ['Sentence served.', `${n} has paid their debt to the group.`], passed: ['Pass.', `${n} lives to be judged another day.`], peace: ['Fair enough.', `${o} lets you all off the hook.`], escaped: ['Case closed.', 'The accused has left the room.'] }[t.outcome];
-  return h`<main class="screen" data-k="done">${bar(s)}<div class="mid"><h1 class="q xl">${a}</h1><p class="lead">${b}</p>${t.tally && h`<div class="score small"><div><strong>${t.tally.guilty}</strong><span>Guilty</span></div><div><strong>${t.tally.free}</strong><span>Let go</span></div></div>`}</div><div class="foot">${nextBtn(s)}</div></main>`;
+  const p = s.trial, n = p.targetName, amount = DRINKS[p.amount].toLowerCase().replace(/^ta /, '').replace(/^drick /, '');
+  const [a, b] = p.outcome === 'answer' ? [`${n} stod till svars.`, 'Trodde ni på det?'] : p.outcome === 'pass' ? ['Pass.', `${n} kommer undan den här gången.`] : p.dare ? [`${n} vägrar svara.`, p.dare] : p.twist === 'point' ? [`${n} pekar.`, `Den som blir utpekad tar ${amount}.`]
+    : [`${n} vägrar svara.`, `${amount[0].toUpperCase()}${amount.slice(1)}. ${p.twist === 'allies' ? 'Och alla som röstade likadant dricker också. Ni vet vilka ni är.' : 'Vad är det du döljer?'}`];
+  return h`<main class="screen" data-k="done">${bar(s)}<div class="mid" lang="sv"><h1 class="q xl">${a}</h1><p class="lead">${b}</p></div><div class="foot">${nextBtn(s)}</div></main>`;
 }
 function end(s) {
   const x = s.stats, times = n => n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`, row = (t, big, sub, q) => h`<li><p>${t}</p><strong>${big}</strong>${sub && h`<span>${sub}</span>`}${q && h`<q lang="sv">${q}</q>`}</li>`;
   return h`<main class="screen" data-k="end">${bar(s)}<div class="scroll"><h1 class="q xl">The final verdict</h1><p class="lead">${x.rounds} ${x.rounds === 1 ? 'question' : 'questions'}, ${x.exposures ? `${x.exposures} exposed` : 'nobody exposed'}.</p><ul class="stats">
     ${x.mostExposed && row('Most exposed', list(x.mostExposed.names), `Exposed ${times(x.mostExposed.count)}`)}
     ${x.biggestOutlier?.against > 1 && row('Biggest outlier', x.biggestOutlier.name, `Alone against ${x.biggestOutlier.against}`, x.biggestOutlier.text)}
-    ${x.mostControversial && row('Most controversial', list(x.mostControversial.names), `${x.mostControversial.count} guilty ${x.mostControversial.count === 1 ? 'verdict' : 'verdicts'} from the group`)}
+    ${x.mostToHide && row('Most to hide', list(x.mostToHide.names), `Refused to answer ${times(x.mostToHide.count)}`)}
     ${x.mostUnanimous && row('Most unanimous opinion', `All ${x.mostUnanimous.count} said ${x.mostUnanimous.answer}`, '', x.mostUnanimous.text)}
     ${x.mostDivided && row('Split the room', `${x.mostDivided.yes} yes, ${x.mostDivided.no} no`, '', x.mostDivided.text)}</ul></div>
     <div class="foot">${s.you.host ? btn('act', 'Play again', 'red', arg('again')) : h`<p class="note">${host(s)} can start another game with the same room.</p>`}</div></main>`;
@@ -186,7 +157,7 @@ function sheet(s) {
 }
 
 /* ---------- render loop ---------- */
-const PHASES = { lobby, question: voting, reveal, defense, challenge, sentencing, consequence, done, end };
+const PHASES = { lobby, question: voting, reveal, done, end };
 function render() {
   clearTimeout(timer);
   const s = ui.s, screens = { home, create, join };
@@ -195,7 +166,7 @@ function render() {
   else {
     patch($app, h`${PHASES[s.phase](s)}${!ui.live && h`<div class="lost" data-k="lost">Reconnecting…</div>`}${sheet(s)}`);
     let at = Infinity;
-    if (s.phase === 'question') at = 1700; else if (s.phase === 'defense') at = (Math.floor(age() / 1000) + 1) * 1000; else if (s.phase === 'reveal') { const tl = timeline(s.result, s.round); at = sceneAt(tl, age()) === 'spin' ? Math.min(age() + 60, nextMoment(tl, age())) : nextMoment(tl, age()); feel(s, sceneAt(tl, age())); }
+    if (s.phase === 'question') at = 1700; else if (s.phase === 'reveal') { const tl = timeline(s.result, s.round); at = sceneAt(tl, age()) === 'spin' ? Math.min(age() + 60, nextMoment(tl, age())) : nextMoment(tl, age()); feel(s, sceneAt(tl, age())); }
     if (Number.isFinite(at) && at > age()) timer = setTimeout(render, at - age() + 8);
   }
 }
@@ -234,13 +205,12 @@ const actions = {
   go: v => { ui.sheet = null; stop?.(); stop = null; ui.s = null; ui.screen = v; history.replaceState(null, '', '/'); render(); if (v !== 'home') document.getElementById(v === 'join' ? 'code' : 'name')?.focus(); },
   resume: () => enter(ui.session),
   mode: v => change(s => { s.modes = v === 'wild-card' ? [v] : toggle(s.modes.filter(m => m !== 'wild-card'), v); if (!s.modes.length) s.modes = ['wild-card']; return s; }),
-  rounds: v => change(s => ({ ...s, rounds: +v })), kind: v => change(s => ({ ...s, consequences: toggle(s.consequences, v) })),
+  rounds: v => change(s => ({ ...s, rounds: +v })), drinks: v => change(s => ({ ...s, drinks: !!v })),
   sheet: v => { ui.sheet = v || null; ui.confirm = null; render(); }, confirm: v => { ui.confirm = v; render(); },
   act: v => send({ type: v }), end: () => { ui.sheet = null; send({ type: 'end' }); }, ready: v => send({ type: 'ready', ready: !!v }),
   vote: v => { buzz(30); send({ type: 'vote', yes: v === 'yes', ballot: ui.s.ballot }); },
   next: () => { ui.sheet = null; send({ type: 'next', ballot: ui.s.ballot }); },
-  plea: v => send({ type: 'plea', plea: v }), blame: v => send({ type: 'blame', id: v || null }),
-  sentence: v => send({ type: 'sentence', pick: /^\d+$/.test(v) ? +v : v }), serve: v => send({ type: 'consequence', done: !!v }),
+  choose: v => send({ type: 'choose', choice: v }),
   kick: v => { ui.confirm = null; send({ type: 'kick', id: v }); },
   leave: () => busy(async () => { await call(`/${ui.session.code}/act`, { type: 'leave' }, ui.session.token); exit(); }),
   share: async () => {

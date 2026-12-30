@@ -1,14 +1,12 @@
 // Game rules. Pure functions over a plain JSON room, so a room can be stored and restored as is.
-// Secrets (tokens, votes, ballots) live only in the room object. view() is the single way out to a client.
+// Secrets (tokens, votes) live only in the room object. view() is the single way out to a client.
 import fs from 'node:fs';
 import { randomInt, randomBytes, randomUUID, createHash } from 'node:crypto';
 
 const load = f => JSON.parse(fs.readFileSync(new URL(`../data/${f}`, import.meta.url), 'utf8'));
 export const QUESTIONS = load('questions.json');
-export const CONSEQUENCES = load('consequences.json');
-export const INTERROGATION = load('interrogation.json');
+export const PENALTIES = load('penalties.json');
 export const CATEGORIES = [...new Set(QUESTIONS.map(q => q.category))];
-export const KINDS = Object.keys(CONSEQUENCES);
 export const MIN_PLAYERS = 2, MIN_GROUP = 3, MAX_PLAYERS = 20;
 export const AWAY_MS = 60_000; // offline this long: sits out the open vote, and loses the host role
 const LENGTHS = [10, 15, 25];
@@ -18,7 +16,6 @@ export class GameError extends Error { constructor(message, status = 409) { supe
 const fail = (m, s) => { throw new GameError(m, s); };
 const pick = a => a[randomInt(a.length)];
 const hash = t => createHash('sha256').update(String(t)).digest('hex');
-const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = randomInt(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 export const newCode = () => Array.from({ length: 4 }, () => pick(LETTERS)).join('');
 
 /** The core rule. If the room disagrees, exactly one person is exposed: somebody from the smaller side, or from anyone when the sides are equal.
@@ -31,20 +28,20 @@ export function judge(votes, duel = false, times = {}) {
   return { void: false, yes: yes.length, no: no.length, outlierId: next.length ? pick(next) : null };
 }
 
-export function cleanSettings(s, old = { modes: ['wild-card'], rounds: 15, consequences: KINDS.filter(k => k !== 'drink') }) {
+export function cleanSettings(s, old = { modes: ['wild-card'], rounds: 15, drinks: true }) {
   const out = { ...old };
   if (Array.isArray(s?.modes)) {
     const m = CATEGORIES.filter(c => s.modes.includes(c));
     out.modes = !m.length || s.modes.includes('wild-card') || m.length === CATEGORIES.length ? ['wild-card'] : m;
   }
   if (LENGTHS.includes(s?.rounds)) out.rounds = s.rounds;
-  if (Array.isArray(s?.consequences)) out.consequences = KINDS.filter(k => s.consequences.includes(k));
+  if (typeof s?.drinks === 'boolean') out.drinks = s.drinks;
   return out;
 }
 
 export function createRoom(code, settings, now) {
   return { code, rev: 0, createdAt: now, touched: now, settings: cleanSettings(settings), players: [], hostId: null, phase: 'lobby', phaseAt: now,
-    round: 0, ballot: 0, question: null, voters: [], votes: {}, result: null, trial: null, log: [], used: [], usedCards: [], stats: null };
+    round: 0, ballot: 0, question: null, voters: [], votes: {}, result: null, trial: null, log: [], used: [], usedCards: [], glasses: {}, stats: null };
 }
 
 export function addPlayer(room, rawName, now) {
@@ -90,62 +87,38 @@ function closeRoundIfDone(room, now) {
   const r = judge(room.votes, room.duel, times), o = r.outlierId && byId(room, r.outlierId);
   room.result = { duel: !!room.duel, void: r.void, yes: r.yes, no: r.no, outlier: o ? { id: o.id, name: o.name, vote: room.votes[o.id] ? 'yes' : 'no' } : null };
   room.votes = {}; // the individual votes are gone for good once the count is made
-  if (!r.void) room.log.push({ text: room.question.text, level: room.question.level, yes: r.yes, no: r.no, outlier: o ? { id: o.id, name: o.name } : null, guilty: 0 });
+  if (!r.void) room.log.push({ text: room.question.text, level: room.question.level, yes: r.yes, no: r.no, outlier: o ? { id: o.id, name: o.name } : null, hid: false });
+  if (o) room.trial = penalty(room, o);
   setPhase(room, 'reveal', now);
 }
 
-function dealCards(room) {
-  const { consequences } = room.settings, usable = consequences.filter(k => k !== 'explain' || room.trial.plea === 'accept'); // no point explaining twice
-  const cards = [], from = usable.length ? usable : consequences, kinds = [...from];
-  while (cards.length < 3 && kinds.length) { // three different kinds when enough are switched on
-    const kind = kinds.splice(randomInt(kinds.length), 1)[0];
-    const fresh = CONSEQUENCES[kind].filter(t => !room.usedCards.includes(t));
-    cards.push({ kind, text: pick(fresh.length ? fresh : CONSEQUENCES[kind]) });
-  }
-  for (const k of from) for (const text of CONSEQUENCES[k]) if (cards.length < 3 && !cards.some(c => c.text === text)) cards.push({ kind: k, text });
-  return cards;
-}
-
-const finish = (room, outcome, now) => { room.trial = { ...room.trial, outcome }; setPhase(room, 'done', now); };
-const jurors = room => room.players.filter(p => room.trial.judgeId ? p.id === room.trial.judgeId : p.id !== room.trial.targetId);
-
-function openSentencing(room, now) {
-  const t = room.trial;
-  t.cards = dealCards(room); t.ballots = {}; t.canAcquit = t.plea === 'defend';
-  if (!t.cards.length && !t.canAcquit) return finish(room, 'accepted', now); // host switched consequences off
-  setPhase(room, 'sentencing', now);
-}
-
-function closeSentencingIfDone(room, now) {
-  if (room.phase !== 'sentencing') return;
-  const t = room.trial, need = jurors(room).filter(p => p.online), cast = Object.values(t.ballots);
-  if (!cast.length || !need.every(p => p.id in t.ballots)) return;
-  const free = cast.filter(b => b === 'acquit').length, guilty = cast.length - free;
-  t.ballots = {};
-  if (t.canAcquit) {
-    t.tally = { guilty, free };
-    const entry = room.log.at(-1); if (entry) entry.guilty = guilty;
-    if (free >= guilty) return finish(room, 'acquitted', now); // a tie favours the accused
-  }
-  if (!t.cards.length) return finish(room, 'convicted', now);
-  const score = t.cards.map((_, i) => cast.filter(b => b === i).length), top = Math.max(...score);
-  t.card = t.cards[pick(score.flatMap((s, i) => s === top ? [i] : []))];
-  room.usedCards.push(t.card.text);
-  setPhase(room, 'consequence', now);
+const WHOLE_GLASS = 4;
+/** Everyone gets to ask the exposed player one question. Refusing to answer means drinking. The amount follows how rough the vote was: 1 two sips, 2 four sips, 3 half a glass, 4 the whole glass.
+    Standing completely alone costs one step more. Nobody is dealt a second whole glass in the same game. */
+export function penalty(room, target) {
+  const { yes, no } = room.result, { level } = room.question, { drinks } = room.settings, side = room.result.outlier.vote === 'yes' ? yes : no;
+  const deal = list => { let left = list.filter(t => !room.usedCards.includes(t)); if (!left.length) { room.usedCards = room.usedCards.filter(t => !list.includes(t)); left = list; } const t = pick(left); room.usedCards.push(t); return t; };
+  let amount = Math.min(WHOLE_GLASS, level + (side === 1 && !room.duel ? 1 : 0));
+  if (amount === WHOLE_GLASS && room.glasses[target.id]) amount--;
+  // Now and then a surprise: the silent ones on the same side drink too, or the drink can be handed to someone else. Never with a whole glass at stake.
+  const twist = drinks && amount < WHOLE_GLASS && randomInt(5) === 0 ? (side > 1 && !room.duel && randomInt(2) ? 'allies' : 'point') : null;
+  // Each of the others gets an idea for a question: every second one about the vote, every second one simply awkward.
+  const asks = Object.fromEntries(room.players.filter(p => p.id !== target.id).map((p, i) => [p.id, deal(i % 2 ? PENALTIES.questions[level] : PENALTIES.why)]));
+  return { targetId: target.id, targetName: target.name, asks, amount: drinks ? amount : 0, dare: drinks ? null : deal(PENALTIES.dares), twist, outcome: null };
 }
 
 /** Built only from what the whole room has already seen, so it can never leak a secret vote. */
 export function buildStats(log) {
   const tally = new Map();
   for (const r of log) if (r.outlier) {
-    const s = tally.get(r.outlier.id) || { name: r.outlier.name, exposed: 0, guilty: 0 };
-    s.exposed++; s.guilty += r.guilty; tally.set(r.outlier.id, s);
+    const s = tally.get(r.outlier.id) || { name: r.outlier.name, exposed: 0, hid: 0 };
+    s.exposed++; s.hid += r.hid; tally.set(r.outlier.id, s);
   }
   const people = [...tally.values()], max = (a, f) => a.reduce((b, x) => !b || f(x) > f(b) ? x : b, null);
   const leaders = key => { const v = Math.max(0, ...people.map(p => p[key])); return v ? { names: people.filter(p => p[key] === v).map(p => p.name), count: v } : null; };
   const lone = max(log.filter(r => r.outlier && Math.min(r.yes, r.no) === 1), r => r.yes + r.no), same = max(log.filter(r => !r.yes || !r.no), r => (r.yes + r.no) * 10 + r.level);
   const split = max(log.filter(r => Math.min(r.yes, r.no) > 1), r => Math.min(r.yes, r.no) / (r.yes + r.no));
-  return { rounds: log.length, exposures: log.filter(r => r.outlier).length, mostExposed: leaders('exposed'), mostControversial: leaders('guilty'),
+  return { rounds: log.length, exposures: log.filter(r => r.outlier).length, mostExposed: leaders('exposed'), mostToHide: leaders('hid'),
     biggestOutlier: lone && { name: lone.outlier.name, against: lone.yes + lone.no - 1, text: lone.text },
     mostUnanimous: same && { text: same.text, answer: same.yes ? 'yes' : 'no', count: same.yes + same.no },
     mostDivided: split && { text: split.text, yes: split.yes, no: split.no } };
@@ -155,14 +128,9 @@ export function removePlayer(room, id, now) {
   room.players = room.players.filter(p => p.id !== id);
   room.voters = room.voters.filter(v => v !== id); delete room.votes[id];
   if (room.hostId === id) room.hostId = (room.players.find(p => p.online) || room.players[0])?.id ?? null;
-  const t = room.trial;
-  if (t) {
-    delete t.ballots?.[id];
-    if (['defense', 'challenge', 'sentencing', 'consequence'].includes(room.phase) && (t.targetId === id || t.judgeId === id || room.result.outlier.id === id)) finish(room, 'escaped', now);
-  }
   settle(room, now);
 }
-const settle = (room, now) => { closeRoundIfDone(room, now); closeSentencingIfDone(room, now); };
+const settle = closeRoundIfDone;
 
 /** Presence. Called when a phone connects or drops, and from a regular sweep. Returns true if anything changed. */
 export function setOnline(room, p, online, now) {
@@ -192,7 +160,7 @@ export function act(room, me, a, now) {
     case 'start': {
       host(); inPhase('lobby');
       if (room.players.some(p => p.online && p.id !== me.id && !p.ready)) fail('Not everyone is ready yet.');
-      Object.assign(room, { round: 0, log: [], stats: null }); startRound(room, now); break;
+      Object.assign(room, { round: 0, log: [], glasses: {}, stats: null }); startRound(room, now); break;
     }
     case 'vote':
       if (room.phase !== 'question' || a.ballot !== room.ballot) fail('This vote is closed.');
@@ -204,31 +172,12 @@ export function act(room, me, a, now) {
       host(); inPhase('question');
       room.voters = room.voters.filter(id => id in room.votes || byId(room, id).online); closeRoundIfDone(room, now); break;
     }
-    case 'plea':
-      inPhase('reveal'); isOutlier();
-      if (!['defend', 'accept', 'challenge'].includes(a.plea)) fail('Unknown choice.', 400);
-      room.trial = { plea: a.plea, targetId: me.id, targetName: me.name };
-      if (a.plea === 'defend') room.trial.ask = shuffle(INTERROGATION.map((_, i) => i)); // every other phone gets its own question to ask
-      if (a.plea === 'accept') openSentencing(room, now); else setPhase(room, a.plea === 'defend' ? 'defense' : 'challenge', now);
-      break;
-    case 'rest': inPhase('defense'); if (me.id !== room.hostId) isOutlier(); openSentencing(room, now); break;
-    case 'blame': { // the outlier turns it around: whoever explained worst takes the consequence
-      inPhase('challenge'); isOutlier();
-      if (a.id == null) { finish(room, 'peace', now); break; }
-      const p = byId(room, a.id); if (!p || p.id === me.id) fail('Pick someone else in the room.', 400);
-      Object.assign(room.trial, { targetId: p.id, targetName: p.name, judgeId: me.id }); openSentencing(room, now); break;
+    case 'choose': {
+      inPhase('reveal'); isOutlier(); if (!['answer', 'drink', 'pass'].includes(a.choice)) fail('Unknown choice.', 400);
+      const t = room.trial; t.outcome = a.choice; room.log.at(-1).hid = a.choice !== 'answer';
+      if (a.choice === 'drink' && t.amount === WHOLE_GLASS && t.twist !== 'point') room.glasses[me.id] = 1;
+      setPhase(room, 'done', now); break;
     }
-    case 'sentence': {
-      inPhase('sentencing'); const t = room.trial;
-      if (!jurors(room).some(p => p.id === me.id)) fail('You have no say in this one.', 403);
-      if (me.id in t.ballots) fail('Your verdict is already in.');
-      const guiltyOnly = t.canAcquit && !t.cards.length && a.pick === 'guilty';
-      if (!(a.pick === 'acquit' && t.canAcquit) && !guiltyOnly && !(Number.isInteger(a.pick) && t.cards[a.pick])) fail('Unknown choice.', 400);
-      t.ballots[me.id] = a.pick; closeSentencingIfDone(room, now); break;
-    }
-    case 'consequence':
-      inPhase('consequence'); if (me.id !== room.trial.targetId && me.id !== room.hostId) fail('Only the sentenced player can do that.', 403);
-      finish(room, a.done ? 'served' : 'passed', now); break;
     case 'next':
       host(); if (['lobby', 'end'].includes(room.phase)) fail('No game is running.');
       if (a.ballot !== room.ballot) fail('The game has already moved on.');
@@ -246,21 +195,18 @@ function endGame(room, now) { room.votes = {}; room.voters = []; room.trial = nu
 
 /** Everything one player may know right now. Nothing about who voted what is ever included. */
 export function view(room, me, now) {
-  const q = room.question, t = room.trial, voting = room.phase === 'question', sentencing = room.phase === 'sentencing';
+  const q = room.question, t = room.trial, voting = room.phase === 'question';
   const inGame = !['lobby', 'end'].includes(room.phase);
   return {
     code: room.code, rev: room.rev, phase: room.phase, age: now - room.phaseAt, round: room.round, ballot: room.ballot, settings: room.settings,
     you: { id: me.id, name: me.name, host: me.id === room.hostId, ready: me.ready,
-      voter: voting && room.voters.includes(me.id), voted: voting && me.id in room.votes,
-      juror: sentencing && jurors(room).some(p => p.id === me.id), judged: sentencing && me.id in t.ballots },
+      voter: voting && room.voters.includes(me.id), voted: voting && me.id in room.votes },
     players: room.players.map(p => ({ id: p.id, name: p.name, host: p.id === room.hostId, ready: p.ready, online: p.online,
       ...(voting ? { voter: room.voters.includes(p.id), voted: p.id in room.votes } : {}) })),
     duel: voting && !!room.duel,
     question: inGame && q ? { text: q.text, category: q.category, level: q.level } : null,
     result: inGame && !voting ? room.result : null,
-    trial: inGame && t ? { plea: t.plea, ask: room.phase === 'defense' && me.id !== t.targetId ? INTERROGATION[t.ask[room.players.indexOf(me) % t.ask.length]] : null, targetId: t.targetId, targetName: t.targetName, judgeId: t.judgeId ?? null, cards: sentencing ? t.cards : null, canAcquit: !!t.canAcquit,
-      cast: sentencing ? Object.keys(t.ballots).length : 0, of: sentencing ? jurors(room).filter(p => p.online || p.id in t.ballots).length : 0,
-      card: t.card ?? null, tally: t.tally ?? null, outcome: t.outcome ?? null } : null,
+    trial: inGame && !voting && t ? { ...t, asks: undefined, ask: t.asks[me.id] ?? null } : null,
     stats: room.phase === 'end' ? room.stats : null,
   };
 }
