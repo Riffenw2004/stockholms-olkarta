@@ -5,6 +5,8 @@ Interaktiv barkarta med ölpriser, GPS och användarrapporter. Inga npm-beroende
     npm start        # http://localhost:3000  (Node 22.5+)
     npm test
 
+Mappen `keeper/` är en fristående app med egen [README](keeper/README.md). Den delar ingen kod med ölkartan.
+
 ## Lägg ut på nätet
 GPS i mobilen kräver **https**. Kör `Dockerfile` hos valfri värd (Fly.io, Render, Railway, egen server) med en permanent volym på `/data`, där SQLite-databasen ligger. För Render finns `render.yaml` färdig (New > Blueprint). Sätt `TRUST_PROXY=1` om appen står bakom värdens proxy, annars räknas alla besökare som samma IP i spärren (30 rapporter i timmen). I mobilen: "Lägg till på hemskärmen".
 
