@@ -1,5 +1,6 @@
 import { resolvePrice, average, distance, walkMinutes, sortBars, validPrice, validCl, VERIFY_USERS, VERIFY_DAYS, days } from './pricing.js';
 import { store } from './store.js';
+import { label, now, nightAt, upcoming } from './crowd.js';
 import { createMap, tone } from './map.js';
 
 const $ = s => document.querySelector(s);
@@ -14,8 +15,9 @@ let raw = { bars: [], prices: [], reports: [] }, bars = [], byId = new Map(), M 
 
 // ---------- data ----------
 function rebuild() {
-  const ext = group(raw.prices), rep = group(raw.reports);
+  const ext = group(raw.prices), rep = group(raw.reports.filter(x => x.kind !== 'age'));
   bars = raw.bars.map(b => {
+    const own = raw.reports.find(x => x.kind === 'age' && x.barId === b.id); if (own) b = { ...b, age: { text: `${own.age} år`, at: own.at } };
     const e = ext.get(b.id) || [], r = rep.get(b.id) || [];
     return { ...b, beer: resolvePrice(e.filter(x => !x.hh), r.filter(x => !x.hh)), happy: resolvePrice(e.filter(x => x.hh), r.filter(x => x.hh)), mine: r.filter(x => x.mine), dist: S.me ? distance(S.me, b) : null };
   });
@@ -61,7 +63,7 @@ const views = {
     const a = sortBars(within(), 'cheap'), priced = a.filter(b => b.beer), rest = a.filter(b => !b.beer), top = priced[0];
     return `<div class="head"><h1>Nära ${S.me.manual ? 'vald plats' : 'dig'}</h1><button class="back" data-act="pick">Byt plats</button></div>
       ${seg('radius', [[500, '500 m'], [1000, '1 km'], [2000, '2 km'], [5000, '5 km']], S.radius)}${active()}
-      ${top ? `<button class="hero" data-bar="${esc(top.id)}">Billigaste kända ölen inom ${S.radius < 1000 ? '500 m' : S.radius / 1000 + ' km'}<span class="big">${top.beer.price} kr</span><b>${esc(top.name)}</b>${esc(walk(top))} gång<br>${STATUS[top.beer.status]}, ${age(top.beer)}</button>` : `<div class="empty"><p>${a.length ? `Inget av de ${a.length} ställena inom området har ett känt ölpris än.` : 'Inga ställen i databasen inom området.'} Prova en större radie${a.length ? ' eller bli först med att rapportera' : ''}.</p></div>`}
+      ${top ? `<button class="hero" data-bar="${esc(top.id)}">Billigaste kända ölen inom ${S.radius < 1000 ? '500 m' : S.radius / 1000 + ' km'}<span class="big">${top.beer.price} kr</span><b>${esc(top.name)}</b>${esc(walk(top))} gång${(v => v == null ? '' : `, ${label(v).toLowerCase()} just nu (uppskattat)`)(nightAt(top))}<br>${STATUS[top.beer.status]}, ${age(top.beer)}</button>` : `<div class="empty"><p>${a.length ? `Inget av de ${a.length} ställena inom området har ett känt ölpris än.` : 'Inga ställen i databasen inom området.'} Prova en större radie${a.length ? ' eller bli först med att rapportera' : ''}.</p></div>`}
       ${priced.length > 1 ? `<h2 style="margin-top:18px">Fler billiga alternativ</h2>${priced.slice(1, 1 + S.shown).map(b => row(b)).join('')}` : ''}
       ${rest.length ? `<h2 style="margin-top:22px">Pris saknas</h2>${sortBars(rest, 'near').slice(0, S.shown).map(b => row(b)).join('')}${rest.length > S.shown ? '<button class="more" data-act="more">Visa fler</button>' : ''}` : ''}`;
   },
@@ -81,12 +83,38 @@ const views = {
       <p><span class="tag external">Extern uppgift</span><br>Hämtat från en länkad webbkälla. Ingen här har bekräftat det.</p>
       <p>${store.name === 'review' ? 'Prisförslag granskas av kartans ägare innan de syns och märks ”Granskat pris”. ' : ''}Finns inget underlag står det ”Pris saknas”. En färsk rapport går före en extern uppgift. Två som säger att ett obekräftat pris är fel räcker för att ta bort det.</p>
       <h2>Avstånd</h2><p>Avstånd mäts fågelvägen. Gångtiden är en uppskattning med 30 procents omväg i lugn takt.</p>
-      <h2>Åldersgränser</h2><p>Lagen kräver 18 år för att bli serverad alkohol på krogen. ${bars.filter(b => b.age).length} ställen har en egen gräns med källa. Den kan variera med kväll och evenemang, så kolla med stället.</p>
+      <h2>Åldersgränser</h2><p>Lagen kräver 18 år för att bli serverad alkohol på krogen. ${bars.filter(b => b.age).length} ställen har en egen gräns med källa eller granskat förslag. Övriga visar en allmän riktlinje för sin typ. Gränsen kan variera med kväll och evenemang, så kolla med stället.</p>
+      <h2>Hur mycket folk</h2><p>En uppskattning, inte mätdata. Den räknar med typ av ställe, hur känt det är, veckodag, klockslag, löning den 25:e och helgdagar. Konserter, matcher och väder kan ändra allt. Google mäter besök på riktigt men låter inte andra appar hämta siffrorna. Därför finns en knapp till Google Maps på varje ställe. Leta efter ”Populära tider” där.</p>
       <h2>Popularitet</h2><p>En redaktionell bedömning i tre nivåer, inte ett mätvärde.</p>
       <h2>Källor</h2><p>Karta och platser: <a href="https://overturemaps.org" target="_blank" rel="noopener">Overture Maps</a> och <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMaps bidragsgivare</a>. Externa priser kommer från <a href="https://vadkostarolen.se/" target="_blank" rel="noopener">Vad kostar ölen?</a>, menyer på TheFork och Cheap Beer in Stockholm. Källan länkas vid varje pris.</p>
       <claude-share></claude-share></div>`;
   },
 };
+
+// Allmän nivå per typ när ställets egen gräns inte är känd. Källa: krogguiden nedan. Visas alltid som obekräftad.
+const AGE_GUIDE = 'https://vadkostarolen.se/artiklar/stockholm-nattliv-guide';
+const AGE_TYPE = { klubb: ['20–23', 'Nattklubbar har ofta 20 år, ibland 23.'], restaurang: ['18', 'Gäller alkohol. Yngre får oftast äta med vuxna.'], other: ['18', 'Gäller alkohol. Gränsen kan vara högre på helgkvällar.'] };
+function ageBox(b) {
+  const link = u => `<a href="${safe(u)}" target="_blank" rel="noopener">${esc(host(u))}</a>`, k = b.age, t = AGE_TYPE[b.type] || AGE_TYPE.other;
+  const nums = k ? [...new Set((k.text.match(/\b(18|19|2\d)(?= år)/g) || []).map(Number))].sort() : [];
+  return `<div class="agebox"><strong>${k ? (nums.length > 1 ? `${nums[0]}–${nums.at(-1)}` : nums[0]) : t[0]} år</strong><div><p>${esc(k ? k.text : t[1])}</p>
+    <small>${k ? (k.url ? `Källa: ${link(k.url)}. Kan variera mellan kvällar.` : `Granskad uppgift, ${date(k.at)}.`) : `Allmän riktlinje, inte bekräftad av stället (${link(AGE_GUIDE)}).`}${store.name === 'review' ? ' <button class="lnk" data-act="ageform">Föreslå rätt gräns</button>' : ''}</small></div></div>`;
+}
+// ---------- hur mycket folk ----------
+const WD = ['mån', 'tis', 'ons', 'tors', 'fre', 'lör', 'sön'], hh = h => String(h % 24).padStart(2, '0');
+function crowd(b) {
+  const n = now(), days = upcoming(b, n), i = Math.min(S.day || 0, days.length - 1), d = days[i], live = i === 0 ? d.hours.find(x => x.h === n.h) : null;
+  const pick = d.hours.find(x => x.h === S.hour) || live || d.best, when = i === 0 ? 'I dag' : i === 1 ? 'I morgon' : new Date(d.t).toLocaleDateString('sv-SE', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+  const step = d.hours.length > 12 ? 3 : 2;
+  return `<section class="crowd" aria-label="Hur mycket folk"><h2>Hur mycket folk? <small>Uppskattning</small></h2>
+    <div class="days scroll">${days.map((x, j) => `<button data-day="${j}" aria-pressed="${j === i}" aria-label="${WD[x.dow]} ${new Date(x.t).getUTCDate()}, ${x.closed ? 'stängt' : 'som mest: ' + label(x.peak)}">${j ? WD[x.dow] : 'i dag'}<b>${new Date(x.t).getUTCDate()}</b><i style="--w:${x.closed ? 0 : x.peak}%"></i></button>`).join('')}</div>
+    ${d.closed ? `<p class="say">Stängt</p><p class="why">${esc(when)}, enligt öppettiderna.</p>` : `<p class="say" aria-live="polite">${pick === live && live ? 'Just nu' : `Kl. ${hh(pick.h)}–${hh(pick.h + 1)}`}: ${label(pick.v).toLowerCase()}</p>
+    <p class="why">${esc(when)}. ${esc(d.why)}.${pick !== d.best ? ` Mest folk kl. ${hh(d.best.h)}–${hh(d.best.h + 1)}.` : ''}</p>
+    <div class="plot">${d.hours.map(x => `<button data-hour="${x.h}" class="${x === pick ? 'on' : ''}${x === live ? ' now' : ''}" title="${hh(x.h)}–${hh(x.h + 1)}: ${label(x.v)}" aria-label="Kl. ${hh(x.h)} till ${hh(x.h + 1)}: ${label(x.v)}"><i style="--v:${x.v}%"></i></button>`).join('')}</div>
+    <div class="ticks" aria-hidden="true">${d.hours.map((x, j) => `<span>${j % step ? '' : hh(x.h)}</span>`).join('')}</div>`}
+    <a class="btn gbtn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(`${b.name} ${b.address || b.area} Stockholm`)}">Se hur fullt det är på Google</a>
+    <p class="why" style="margin-top:12px">Bygger på typ av ställe, veckodag, löning och helgdagar, inte på mätningar.${d.guessed ? ' Öppettiderna är okända, så tiderna är typiska för den här sortens ställe.' : ''}</p></section>`;
+}
 
 function detail(b) {
   const p = b.beer, src = p?.status === 'external' && p.source, mine = b.mine.find(r => !r.hh);
@@ -102,14 +130,21 @@ function detail(b) {
     ${wait ? `<p class="muted" style="margin:8px 2px">Ditt förslag${wait.kind === 'price' ? ` (${wait.price} kr)` : ''} väntar på godkännande.</p>` : ''}
     ${p ? `<div class="btns"><button class="btn${same(mine) && mine.kind === 'price' ? ' main' : ''}" data-act="confirm">${same(mine) && mine.kind === 'price' ? 'Du har bekräftat' : 'Priset stämmer'}</button><button class="btn${same(mine) && mine.kind === 'dispute' ? ' main' : ''}" data-act="dispute">Stämmer inte</button></div>` : ''}
     <div class="btns"><button class="btn main" data-act="report">Rapportera ${p ? 'nytt ' : ''}pris</button><a class="btn" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&amp;travelmode=walking&amp;destination=${b.lat},${b.lng}">Hitta hit</a></div>
-    <p>${esc(b.desc)}</p>
+    ${ageBox(b)}
+    ${crowd(b)}
+    <p style="margin-top:18px">${esc(b.desc)}</p>
     <dl><dt>Adress</dt><dd>${b.address ? esc(b.address) + (b.postcode ? `, ${esc(b.postcode)}` : '') : 'Adress saknas'}</dd>
       <dt>Öppettider</dt><dd>${b.hours ? `${hours(b.hours)}<br><small class="muted">Från OpenStreetMap${b.hoursDate ? `, kontrollerat ${date(b.hoursDate)}` : ', kan ha ändrats'}</small>` : `Saknas. <a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=${encodeURIComponent(b.name + ' ' + (b.address || '') + ' Stockholm')}">Se på Google Maps</a>`}</dd>
-      <dt>Åldersgräns</dt><dd>${b.age ? `${esc(b.age.text)}<br><small class="muted">${link(b.age.url)}. Kan variera mellan kvällar.</small>` : 'Ställets egen gräns saknas.<br><small class="muted">Lagen kräver 18 år för att bli serverad alkohol. Många ställen har högre gräns på kvällen.</small>'}</dd>
       <dt>Hemsida</dt><dd>${link(b.website) || 'Saknas'}</dd>${b.social ? `<dt>Socialt</dt><dd>${link(b.social)}</dd>` : ''}
       ${b.phone ? `<dt>Telefon</dt><dd><a href="tel:${esc(b.phone)}">${esc(b.phone)}</a></dd>` : ''}<dt>Popularitet</dt><dd>${FAME[b.fame]}</dd></dl>`;
 }
+function ageForm(b) {
+  return `<button class="back" data-act="unform"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>${esc(b.name)}</button><h1>Vilken åldersgräns gäller?</h1>
+    <p class="muted" style="margin-top:8px">Välj den gräns som gällde i dörren.</p>${seg('age', [18, 20, 21, 23, 25].map(x => [x, x + ' år']), S.form.age)}
+    <div class="btns"><button class="btn main" data-act="sendage">Skicka förslag</button></div><p class="muted">Förslaget skickas utan namn till kartans ägare och visas för alla om det godkänns.</p>`;
+}
 function form(b) {
+  if (S.form.age) return ageForm(b);
   const f = S.form;
   return `<button class="back" data-act="unform"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>${esc(b.name)}</button><h1>Vad kostar ölen?</h1>
     <form id="report" novalidate><div class="f"><label for="fp">Pris i kronor för en vanlig fatöl</label><input id="fp" type="number" inputmode="numeric" min="15" max="300" step="1" value="${esc(f.price)}" autocomplete="off"></div>
@@ -121,12 +156,18 @@ function form(b) {
 
 // ---------- granskning (ägaren kommer hit från pushnotisen) ----------
 function readReview(h) {
-  const m = store.approveUrl && /^granska\.([a-z0-9-]+)\.(\d+)\.(\d+)\.([01])\.(price|dispute)$/.exec(h);
-  if (!m || !byId.has(m[1]) || !validPrice(+m[2]) || (+m[3] && !validCl(+m[3]))) return false;
+  const m = store.approveUrl && /^granska\.([a-z0-9-]+)\.(\d+)\.(\d+)\.([01])\.(price|dispute|age)$/.exec(h);
+  if (!m || !byId.has(m[1]) || (m[5] === 'age' ? ![18, 20, 21, 23, 25].includes(+m[2]) : !validPrice(+m[2])) || (+m[3] && !validCl(+m[3]))) return false;
   S.review = { barId: m[1], price: +m[2], cl: +m[3] || null, hh: m[4] === '1', kind: m[5] }; S.bar = m[1]; S.form = null; return true;
 }
 function review() {
-  const r = S.review, b = byId.get(r.barId), now = r.hh ? b.happy : b.beer, { avg, n } = average(bars.filter(x => x.area === b.area));
+  const r = S.review, b = byId.get(r.barId);
+  if (r.kind === 'age') return `<button class="back" data-act="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>Till kartan</button>
+    <h1>Åldersgräns</h1><p class="muted">${esc(b.name)}, ${esc(b.address || b.area)}</p><div class="price"><strong>${r.price} år</strong><div><p>Föreslagen gräns</p></div></div>
+    <dl><dt>På kartan nu</dt><dd>${esc(b.age?.text || 'Ingen bekräftad gräns')}</dd></dl>
+    <div class="btns"><a class="btn main" target="_blank" rel="noopener" href="${esc(store.approveUrl(r))}">Godkänn</a><button class="btn" data-act="deny">Neka</button></div>
+    <p class="muted">Godkänn öppnar GitHub. Tryck på Create där, så syns ändringen för alla inom någon minut. Bara kartans ägare kan godkänna.</p>`;
+  const now = r.hh ? b.happy : b.beer, { avg, n } = average(bars.filter(x => x.area === b.area));
   const gap = now && r.kind === 'price' ? Math.round((r.price / now.price - 1) * 100) : null;
   const odd = r.kind === 'price' && ((gap != null && Math.abs(gap) > 30) || r.price < 35 || r.price > 130);
   return `<button class="back" data-act="back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>Till kartan</button>
@@ -164,7 +205,7 @@ let tt; function toast(t) { const e = $('#toast'); e.textContent = t; e.classLis
 
 function openBar(id, { fly = true } = {}) {
   const b = byId.get(id); if (!b) return;
-  S.bar = id; S.form = S.review = null; snap('half'); update(); history.replaceState(null, '', '#' + id);
+  S.bar = id; S.form = S.review = null; S.day = 0; S.hour = null; snap('half'); update(); history.replaceState(null, '', '#' + id);
   if (fly) M?.fly(b);
 }
 function closeBar() { S.bar = S.form = S.review = null; history.replaceState(null, '', location.pathname + location.search); update(); }
@@ -203,6 +244,8 @@ async function save(r, ok) {
 
 // ---------- händelser ----------
 const act = {
+  ageform() { S.form = { age: 20 }; snap('full'); render(); },
+  async sendage(el) { el.disabled = true; if (await save({ kind: 'age', price: S.form.age, cl: null })) { S.form = null; snap('half'); render(); } else el.disabled = false; },
   deny() { closeBar(); toast('Inget ändrades på kartan.'); },
   more() { S.shown += PAGE; render({ keep: true }); },
   clear() { Object.assign(S, { q: '', area: '', type: '', priced: false, fresh: false }); $('#q').value = ''; chips(); update(); },
@@ -214,7 +257,10 @@ const act = {
 };
 $('#body').addEventListener('click', e => {
   const t = e.target.closest('button'); if (!t) return;
-  if (t.dataset.bar) openBar(t.dataset.bar); else if (t.dataset.act) act[t.dataset.act](t);
+  if (t.dataset.day) { S.day = +t.dataset.day; S.hour = null; const x = $('.days').scrollLeft; render({ keep: true }); $('.days').scrollLeft = x; }
+  else if (t.dataset.hour) { S.hour = +t.dataset.hour; const x = $('.days').scrollLeft; render({ keep: true }); $('.days').scrollLeft = x; }
+  else if (t.dataset.set === 'age') { S.form.age = +t.dataset.v; render({ keep: true }); }
+  else if (t.dataset.bar) openBar(t.dataset.bar); else if (t.dataset.act) act[t.dataset.act](t);
   else if (t.dataset.set === 'cl') { S.form.cl = +t.dataset.v; t.parentNode.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === t)); }
   else if (t.dataset.set === 'radius') { S.radius = +t.dataset.v; S.shown = PAGE; render({ keep: true }); M?.fit(paint()); }
   else if (t.dataset.set === 'rank') { S.rank = t.dataset.v; S.shown = PAGE; render({ keep: true }); }
