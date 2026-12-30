@@ -26,6 +26,12 @@ The published app uses the Supabase project in `.env.production`. The steps belo
 4. In Authentication, URL configuration, set the site URL to where the app is hosted and add the same address to the redirect list. Confirmation and password reset emails link there.
 5. Before launch, set up your own SMTP server under Authentication, Emails. The built-in sender only writes to members of the Supabase organization, so nobody else can confirm an account or reset a password until this is done.
 
+## Switch on Google sign-in
+
+Create an OAuth client of type web application in Google Cloud with `https://<project ref>.supabase.co/auth/v1/callback` as its redirect URI, publish the consent screen, and enter the client ID and secret under Authentication, Sign In / Providers, Google. The button appears by itself once the provider is on.
+
+An account keeps the way in it was created with. A database trigger refuses to join a Google sign-in to an existing password account, because the address on that account may never have been confirmed.
+
 ## Switch on AI
 
 Receipt reading and Ask KEEPER run in Supabase Edge Functions, so the key never reaches the browser.

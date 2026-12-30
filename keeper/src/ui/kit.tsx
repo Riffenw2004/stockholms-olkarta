@@ -1,4 +1,4 @@
-import { ChevronLeft, LoaderCircle, X, type LucideIcon } from 'lucide-react'
+import { ChevronLeft, Eye, EyeOff, LoaderCircle, X, type LucideIcon } from 'lucide-react'
 import {
   createContext, useCallback, useContext, useEffect, useId, useRef, useState,
   type ButtonHTMLAttributes, type InputHTMLAttributes, type ReactNode, type TextareaHTMLAttributes,
@@ -102,6 +102,18 @@ type InputProps = { label: string; error?: string; hint?: ReactNode; onValue(v: 
 export const TextField = ({ label, error, hint, onValue, ...rest }: InputProps) => (
   <Field label={label} error={error} hint={hint}>{(p) => <input {...rest} {...p} onChange={(e) => onValue(e.target.value)} />}</Field>
 )
+/** Hidden by default, with a button to check what was typed. */
+export function PasswordField({ label, error, hint, onValue, ...rest }: InputProps) {
+  const [shown, setShown] = useState(false)
+  return (
+    <Field label={label} error={error} hint={hint}>{(p) => (
+      <div className="password">
+        <input {...rest} {...p} type={shown ? 'text' : 'password'} autoCapitalize="none" autoCorrect="off" spellCheck={false} onChange={(e) => onValue(e.target.value)} />
+        <IconButton icon={shown ? EyeOff : Eye} label={shown ? 'Hide password' : 'Show password'} onClick={() => setShown(!shown)} />
+      </div>
+    )}</Field>
+  )
+}
 export const TextArea = ({ label, onValue, ...rest }: { label: string; onValue(v: string): void } & TextareaHTMLAttributes<HTMLTextAreaElement>) => (
   <Field label={label}>{(p) => <textarea rows={3} maxLength={4000} {...rest} {...p} onChange={(e) => onValue(e.target.value)} />}</Field>
 )

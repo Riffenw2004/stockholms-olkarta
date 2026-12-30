@@ -8,12 +8,13 @@ import { supabase } from '../lib/supabase.ts'
 import { getTheme, setTheme, type Theme } from '../lib/theme.ts'
 import { useArchive } from '../state/archive.tsx'
 import { useSession } from '../state/session.tsx'
-import { Button, Chips, Page, Section, SelectField, Sheet, TextField, useBusy, useToast } from '../ui/kit.tsx'
+import { Button, Chips, Page, PasswordField, Section, SelectField, Sheet, TextField, useBusy, useToast } from '../ui/kit.tsx'
 
 export function Settings() {
   const { archive, saveProfile, repo } = useArchive()
   const { user, endDemo } = useSession()
   const { profile } = archive
+  const google = user?.app_metadata.provider === 'google'
   const navigate = useNavigate()
   const toast = useToast()
   const { busy, run } = useBusy()
@@ -54,9 +55,9 @@ export function Settings() {
           <div className="card note"><span><b>You’re in the demo</b><small>Everything here is sample data and disappears when you leave.</small></span><Button onClick={() => { endDemo(); navigate('/') }}>Leave demo</Button></div>
         ) : (
           <div className="card group">
-            <p className="dim">Signed in as <b>{user?.email}</b></p>
+            <p className="dim">Signed in {google && 'with Google '}as <b>{user?.email}</b></p>
             <div className="actions left">
-              <Button onClick={() => setSheet('password')}>Change password</Button>
+              {!google && <Button onClick={() => setSheet('password')}>Change password</Button>}
               <Button icon={LogOut} busy={busy} onClick={() => run(async () => { const { error } = await supabase!.auth.signOut({ scope: 'local' }); if (error) throw error; navigate('/') })}>Sign out</Button>
             </div>
             <button type="button" className="link danger" onClick={() => setSheet('delete')}>Delete account</button>
@@ -86,7 +87,7 @@ function PasswordSheet({ onClose }: { onClose(): void }) {
           onClose()
         })
       }}>
-        <TextField label="New password" type="password" autoComplete="new-password" value={password} onValue={setPassword} error={error} hint="At least 8 characters." />
+        <PasswordField label="New password" autoComplete="new-password" value={password} onValue={setPassword} error={error} hint="At least 8 characters." />
         <div className="actions"><Button onClick={onClose}>Cancel</Button><Button type="submit" look="primary" busy={busy}>Change password</Button></div>
       </form>
     </Sheet>
