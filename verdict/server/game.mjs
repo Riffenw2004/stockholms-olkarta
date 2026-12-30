@@ -100,8 +100,8 @@ export function penalty(room, target) {
   const deal = list => { let left = list.filter(t => !room.usedCards.includes(t)); if (!left.length) { room.usedCards = room.usedCards.filter(t => !list.includes(t)); left = list; } const t = pick(left); room.usedCards.push(t); return t; };
   let amount = Math.min(WHOLE_GLASS, level + (side === 1 && !room.duel ? 1 : 0));
   if (amount === WHOLE_GLASS && room.glasses[target.id]) amount--;
-  // Now and then a surprise: the silent ones on the same side drink too, or the drink can be handed to someone else. Never with a whole glass at stake.
-  const twist = drinks && amount < WHOLE_GLASS && randomInt(5) === 0 ? (side > 1 && !room.duel && randomInt(2) ? 'allies' : 'point') : null;
+  // Now and then a surprise: the silent ones on the same side have to drink too. Never with a whole glass at stake.
+  const twist = drinks && amount < WHOLE_GLASS && side > 1 && !room.duel && randomInt(10) === 0 ? 'allies' : null;
   // Each of the others gets an idea for a question: every second one about the vote, every second one simply awkward.
   const asks = Object.fromEntries(room.players.filter(p => p.id !== target.id).map((p, i) => [p.id, deal(i % 2 ? PENALTIES.questions[level] : PENALTIES.why)]));
   return { targetId: target.id, targetName: target.name, explained: false, asks, amount: drinks ? amount : 0, dare: drinks ? null : deal(PENALTIES.dares), twist, outcome: null };
@@ -177,7 +177,7 @@ export function act(room, me, a, now) {
       inPhase('reveal'); isOutlier(); if (!['answer', 'drink', 'pass'].includes(a.choice)) fail('Unknown choice.', 400);
       if (!room.trial.explained) fail('Explain your vote first.');
       const t = room.trial; t.outcome = a.choice; room.log.at(-1).hid = a.choice !== 'answer';
-      if (a.choice === 'drink' && t.amount === WHOLE_GLASS && t.twist !== 'point') room.glasses[me.id] = 1;
+      if (a.choice === 'drink' && t.amount === WHOLE_GLASS) room.glasses[me.id] = 1;
       setPhase(room, 'done', now); break;
     }
     case 'next':

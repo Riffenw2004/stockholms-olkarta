@@ -85,7 +85,7 @@ test('the penalty: a question or a drink that follows how rough the vote was, on
   assert.equal(deal(4, [1, 0, 0, 0], {}, { 0: 1 }).r.trial.amount, 3); // never a second whole glass
   const dry = deal(4, [1, 0, 0, 0], { drinks: false }).r.trial; assert.equal(dry.amount, 0); assert.ok(g.PENALTIES.dares.includes(dry.dare)); assert.equal(dry.twist, null);
   assert.equal(deal(2, [1, 1, 1]).r.trial, null);
-  const twists = new Set(); for (let i = 0; i < 300; i++) { twists.add(deal(1, [1, 1, 0, 0, 0]).r.trial.twist); assert.notEqual(deal(1, [1, 0, 0]).r.trial.twist, 'allies'); assert.equal(deal(4, [1, 1, 0, 0, 0]).r.trial.twist, null); } assert.deepEqual([...twists].map(String).sort(), ['allies', 'null', 'point']);
+  const twists = new Set(); for (let i = 0; i < 300; i++) { twists.add(deal(1, [1, 1, 0, 0, 0]).r.trial.twist); assert.notEqual(deal(1, [1, 0, 0]).r.trial.twist, 'allies'); assert.equal(deal(4, [1, 1, 0, 0, 0]).r.trial.twist, null); } assert.deepEqual([...twists].map(String).sort(), ['allies', 'null']);
 });
 test('everyone but the exposed player gets one idea for a question, and sees only their own', () => {
   const x = room(5); x.do(0, { type: 'start' }); x.vote(1, 0, 0, 0, 0); assert.ok(x.ps.every(p => g.view(x.r, p, 0).trial.ask === null)); x.do(0, { type: 'explained' }); const v = x.ps.map(p => g.view(x.r, p, 0).trial); assert.equal(v[0].ask, null); assert.equal(new Set(v.map(t => t.ask)).size, 5); assert.ok(v.every(t => !('asks' in JSON.parse(JSON.stringify(t)))));
