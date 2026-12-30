@@ -116,7 +116,7 @@ function form(b) {
     <div class="f"><span>Storlek</span>${seg('cl', [[33, '33 cl'], [40, '40 cl'], [50, '50 cl'], [57, 'Pint']], f.cl)}</div>
     <label class="chk"><input id="fh" type="checkbox"${f.hh ? ' checked' : ''}>Det var ett happy hour-pris</label>
     <p class="warn" id="ferr" role="alert" hidden></p><div class="btns"><button class="btn main" id="fsave">${store.name === 'review' ? 'Skicka förslag' : 'Spara pris'}</button></div>
-    <p class="muted">${store.name === 'review' ? 'Förslaget skickas utan namn till kartans ägare via tjänsten ntfy.sh. Priset visas för alla om det godkänns.' : 'Dagens datum sparas. Rapporterar du igen ersätts ditt förra pris för den här baren.'}</p></form>`;
+    <p class="muted">${store.name === 'review' ? 'Förslaget skickas utan namn till kartans ägare. Priset visas för alla om det godkänns.' : 'Dagens datum sparas. Rapporterar du igen ersätts ditt förra pris för den här baren.'}</p></form>`;
 }
 
 // ---------- granskning (ägaren kommer hit från pushnotisen) ----------
