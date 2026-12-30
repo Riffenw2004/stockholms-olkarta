@@ -101,9 +101,10 @@ fieldset .note{text-align:left}
 .flood .mid{align-items:center;text-align:center;overflow:visible}
 @keyframes wipe{from{clip-path:inset(50% 0)}to{clip-path:inset(0)}}
 .shout{font:400 clamp(46px,15vw,92px)/1 var(--show);text-wrap:balance;max-width:8em}.shout.small{font-size:clamp(26px,8vw,44px)}
-.giant{font:400 min(calc((100vw - 48px)/var(--n)/.62),150px,24vh)/1 var(--show);white-space:nowrap}
-@media(min-width:520px){.screen:not(.flood) .giant{font-size:min(calc(470px/var(--n)/.62),130px)}}
-.hit{animation:none}.hit .giant{animation:slam .45s var(--ease)}.hit .shout{animation:in .5s .5s var(--ease) backwards}
+.giants{font:400 min(calc((100vw - 48px)/var(--n)/.62),150px,calc(46vh/var(--m)))/1 var(--show);white-space:nowrap}.giants span{display:block}
+.screen:not(.flood) .giants{font-size:min(calc((100vw - 48px)/var(--n)/.62),130px,calc(24vh/var(--m)))}
+@media(min-width:520px){.screen:not(.flood) .giants{font-size:min(calc(470px/var(--n)/.62),130px,calc(24vh/var(--m)))}}
+.hit{animation:none}.hit .giants{animation:slam .45s var(--ease)}.hit .shout{animation:in .5s .5s var(--ease) backwards}
 .hit.mine{animation:alarm .5s 4 alternate ease-in-out}
 @keyframes slam{from{transform:scale(2.6);opacity:0;filter:blur(10px)}}
 @keyframes alarm{to{filter:brightness(1.5)}}

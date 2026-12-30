@@ -24,7 +24,6 @@ const heat = l => h`<span class="heat" role="img" aria-label="Heat ${l} of 4">${
 const btn = (a, label, cls = '', extra = '') => h`<button type="button" class="btn ${cls}" data-a="${a}" ${extra} ${ui.busy ? h`disabled` : ''}>${label}</button>`;
 const arg = v => h`data-v="${v}"`;
 const size = t => t.length < 42 ? 'xl' : t.length < 72 ? 'l' : 'm';
-const fit = n => h`style="--n:${Math.max(4, [...n].length)}"`; // giant nicknames scale to their length
 const people = (list, note) => h`<ul class="people">${list.map(p => h`<li class="${p.on ? 'on' : ''} ${p.off ? 'off' : ''}"><span>${p.name}</span>${note(p)}</li>`)}</ul>`;
 const host = s => s.players.find(p => p.host)?.name || 'the host';
 const list = names => names.length < 2 ? names[0] : `${names.slice(0, -1).join(', ')} and ${names.at(-1)}`;
@@ -41,7 +40,7 @@ const home = () => h`<main class="screen home" data-k="home">
   <div class="foot">
     ${ui.session && btn('resume', `Back to room ${ui.session.code}`, 'red')}
     ${btn('go', 'Create a game', ui.session ? '' : 'red', arg('create'))}${btn('go', 'Join a game', '', arg('join'))}
-    <p class="note">Everyone votes in secret. If you stand alone, everyone finds out.<br>For adults, 18 and over. Questions are in Swedish.</p>
+    <p class="note">Everyone votes in secret. If only a few of you give the controversial answer, those few are exposed.<br>For adults, 18 and over. Questions are in Swedish.</p>
   </div></main>`;
 const nameField = () => h`<label class="field"><span>Your nickname</span><input id="name" name="name" maxlength="14" autocomplete="off" autocapitalize="words" enterkeyhint="go" spellcheck="false" value="${ui.name}" required></label>`;
 const top = t => h`<header class="bar"><button type="button" class="icon" data-a="go" data-v="home" aria-label="Back"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><h1>${t}</h1><span></span></header>`;
@@ -77,7 +76,7 @@ function voting(s) {
   if (age() < 1700) return h`<main class="screen intro" data-k="intro${s.ballot}"><div class="mid"><p>${MODES[s.question.category][0]}</p><strong>${s.round}</strong>${heat(s.question.level)}</div></main>`;
   if (s.you.voter && !s.you.voted) return h`<main class="screen" data-k="q${s.ballot}">${bar(s)}<div class="mid">${question(s)}</div>
     <div class="votes"><button type="button" data-a="vote" data-v="yes" ${ui.busy ? h`disabled` : ''}>Yes</button><button type="button" data-a="vote" data-v="no" ${ui.busy ? h`disabled` : ''}>No</button></div>
-    <p class="note anon"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>${s.duel ? 'Just the two of you, so the answers will show.' : 'Anonymous. One tap locks your vote.'}</p></main>`;
+    <p class="note anon"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>${s.duel ? 'Just the two of you. A controversial answer shows.' : 'Secret, unless you are the controversial few.'}</p></main>`;
   const v = s.players.filter(p => p.voter), left = v.filter(p => !p.voted), gone = left.filter(p => !p.online);
   return h`<main class="screen" data-k="w${s.ballot}">${bar(s)}<div class="mid wait">
     <div class="sealed" aria-hidden="true"><i></i></div>
@@ -88,23 +87,26 @@ function voting(s) {
 
 const NONE = {
   same: [['Everyone agrees.', 'Suspicious, but nobody is exposed.'], ['Not a single traitor.', 'You all think exactly alike.'], ['One mind.', 'Nobody dared to stand alone. Or nobody had to.']],
-  split: [['No one escaped the majority.', 'And no one stood alone. Everyone is safe.'], ['The room is divided.', 'Somebody here disagrees with you. Good luck finding out who.'], ['Safe in numbers.', 'More than one of you went the other way. No names.']],
+  majority: [['Outnumbered by sinners.', 'Most of you gave the controversial answer. No names.'], ['The guilty are in the majority.', 'Too many of you to put on trial.'], ['Safe in numbers.', 'So many gave the controversial answer that nobody is exposed.']],
+  even: [['Dead even.', 'Half of you gave the controversial answer. No names.']],
 };
+const who = s => { const e = s.result.exposed; return { exposed: e, mine: e.some(p => p.id === s.you.id), names: list(e.map(p => p.name)), many: e.length > 1 }; };
+const giants = e => h`<h1 class="giants" style="--n:${Math.max(4, ...e.map(p => [...p.name].length))};--m:${e.length}">${e.map(p => h`<span>${p.name}</span>`)}</h1>`;
 const nextBtn = (s, cls = 'red') => s.you.host ? btn('next', s.round >= s.settings.rounds ? 'See the final verdict' : 'Next question', cls) : h`<p class="note">${host(s)} takes you to ${s.round >= s.settings.rounds ? 'the final verdict' : 'the next question'}.</p>`;
 function reveal(s) {
-  const r = s.result, tl = timeline(r, s.round), t = age(), scene = sceneAt(tl, t), o = r.outlier, mine = o?.id === s.you.id;
+  const r = s.result, tl = timeline(r, s.round), t = age(), scene = sceneAt(tl, t), { exposed, mine, names, many } = who(s), said = r.bad, other = said === 'yes' ? 'no' : 'yes';
   if (scene === 'void') return h`<main class="screen" data-k="void">${bar(s)}<div class="mid"><h1 class="q l">Mistrial.</h1><p class="lead">Too few votes came in, so nothing is revealed.</p></div><div class="foot">${nextBtn(s)}</div></main>`;
-  if (scene === 'disagreed') return h`<main class="screen flood" data-k="dis"><div class="mid"><h1 class="shout">${r.duel ? 'You two disagree.' : 'One person disagreed.'}</h1></div></main>`;
-  if (scene === 'name') return h`<main class="screen flood hit ${mine ? 'mine' : ''}" data-k="name"><div class="mid"><h1 class="giant" ${fit(o.name)}>${o.name}</h1><p class="shout small">${r.duel ? (mine ? 'You have to answer for it.' : 'has to answer for it.') : mine ? 'You have been exposed.' : 'has been exposed.'}</p></div></main>`;
+  if (scene === 'disagreed') return h`<main class="screen flood" data-k="dis"><div class="mid"><h1 class="shout">${r.duel ? 'You two disagree.' : many ? `${exposed.length} people disagreed.` : 'One person disagreed.'}</h1></div></main>`;
+  if (scene === 'name') return h`<main class="screen flood hit ${mine ? 'mine' : ''}" data-k="name"><div class="mid">${giants(exposed)}<p class="shout small">${mine ? 'You have been exposed.' : many ? 'have been exposed.' : 'has been exposed.'}</p></div></main>`;
   if (scene === 'verdict') return h`<main class="screen ${mine ? 'accused' : ''}" data-k="verdict">${bar(s)}<div class="mid">
-      <p class="lead red">${r.duel ? 'Chance picked who stands trial.' : 'The outlier has been found.'}</p><h1 class="giant" ${fit(o.name)}>${o.name}</h1>
-      <p class="lead">voted <b>${o.vote}</b> ${r.duel ? 'and you two disagree' : `against ${r.yes + r.no - 1} who voted ${o.vote === 'yes' ? 'no' : 'yes'}`}</p><p class="recall" lang="sv">${s.question.text}</p></div>
+      <p class="lead red">${many ? 'The outliers have been found.' : 'The outlier has been found.'}</p>${giants(exposed)}
+      <p class="lead">voted <b>${said}</b>, the controversial answer, against ${r.yes + r.no - exposed.length} who voted ${other}</p><p class="recall" lang="sv">${s.question.text}</p></div>
     <div class="foot">${mine ? h`<button type="button" class="plea" data-a="plea" data-v="defend"><b>Defend yourself</b><span>Explain it, then be judged</span></button>
       <button type="button" class="plea" data-a="plea" data-v="accept"><b>Accept your fate</b><span>No excuses. The group decides</span></button>
-      <button type="button" class="plea" data-a="plea" data-v="challenge"><b>Challenge the group</b><span>Make them all explain</span></button>`
-    : h`<p class="note">${o.name} is choosing: defend, accept or challenge ${r.duel ? 'you' : 'you all'}.</p>${s.you.host && nextBtn(s, 'ghost')}`}</div></main>`;
+      <button type="button" class="plea" data-a="plea" data-v="challenge"><b>Challenge the group</b><span>Make them all explain</span></button>${many && h`<p class="note">Agree on one. The first tap counts for all of you.</p>`}`
+    : h`<p class="note">${names} ${many ? 'are' : 'is'} choosing: defend, accept or challenge ${r.duel ? 'you' : 'the rest of you'}.</p>${s.you.host && nextBtn(s, 'ghost')}`}</div></main>`;
   const up = tl.flips.filter(f => f <= t).length, shown = tl.cards.slice(0, up), y = shown.filter(Boolean).length, done = scene === 'none';
-  const line = done && NONE[r.yes && r.no ? 'split' : 'same'][s.round % 3];
+  const line = done && (k => NONE[k][s.round % NONE[k].length])(!r.yes || !r.no ? 'same' : r.yes === r.no ? 'even' : 'majority');
   return h`<main class="screen" data-k="tally${s.ballot}">${bar(s)}<div class="mid tally">
     <p class="recall" lang="sv">${s.question.text}</p>
     <div class="score ${done ? 'still' : ''}"><div><strong>${y}</strong><span>Yes</span></div><div><strong>${up - y}</strong><span>No</span></div></div>
@@ -114,45 +116,45 @@ function reveal(s) {
 }
 
 function defense(s) {
-  const o = s.result.outlier, mine = o.id === s.you.id, left = Math.max(0, Math.ceil((DEFENSE_MS - age()) / 1000));
-  return h`<main class="screen ${mine ? 'accused' : ''}" data-k="defense">${bar(s)}<div class="mid"><p class="lead red">${mine ? 'Defend yourself' : `${o.name} has the floor`}</p>
-    <div class="clock ${left <= 10 ? 'late' : ''}">${left || 'Time'}</div><p class="recall" lang="sv">${s.question.text}</p><p class="lead">${mine ? `You voted ${o.vote}. Explain why you are right and everyone else is wrong.` : 'Listen carefully. You are the jury.'}</p></div>
+  const { mine, names, many } = who(s), said = s.result.bad, left = Math.max(0, Math.ceil((DEFENSE_MS - age()) / 1000));
+  return h`<main class="screen ${mine ? 'accused' : ''}" data-k="defense">${bar(s)}<div class="mid"><p class="lead red">${mine ? 'Defend yourself' : `${names} ${many ? 'have' : 'has'} the floor`}</p>
+    <div class="clock ${left <= 10 ? 'late' : ''}">${left || 'Time'}</div><p class="recall" lang="sv">${s.question.text}</p><p class="lead">${mine ? `You voted ${said}. Explain why you are right and the majority is wrong.` : 'Listen carefully. You are the jury.'}</p></div>
     <div class="foot">${mine ? btn('act', 'I rest my case', 'red', arg('rest')) : s.you.host && btn('act', 'Go to judgment', left ? 'ghost' : 'red', arg('rest'))}</div></main>`;
 }
 function challenge(s) {
-  const o = s.result.outlier, mine = o.id === s.you.id, other = o.vote === 'yes' ? 'no' : 'yes';
+  const { exposed, mine, names, many } = who(s), other = s.result.bad === 'yes' ? 'no' : 'yes';
   return h`<main class="screen ${mine ? 'accused' : ''}" data-k="challenge">${bar(s)}<div class="scroll center"><h1 class="q l">The group is on trial.</h1>
     <p class="recall" lang="sv">${s.question.text}</p>
-    ${mine ? h`<p class="lead">Make them explain, one at a time. Then pick the weakest excuse. That person takes the consequence.</p><div class="picks">${s.players.filter(p => p.id !== o.id).map(p => btn('blame', p.name, '', arg(p.id)))}</div>`
-    : h`<p class="lead">Explain out loud why you voted ${other}. One at a time. ${o.name} decides whose excuse was the weakest.</p>`}</div>
+    ${mine ? h`<p class="lead">Make them explain, one at a time. Then pick the weakest excuse. That person takes the consequence.</p><div class="picks">${s.players.filter(p => !exposed.some(e => e.id === p.id)).map(p => btn('blame', p.name, '', arg(p.id)))}</div>`
+    : h`<p class="lead">Explain out loud why you voted ${other}. One at a time. ${names} ${many ? 'decide' : 'decides'} whose excuse was the weakest.</p>`}</div>
     <div class="foot">${mine ? btn('blame', 'Fair enough, nobody', 'ghost', arg('')) : s.you.host && nextBtn(s, 'ghost')}</div></main>`;
 }
 function sentencing(s) {
-  const t = s.trial, target = t.targetId === s.you.id;
-  if (!s.you.juror || s.you.judged) return h`<main class="screen ${target ? 'accused' : ''}" data-k="sw">${bar(s)}<div class="mid"><h1 class="q l">${target ? (t.judgeId ? 'Your sentence is being picked.' : 'The group is deciding your fate.') : s.you.judged ? 'Your verdict is in.' : 'Sentence is being passed.'}</h1>
-    <p class="lead">${t.judgeId ? '' : `${t.cast} of ${t.of} have decided`}</p></div><div class="foot">${s.you.host && nextBtn(s, 'ghost')}</div></main>`;
-  return h`<main class="screen" data-k="sentence">${bar(s)}<div class="scroll center"><h1 class="q l">${t.canAcquit ? `Judge ${t.targetName}` : `Sentence ${t.targetName}`}</h1>
+  const t = s.trial, target = t.targetIds.includes(s.you.id), names = list(t.targetNames);
+  if (!s.you.juror || s.you.judged) return h`<main class="screen ${target ? 'accused' : ''}" data-k="sw">${bar(s)}<div class="mid"><h1 class="q l">${target ? (t.judgeIds ? 'Your sentence is being picked.' : 'The group is deciding your fate.') : s.you.judged ? 'Your verdict is in.' : 'Sentence is being passed.'}</h1>
+    <p class="lead">${t.judgeIds ? '' : `${t.cast} of ${t.of} have decided`}</p></div><div class="foot">${s.you.host && nextBtn(s, 'ghost')}</div></main>`;
+  return h`<main class="screen" data-k="sentence">${bar(s)}<div class="scroll center"><h1 class="q l">${t.canAcquit ? `Judge ${names}` : `Sentence ${names}`}</h1>
     <p class="lead">${t.canAcquit ? 'Did you buy that? If not, pick what happens now.' : 'Pick what happens now. Most votes wins.'}</p>
     <div class="cards">${t.cards.map((c, i) => h`<button type="button" class="sent" data-a="sentence" ${arg(i)} ${ui.busy ? h`disabled` : ''}><b>${KINDS[c.kind]}</b><span lang="sv">${c.text}</span></button>`)}</div></div>
     <div class="foot">${t.canAcquit && !t.cards.length && btn('sentence', 'Guilty', 'red', arg('guilty'))}${t.canAcquit && btn('sentence', 'I believe it. Let them go', '', arg('acquit'))}</div></main>`;
 }
 function consequence(s) {
-  const t = s.trial, target = t.targetId === s.you.id;
-  return h`<main class="screen ${target ? 'accused' : ''}" data-k="cons">${bar(s)}<div class="mid"><p class="lead red">${target ? 'Your sentence' : `${t.targetName}, your sentence`}</p>
+  const t = s.trial, target = t.targetIds.includes(s.you.id), names = list(t.targetNames);
+  return h`<main class="screen ${target ? 'accused' : ''}" data-k="cons">${bar(s)}<div class="mid"><p class="lead red">${target ? 'Your sentence' : `${names}, your sentence`}</p>
     <div class="order"><b>${KINDS[t.card.kind]}</b><p lang="sv">${t.card.text}</p></div>${t.tally && h`<p class="lead">Guilty by ${t.tally.guilty} to ${t.tally.free}</p>`}</div>
     <div class="foot">${(target || s.you.host) && h`${btn('serve', 'Done', 'red', arg(1))}${btn('serve', 'Pass', 'ghost', arg(''))}`}${target && h`<p class="note">Passing is always allowed.</p>`}</div></main>`;
 }
 function done(s) {
-  const t = s.trial, n = t.targetName, o = s.result.outlier.name;
-  const [a, b] = { acquitted: ['Case dismissed.', `${n} walks free.`], convicted: ['Guilty.', `The group did not buy it, ${n}.`], accepted: ['Fate accepted.', `${n} takes it without a word.`],
-    served: ['Sentence served.', `${n} has paid their debt to the group.`], passed: ['Pass.', `${n} lives to be judged another day.`], peace: ['Fair enough.', `${o} lets you all off the hook.`], escaped: ['Case closed.', 'The accused has left the room.'] }[t.outcome];
+  const t = s.trial, n = list(t.targetNames), o = who(s).names, many = t.targetNames.length > 1;
+  const [a, b] = { acquitted: ['Case dismissed.', `${n} ${many ? 'walk' : 'walks'} free.`], convicted: ['Guilty.', `The group did not buy it, ${n}.`], accepted: ['Fate accepted.', `${n} ${many ? 'take' : 'takes'} it without a word.`],
+    served: ['Sentence served.', `${n} ${many ? 'have' : 'has'} paid their debt to the group.`], passed: ['Pass.', `${n} ${many ? 'live' : 'lives'} to be judged another day.`], peace: ['Fair enough.', `${o} ${who(s).many ? 'let' : 'lets'} you all off the hook.`], escaped: ['Case closed.', 'The accused has left the room.'] }[t.outcome];
   return h`<main class="screen" data-k="done">${bar(s)}<div class="mid"><h1 class="q xl">${a}</h1><p class="lead">${b}</p>${t.tally && h`<div class="score small"><div><strong>${t.tally.guilty}</strong><span>Guilty</span></div><div><strong>${t.tally.free}</strong><span>Let go</span></div></div>`}</div><div class="foot">${nextBtn(s)}</div></main>`;
 }
 function end(s) {
   const x = s.stats, times = n => n === 1 ? 'once' : n === 2 ? 'twice' : `${n} times`, row = (t, big, sub, q) => h`<li><p>${t}</p><strong>${big}</strong>${sub && h`<span>${sub}</span>`}${q && h`<q lang="sv">${q}</q>`}</li>`;
-  return h`<main class="screen" data-k="end">${bar(s)}<div class="scroll"><h1 class="q xl">The final verdict</h1><p class="lead">${x.rounds} ${x.rounds === 1 ? 'question' : 'questions'}, ${x.exposures ? `${x.exposures} exposed` : 'nobody exposed'}.</p><ul class="stats">
+  return h`<main class="screen" data-k="end">${bar(s)}<div class="scroll"><h1 class="q xl">The final verdict</h1><p class="lead">${x.rounds} ${x.rounds === 1 ? 'question' : 'questions'}, ${x.exposures ? `somebody exposed in ${x.exposures}` : 'nobody exposed'}.</p><ul class="stats">
     ${x.mostExposed && row('Most exposed', list(x.mostExposed.names), `Exposed ${times(x.mostExposed.count)}`)}
-    ${x.biggestOutlier?.against > 1 && row('Biggest outlier', x.biggestOutlier.name, `Alone against ${x.biggestOutlier.against}`, x.biggestOutlier.text)}
+    ${x.biggestOutlier?.against > 1 && row('Biggest outlier', list(x.biggestOutlier.names), `${x.biggestOutlier.names.length > 1 ? 'Against' : 'Alone against'} ${x.biggestOutlier.against}`, x.biggestOutlier.text)}
     ${x.mostControversial && row('Most controversial', list(x.mostControversial.names), `${x.mostControversial.count} guilty ${x.mostControversial.count === 1 ? 'verdict' : 'verdicts'} from the group`)}
     ${x.mostUnanimous && row('Most unanimous opinion', `All ${x.mostUnanimous.count} said ${x.mostUnanimous.answer}`, '', x.mostUnanimous.text)}
     ${x.mostDivided && row('Split the room', `${x.mostDivided.yes} yes, ${x.mostDivided.no} no`, '', x.mostDivided.text)}</ul></div>
@@ -185,7 +187,7 @@ function render() {
 }
 function feel(s, scene) { // the phone reacts too, once per scene
   const key = `${s.ballot}${scene}`; if (buzzed === key) return; buzzed = key;
-  if (scene === 'disagreed') buzz(80); if (scene === 'name') buzz(s.result.outlier.id === s.you.id ? [300, 80, 300, 80, 600] : 200);
+  if (scene === 'disagreed') buzz(80); if (scene === 'name') buzz(who(s).mine ? [300, 80, 300, 80, 600] : 200);
 }
 function setState(s) {
   if (!s || (ui.s && ui.s.code === s.code && s.rev < ui.s.rev)) return;

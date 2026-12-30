@@ -19,14 +19,14 @@ const pick = a => a[randomInt(a.length)];
 const hash = t => createHash('sha256').update(String(t)).digest('hex');
 export const newCode = () => Array.from({ length: 4 }, () => pick(LETTERS)).join('');
 
-/** The core rule: an outlier exists only when exactly one of at least three voters stands alone.
-    A duel is a question that was put to two people. There is no majority, so if they disagree chance decides who stands trial. */
-export function judge(votes, duel = false) {
-  const ids = Object.keys(votes), yes = ids.filter(i => votes[i] === true), no = ids.filter(i => votes[i] === false);
-  if (duel && ids.length === 2) return { void: false, yes: yes.length, no: no.length, outlierId: yes.length === 1 ? pick(ids) : null };
-  if (ids.length < MIN_GROUP) return { void: true, yes: 0, no: 0, outlierId: null };
-  const lone = yes.length === 1 ? yes[0] : no.length === 1 ? no[0] : null;
-  return { void: false, yes: yes.length, no: no.length, outlierId: lone };
+/** The core rule. Every question has one controversial answer (`bad`). The people who gave it are exposed, all of them,
+    but only when they are fewer than half. If they are half or more, or if the few gave the decent answer, nobody is named.
+    A duel is a question that was put to two people: there is no majority, so if they disagree the controversial one is exposed. */
+export function judge(votes, bad, duel = false) {
+  const ids = Object.keys(votes), yes = ids.filter(i => votes[i] === true).length, no = ids.length - yes;
+  if (ids.length < MIN_GROUP && !(duel && ids.length === 2)) return { void: true, yes: 0, no: 0, exposed: [] };
+  const guilty = ids.filter(i => votes[i] === (bad === 'yes'));
+  return { void: false, yes, no, exposed: guilty.length * 2 < ids.length || (duel && guilty.length === 1) ? guilty : [] };
 }
 
 export function cleanSettings(s, old = { modes: ['wild-card'], rounds: 15, consequences: KINDS.filter(k => k !== 'drink') }) {
@@ -84,10 +84,10 @@ function startRound(room, now, skip = false) {
 
 function closeRoundIfDone(room, now) {
   if (room.phase !== 'question' || !room.voters.every(id => id in room.votes)) return;
-  const r = judge(room.votes, room.duel), o = r.outlierId && byId(room, r.outlierId);
-  room.result = { duel: !!room.duel, void: r.void, yes: r.yes, no: r.no, outlier: o ? { id: o.id, name: o.name, vote: room.votes[o.id] ? 'yes' : 'no' } : null };
+  const { bad } = room.question, r = judge(room.votes, bad, room.duel), exposed = room.players.filter(p => r.exposed.includes(p.id)).map(p => ({ id: p.id, name: p.name }));
+  room.result = { duel: !!room.duel, void: r.void, yes: r.yes, no: r.no, bad: r.void ? null : bad, exposed };
   room.votes = {}; // the individual votes are gone for good once the count is made
-  if (!r.void) room.log.push({ text: room.question.text, level: room.question.level, yes: r.yes, no: r.no, outlier: o ? { id: o.id, name: o.name } : null, guilty: 0 });
+  if (!r.void) room.log.push({ text: room.question.text, level: room.question.level, yes: r.yes, no: r.no, exposed, guilty: 0 });
   setPhase(room, 'reveal', now);
 }
 
@@ -104,7 +104,7 @@ function dealCards(room) {
 }
 
 const finish = (room, outcome, now) => { room.trial = { ...room.trial, outcome }; setPhase(room, 'done', now); };
-const jurors = room => room.players.filter(p => room.trial.judgeId ? p.id === room.trial.judgeId : p.id !== room.trial.targetId);
+const jurors = room => room.players.filter(p => room.trial.judgeIds ? room.trial.judgeIds.includes(p.id) : !room.trial.targetIds.includes(p.id));
 
 function openSentencing(room, now) {
   const t = room.trial;
@@ -134,16 +134,16 @@ function closeSentencingIfDone(room, now) {
 /** Built only from what the whole room has already seen, so it can never leak a secret vote. */
 export function buildStats(log) {
   const tally = new Map();
-  for (const r of log) if (r.outlier) {
-    const s = tally.get(r.outlier.id) || { name: r.outlier.name, exposed: 0, guilty: 0 };
-    s.exposed++; s.guilty += r.guilty; tally.set(r.outlier.id, s);
+  for (const r of log) for (const o of r.exposed) {
+    const s = tally.get(o.id) || { name: o.name, exposed: 0, guilty: 0 };
+    s.exposed++; s.guilty += r.guilty; tally.set(o.id, s);
   }
   const people = [...tally.values()], max = (a, f) => a.reduce((b, x) => !b || f(x) > f(b) ? x : b, null);
   const leaders = key => { const v = Math.max(0, ...people.map(p => p[key])); return v ? { names: people.filter(p => p[key] === v).map(p => p.name), count: v } : null; };
-  const lone = max(log.filter(r => r.outlier), r => r.yes + r.no), same = max(log.filter(r => !r.yes || !r.no), r => (r.yes + r.no) * 10 + r.level);
+  const lone = max(log.filter(r => r.exposed.length), r => (r.yes + r.no) / r.exposed.length), same = max(log.filter(r => !r.yes || !r.no), r => (r.yes + r.no) * 10 + r.level);
   const split = max(log.filter(r => Math.min(r.yes, r.no) > 1), r => Math.min(r.yes, r.no) / (r.yes + r.no));
-  return { rounds: log.length, exposures: log.filter(r => r.outlier).length, mostExposed: leaders('exposed'), mostControversial: leaders('guilty'),
-    biggestOutlier: lone && { name: lone.outlier.name, against: lone.yes + lone.no - 1, text: lone.text },
+  return { rounds: log.length, exposures: log.filter(r => r.exposed.length).length, mostExposed: leaders('exposed'), mostControversial: leaders('guilty'),
+    biggestOutlier: lone && { names: lone.exposed.map(p => p.name), against: lone.yes + lone.no - lone.exposed.length, text: lone.text },
     mostUnanimous: same && { text: same.text, answer: same.yes ? 'yes' : 'no', count: same.yes + same.no },
     mostDivided: split && { text: split.text, yes: split.yes, no: split.no } };
 }
@@ -155,7 +155,11 @@ export function removePlayer(room, id, now) {
   const t = room.trial;
   if (t) {
     delete t.ballots?.[id];
-    if (['defense', 'challenge', 'sentencing', 'consequence'].includes(room.phase) && (t.targetId === id || t.judgeId === id || room.result.outlier.id === id)) finish(room, 'escaped', now);
+    if (['defense', 'challenge', 'sentencing', 'consequence'].includes(room.phase)) {
+      const here = ids => ids.filter(x => byId(room, x));
+      t.targetIds = here(t.targetIds); if (t.judgeIds) t.judgeIds = here(t.judgeIds);
+      if (!t.targetIds.length || t.judgeIds?.length === 0) finish(room, 'escaped', now);
+    }
   }
   settle(room, now);
 }
@@ -181,7 +185,7 @@ export function sweep(room, now) {
 export function act(room, me, a, now) {
   const host = () => me.id === room.hostId || fail('Only the host can do that.', 403);
   const inPhase = (...ps) => ps.includes(room.phase) || fail('That moment has passed.');
-  const isOutlier = () => room.result?.outlier?.id === me.id || fail('Only the exposed player can do that.', 403);
+  const isExposed = () => room.result?.exposed.some(p => p.id === me.id) || fail('Only the exposed player can do that.', 403);
   room.touched = now;
   switch (a?.type) {
     case 'ready': inPhase('lobby'); me.ready = !!a.ready; break;
@@ -202,17 +206,18 @@ export function act(room, me, a, now) {
       room.voters = room.voters.filter(id => id in room.votes || byId(room, id).online); closeRoundIfDone(room, now); break;
     }
     case 'plea':
-      inPhase('reveal'); isOutlier();
+      inPhase('reveal'); isExposed();
       if (!['defend', 'accept', 'challenge'].includes(a.plea)) fail('Unknown choice.', 400);
-      room.trial = { plea: a.plea, targetId: me.id, targetName: me.name };
+      // one answer from any of the exposed speaks for all of them
+      { const here = room.result.exposed.filter(p => byId(room, p.id)); room.trial = { plea: a.plea, targetIds: here.map(p => p.id), targetNames: here.map(p => p.name) }; }
       if (a.plea === 'accept') openSentencing(room, now); else setPhase(room, a.plea === 'defend' ? 'defense' : 'challenge', now);
       break;
-    case 'rest': inPhase('defense'); if (me.id !== room.hostId) isOutlier(); openSentencing(room, now); break;
-    case 'blame': { // the outlier turns it around: whoever explained worst takes the consequence
-      inPhase('challenge'); isOutlier();
+    case 'rest': inPhase('defense'); if (me.id !== room.hostId) isExposed(); openSentencing(room, now); break;
+    case 'blame': { // the exposed turn it around: whoever explained worst takes the consequence
+      inPhase('challenge'); isExposed();
       if (a.id == null) { finish(room, 'peace', now); break; }
-      const p = byId(room, a.id); if (!p || p.id === me.id) fail('Pick someone else in the room.', 400);
-      Object.assign(room.trial, { targetId: p.id, targetName: p.name, judgeId: me.id }); openSentencing(room, now); break;
+      const p = byId(room, a.id); if (!p || room.trial.targetIds.includes(p.id)) fail('Pick someone else in the room.', 400);
+      Object.assign(room.trial, { judgeIds: room.trial.targetIds, targetIds: [p.id], targetNames: [p.name] }); openSentencing(room, now); break;
     }
     case 'sentence': {
       inPhase('sentencing'); const t = room.trial;
@@ -223,7 +228,7 @@ export function act(room, me, a, now) {
       t.ballots[me.id] = a.pick; closeSentencingIfDone(room, now); break;
     }
     case 'consequence':
-      inPhase('consequence'); if (me.id !== room.trial.targetId && me.id !== room.hostId) fail('Only the sentenced player can do that.', 403);
+      inPhase('consequence'); if (!room.trial.targetIds.includes(me.id) && me.id !== room.hostId) fail('Only the sentenced player can do that.', 403);
       finish(room, a.done ? 'served' : 'passed', now); break;
     case 'next':
       host(); if (['lobby', 'end'].includes(room.phase)) fail('No game is running.');
@@ -254,7 +259,7 @@ export function view(room, me, now) {
     duel: voting && !!room.duel,
     question: inGame && q ? { text: q.text, category: q.category, level: q.level } : null,
     result: inGame && !voting ? room.result : null,
-    trial: inGame && t ? { plea: t.plea, targetId: t.targetId, targetName: t.targetName, judgeId: t.judgeId ?? null, cards: sentencing ? t.cards : null, canAcquit: !!t.canAcquit,
+    trial: inGame && t ? { plea: t.plea, targetIds: t.targetIds, targetNames: t.targetNames, judgeIds: t.judgeIds ?? null, cards: sentencing ? t.cards : null, canAcquit: !!t.canAcquit,
       cast: sentencing ? Object.keys(t.ballots).length : 0, of: sentencing ? jurors(room).filter(p => p.online || p.id in t.ballots).length : 0,
       card: t.card ?? null, tally: t.tally ?? null, outcome: t.outcome ?? null } : null,
     stats: room.phase === 'end' ? room.stats : null,
