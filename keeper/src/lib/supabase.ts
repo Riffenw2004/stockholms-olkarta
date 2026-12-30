@@ -16,3 +16,14 @@ export const supabase: SupabaseClient | null = url && key ? createClient(url, ke
 
 /** Where email links should land: this app, wherever it is hosted. */
 export const appUrl = () => location.origin + location.pathname
+
+/**
+ * False while the project confirms accounts by itself, which is how it runs until
+ * it has a mail server. Nobody can reset a password by email then, so the sign-up
+ * and reset pages say so. Turning "Confirm email" back on removes the notes.
+ */
+export const canSendEmail: Promise<boolean> = url && key
+  ? fetch(`${url}/auth/v1/settings`, { headers: { apikey: key } })
+    .then(async (r) => !r.ok || !(await r.json()).mailer_autoconfirm)
+    .catch(() => true)
+  : Promise.resolve(true)

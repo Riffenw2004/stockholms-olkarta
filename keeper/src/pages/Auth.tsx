@@ -1,9 +1,9 @@
 import type { AuthError } from '@supabase/supabase-js'
-import { MailCheck } from 'lucide-react'
-import { useState, type ReactNode } from 'react'
+import { KeyRound, MailCheck } from 'lucide-react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { AppError } from '../lib/errors.ts'
-import { appUrl, authLink, supabase } from '../lib/supabase.ts'
+import { appUrl, authLink, canSendEmail, supabase } from '../lib/supabase.ts'
 import { useSession } from '../state/session.tsx'
 import { Button, TextField, useBusy, useToast } from '../ui/kit.tsx'
 import { Logo } from '../ui/Logo.tsx'
@@ -47,6 +47,12 @@ const Sent = ({ email, children }: { email: string; children: ReactNode }) => (
   <div className="card callout calm"><MailCheck size={22} /><span><b>Check {email}</b><small>{children}</small></span></div>
 )
 
+function useCanSendEmail() {
+  const [can, setCan] = useState(true)
+  useEffect(() => { void canSendEmail.then(setCan) }, [])
+  return can
+}
+
 export function Login() {
   const { busy, run } = useBusy()
   const navigate = useNavigate()
@@ -80,6 +86,7 @@ export function Signup() {
   const [form, setForm] = useState({ name: '', email: '', password: '' })
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [sent, setSent] = useState(false)
+  const email = useCanSendEmail()
   return (
     <Frame title="Create your archive" foot={<>Already have an account? <Link to="/login">Sign in</Link></>}>
       {sent ? <Sent email={form.email}>We sent a link to confirm your account. Open it to get started.</Sent> : (
@@ -102,6 +109,7 @@ export function Signup() {
           <TextField label="First name" autoComplete="given-name" maxLength={80} value={form.name} onValue={(name) => setForm({ ...form, name })} placeholder="Optional" />
           <TextField label="Email" type="email" autoComplete="email" value={form.email} onValue={(email) => setForm({ ...form, email })} error={errors.email} />
           <TextField label="Password" type="password" autoComplete="new-password" value={form.password} onValue={(password) => setForm({ ...form, password })} error={errors.password} hint="At least 8 characters." />
+          {!email && <div className="card callout"><KeyRound size={20} /><span><b>Save your password somewhere safe</b><small>KEEPER can’t reset it for you yet. Without it you can’t get back to your archive.</small></span></div>}
           <Button type="submit" look="primary" busy={busy}>Create account</Button>
         </form>
       )}
@@ -114,9 +122,12 @@ export function Forgot() {
   const [email, setEmail] = useState('')
   const [error, setError] = useState('')
   const [sent, setSent] = useState(false)
+  const canSend = useCanSendEmail()
   return (
     <Frame title="Reset your password" foot={<Link to="/login">Back to sign in</Link>}>
-      {sent ? <Sent email={email}>If there’s an account with this email, a reset link is on its way.</Sent> : (
+      {!canSend ? (
+        <div className="card callout"><KeyRound size={20} /><span><b>Passwords can’t be reset yet</b><small>KEEPER doesn’t send email so far. If your browser or phone saves passwords, look for it there. If you’re still signed in on another device, you can choose a new one in Settings.</small></span></div>
+      ) : sent ? <Sent email={email}>If there’s an account with this email, a reset link is on its way.</Sent> : (
         <form className="form" noValidate onSubmit={(e) => {
           e.preventDefault()
           if (!validEmail(email)) return setError('Enter a valid email address.')
