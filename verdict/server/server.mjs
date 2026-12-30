@@ -12,7 +12,8 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const PUB = path.join(ROOT, 'public');
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.webmanifest': 'application/manifest+json', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png', '.txt': 'text/plain; charset=utf-8' };
 const CSP = "default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; frame-ancestors 'none'; base-uri 'none'; form-action 'self'";
-const IDLE_MS = 12 * 36e5, SILENT_MS = 35_000, MAX_ROOMS = 5000;
+// Phones ping every 10 s. Hosting proxies can hide a dropped connection, so two missed pings count as offline.
+const IDLE_MS = 12 * 36e5, SILENT_MS = 21_000, MAX_ROOMS = 5000;
 
 /** Sliding window counter per key. */
 function limiter(max, windowMs) {
