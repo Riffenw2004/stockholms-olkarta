@@ -1,5 +1,7 @@
 # KEEPER
 
+**This is an old copy. KEEPER now lives at [Riffenw2004/keeper](https://github.com/Riffenw2004/keeper).**
+
 Everything you own. Everything you need. Nothing forgotten.
 
 A private archive for purchases, receipts, returns, warranties, subscriptions and documents. React and TypeScript in the browser, Supabase for accounts, data, files and server-side AI. It lives in its own folder and shares nothing with Stockholms ölkarta in the rest of this repository.
@@ -49,8 +51,6 @@ Receipt reading and Ask KEEPER run in Supabase Edge Functions, so the key never 
 Deploy the functions even without an AI key: `delete-account` is one of them. Without AI, scanning falls back to filling in the details by hand, and Ask KEEPER answers the common questions directly from the archive and says so.
 
 ## Publish
-
-`sh tools/publish_pages.sh` builds the app and puts it at `/keeper/` on this repository's GitHub Pages site, next to the beer map.
 
 `npm run build` writes a static site to `dist/`. It uses relative paths and hash routes, so it works from any folder on any static host, GitHub Pages included. It is built with the values in `.env.production`.
 
