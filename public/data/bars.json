@@ -2337,7 +2337,10 @@
   "sourceDate": "2026-12-07",
   "hoursDate": null,
   "hoursSource": null,
-  "age": null
+  "age": {
+   "text": "23 år rekommenderas",
+   "url": "https://nightli.se/en/clubs/under-bron"
+  }
  },
  {
   "id": "tradgarden",
@@ -3081,7 +3084,10 @@
   "sourceDate": "2026-12-07",
   "hoursDate": null,
   "hoursSource": null,
-  "age": null
+  "age": {
+   "text": "21 år måndag–torsdag, 23 år fredag–lördag. Yngre i målsmans sällskap.",
+   "url": "https://tak.se/faq"
+  }
  },
  {
   "id": "stockholm-under-stjarnorna",
@@ -3102,7 +3108,10 @@
   "sourceDate": "2026-12-07",
   "hoursDate": null,
   "hoursSource": null,
-  "age": null
+  "age": {
+   "text": "Från kl. 16: 21 år söndag–torsdag, 23 år fredag–lördag. Yngre i målsmans sällskap.",
+   "url": "https://www.sthlmunderstjarnorna.com/info/"
+  }
  },
  {
   "id": "taket",
@@ -3954,7 +3963,10 @@
   "sourceDate": "2026-11-23",
   "hoursDate": null,
   "hoursSource": null,
-  "age": null
+  "age": {
+   "text": "23 år",
+   "url": "https://nightli.se/en/clubs/golden-hits"
+  }
  },
  {
   "id": "cachette",
@@ -4402,8 +4414,8 @@
   "hoursDate": null,
   "hoursSource": null,
   "age": {
-   "text": "21 år, 18 år med godkänd gästlista",
-   "url": "https://www.nightli.se/clubs/hells-kitchen"
+   "text": "23 år på helger, 18 år på onsdagar",
+   "url": "https://sv.app.nightli.se/faq/what-is-hells-kitchen"
   }
  },
  {
@@ -4426,8 +4438,8 @@
   "hoursDate": null,
   "hoursSource": null,
   "age": {
-   "text": "25 år enligt ägaren 2019, kan ha ändrats",
-   "url": "https://www.stureplansgruppen.se/news/hon-blir-ny-nattklubbschef-pa-spybar"
+   "text": "23 år, ibland lägre på onsdagar",
+   "url": "https://sv.app.nightli.se/nightclubs/spy-bar"
   }
  },
  {
@@ -5751,7 +5763,10 @@
   "sourceDate": "2026-12-07",
   "hoursDate": null,
   "hoursSource": null,
-  "age": null
+  "age": {
+   "text": "23 år",
+   "url": "https://thatsup.se/stockholm/guide/kungsholmens-och-vasastans-basta-nattklubbar"
+  }
  },
  {
   "id": "pub-anchor",
@@ -6465,7 +6480,10 @@
   "sourceDate": "2026-12-07",
   "hoursDate": "2025-11-26",
   "hoursSource": null,
-  "age": null
+  "age": {
+   "text": "25 år fredag och lördag",
+   "url": "https://thatsup.se/stockholm/guide/kungsholmens-och-vasastans-basta-nattklubbar"
+  }
  },
  {
   "id": "the-international-bar-kungsholmen",

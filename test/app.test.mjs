@@ -52,3 +52,24 @@ test('ägarens godkännande: rätt konto och rubrik krävs, senaste beslutet vin
   const d = parseIssues([i(issueTitle({ ...r, price: 49, cl: null, kind: 'dispute' }), 'agaren', '2027-01-02T00:00:00Z')], 'agaren');
   assert.equal(resolvePrice(ext, d, now), null);
 });
+
+test('folkmängd: löning, helgdagar, öppettider och nattimmar', async () => {
+  const c = await import('../public/js/crowd.js'); const U = (y, m, d) => Date.UTC(y, m - 1, d), pub = { type: 'pub', fame: 2 };
+  assert.equal(c.payday(2027, 4), U(2027, 4, 23)); // 25 april 2027 är en söndag
+  const peak = (b, ...d) => c.night(b, U(...d)).peak;
+  assert.ok(peak(pub, 2027, 2, 26) > peak(pub, 2027, 2, 19)); // lönehelg mot helgen före lön
+  assert.ok(peak(pub, 2027, 2, 12) > peak(pub, 2027, 2, 9));  // fredag mot tisdag
+  assert.ok(peak(pub, 2027, 6, 25) < 40);                     // midsommarafton
+  assert.deepEqual(c.openOn('Mo-Th 15:00-23:00; Fr-Sa 15:00-01:00; Su off', 4), [15, 25]);
+  assert.equal(c.openOn('Mo-Th 15:00-23:00; Fr-Sa 15:00-01:00; Su off', 6), null);
+  assert.deepEqual(c.openOn('Mo-Tu,Su 11:00-23:00, We-Th 11:00-00:00, Fr-Sa 11:00-01:00', 2), [11, 24]);
+  assert.deepEqual(c.openOn('Mo-Fr 11:30-14:00,17:00-23:00; Sa 17:00-23:00', 0), [11.5, 23]);
+  assert.deepEqual(c.now(Date.UTC(2027, 0, 9, 0, 30)), { t: U(2027, 1, 8), h: 25 }); // 01.30 hör till fredagen
+  for (let i = 0; i < 366; i++) for (const type of ['pub', 'klubb', 'restaurang', 'takbar', 'krog', 'ol', 'vin', 'sport', 'cocktail']) for (const x of c.night({ type, fame: 3 }, U(2027, 1, 1) + i * 864e5).hours) assert.ok(x.v >= 4 && x.v <= 100);
+});
+
+test('godkänd åldersgräns läses från ägarens ärende', async () => {
+  const { parseIssues, issueTitle } = await import('../public/js/store.js');
+  const a = parseIssues([{ title: issueTitle({ kind: 'age', barId: 'carmen', price: 20 }), state: 'open', user: { login: 'x' }, created_at: '2027-01-01T00:00:00Z' }], 'x');
+  assert.equal(a[0].kind, 'age'); assert.equal(a[0].age, 20);
+});

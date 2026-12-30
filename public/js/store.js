@@ -52,12 +52,14 @@ function artifactStore() {
 // Ett pris gäller för alla först när ägaren skapat ett GitHub-ärende med rätt rubrik. Ärenden från andra konton räknas inte.
 const PENDING = 'olkartan-forslag', CACHE = 'olkartan-godkanda';
 const ls = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
-export const issueTitle = r => `Ölpris: ${r.barId} ${r.price} kr${r.cl ? ` ${r.cl} cl` : ''}${r.hh ? ' happy hour' : ''}${r.kind === 'dispute' ? ' ta bort' : ''}`;
+export const issueTitle = r => r.kind === 'age' ? `Åldersgräns: ${r.barId} ${r.price} år` : `Ölpris: ${r.barId} ${r.price} kr${r.cl ? ` ${r.cl} cl` : ''}${r.hh ? ' happy hour' : ''}${r.kind === 'dispute' ? ' ta bort' : ''}`;
 export function parseIssues(list, owner) {
   const out = new Map(); // senaste beslutet per ställe och pristyp vinner
   for (const i of [...list].sort((a, b) => a.created_at.localeCompare(b.created_at))) {
     if (i.pull_request || i.state !== 'open' || i.user?.login?.toLowerCase() !== owner.toLowerCase()) continue;
     const m = /^Ölpris: ([a-z0-9-]+) (\d{2,3}) kr(?: (\d{2,3}) cl)?( happy hour)?( ta bort)?$/.exec(i.title.trim().normalize('NFC'));
+    const g = /^Åldersgräns: ([a-z0-9-]+) (\d{2}) år$/.exec(i.title.trim().normalize('NFC'));
+    if (g) out.set(g[1] + 'age', { barId: g[1], kind: 'age', age: +g[2], at: i.created_at });
     if (m) out.set(m[1] + !!m[4], { barId: m[1], price: +m[2], cl: m[3] ? +m[3] : null, hh: !!m[4], kind: m[5] ? 'dispute' : 'price', user: 'owner', approved: true, mine: false, at: i.created_at });
   }
   return [...out.values()];
@@ -78,16 +80,16 @@ function reviewStore({ repo, key }) {
   return {
     name: 'review', onChange: f => { cb = f; refresh(); },
     load: async () => ({ ...await files(), reports: ls.get(CACHE) || [] }),
-    pending: (id, at) => (ls.get(PENDING) || []).findLast(x => x.barId === id && x.at > (at || '') && Date.now() - Date.parse(x.at) < 14 * 864e5),
-    approveUrl: r => `https://github.com/${repo}/issues/new?title=${encodeURIComponent(issueTitle(r))}&body=${encodeURIComponent('Godkänt pris i ölkartan. Stäng ärendet för att ta bort priset igen.')}`,
+    pending: (id, at) => (ls.get(PENDING) || []).findLast(x => x.barId === id && x.kind !== 'age' && x.at > (at || '') && Date.now() - Date.parse(x.at) < 14 * 864e5),
+    approveUrl: r => `https://github.com/${repo}/issues/new?title=${encodeURIComponent(issueTitle(r))}&body=${encodeURIComponent('Godkänt i ölkartan. Stäng ärendet för att ångra.')}`,
     save: async (r, b) => {
       const sent = ls.get(PENDING) || [], x = { barId: r.barId, hh: !!r.hh, kind: r.kind, price: r.price, cl: r.cl ?? null, at: new Date().toISOString() };
       if (sent.filter(y => Date.now() - Date.parse(y.at) < 36e5).length >= 10) throw Error('Du har skickat många förslag. Vänta en stund.');
       if (!key) throw Error('Prisförslag är tillfälligt avstängda. Försök igen senare.');
-      const text = `${x.price} kr${x.cl ? ` för ${x.cl} cl` : ''}${x.hh ? ' (happy hour)' : ''}`, now = (x.hh ? b.happy : b.beer)?.price;
+      const isAge = x.kind === 'age', text = isAge ? `${x.price} år` : `${x.price} kr${x.cl ? ` för ${x.cl} cl` : ''}${x.hh ? ' (happy hour)' : ''}`, now = (x.hh ? b.happy : b.beer)?.price;
       const res = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'content-type': 'application/json', accept: 'application/json' }, body: JSON.stringify({
-        access_key: key, from_name: 'Ölkartan', subject: x.kind === 'dispute' ? `Fel pris? ${b.name}: ${text}` : `Prisförslag: ${b.name} ${text}`,
-        message: `${x.kind === 'dispute' ? `Någon säger att ${text} inte stämmer.` : `Förslag: ${text}`}\nPå kartan nu: ${now ? now + ' kr' : 'pris saknas'}\n\nGodkänn eller neka här:\n${location.origin}${location.pathname}#granska.${[x.barId, x.price, x.cl || 0, +x.hh, x.kind].join('.')}`,
+        access_key: key, from_name: 'Ölkartan', subject: isAge ? `Åldersgräns: ${b.name} ${text}` : x.kind === 'dispute' ? `Fel pris? ${b.name}: ${text}` : `Prisförslag: ${b.name} ${text}`,
+        message: `${x.kind === 'dispute' ? `Någon säger att ${text} inte stämmer.` : `Förslag: ${text}`}\nPå kartan nu: ${isAge ? b.age?.text || 'ingen bekräftad åldersgräns' : now ? now + ' kr' : 'pris saknas'}\n\nGodkänn eller neka här:\n${location.origin}${location.pathname}#granska.${[x.barId, x.price, x.cl || 0, +x.hh, x.kind].join('.')}`,
       }) }).catch(() => null);
       if (!res?.ok || !(await res.json().catch(() => null))?.success) throw Error(res?.status === 429 ? 'Det kommer många förslag just nu. Försök igen om en stund.' : 'Förslaget kunde inte skickas. Försök igen om en stund.');
       ls.set(PENDING, [...sent.slice(-99), x]);
