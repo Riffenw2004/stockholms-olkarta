@@ -8,7 +8,7 @@ export const QUESTIONS = load('questions.json');
 export const CONSEQUENCES = load('consequences.json');
 export const CATEGORIES = [...new Set(QUESTIONS.map(q => q.category))];
 export const KINDS = Object.keys(CONSEQUENCES);
-export const MIN_PLAYERS = 3, MAX_PLAYERS = 20;
+export const MIN_PLAYERS = 2, MIN_GROUP = 3, MAX_PLAYERS = 20;
 export const AWAY_MS = 60_000; // offline this long: sits out the open vote, and loses the host role
 const LENGTHS = [10, 15, 25];
 const LETTERS = 'BCDFGHJKLMNPQRSTVWXZ'; // no vowels: no accidental words, nothing to confuse with digits
@@ -19,10 +19,12 @@ const pick = a => a[randomInt(a.length)];
 const hash = t => createHash('sha256').update(String(t)).digest('hex');
 export const newCode = () => Array.from({ length: 4 }, () => pick(LETTERS)).join('');
 
-/** The core rule: an outlier exists only when exactly one of at least three voters stands alone. */
-export function judge(votes) {
+/** The core rule: an outlier exists only when exactly one of at least three voters stands alone.
+    A duel is a question that was put to two people. There is no majority, so if they disagree chance decides who stands trial. */
+export function judge(votes, duel = false) {
   const ids = Object.keys(votes), yes = ids.filter(i => votes[i] === true), no = ids.filter(i => votes[i] === false);
-  if (ids.length < MIN_PLAYERS) return { void: true, yes: 0, no: 0, outlierId: null };
+  if (duel && ids.length === 2) return { void: false, yes: yes.length, no: no.length, outlierId: yes.length === 1 ? pick(ids) : null };
+  if (ids.length < MIN_GROUP) return { void: true, yes: 0, no: 0, outlierId: null };
   const lone = yes.length === 1 ? yes[0] : no.length === 1 ? no[0] : null;
   return { void: false, yes: yes.length, no: no.length, outlierId: lone };
 }
@@ -76,14 +78,14 @@ function startRound(room, now, skip = false) {
   if (online.length < MIN_PLAYERS) fail(`You need at least ${MIN_PLAYERS} players who are online.`);
   if (!skip) room.round++;
   room.ballot++; // identifies one specific vote, so a late tap can never land on the next question
-  Object.assign(room, { question: drawQuestion(room), voters: online.map(p => p.id), votes: {}, result: null, trial: null });
+  Object.assign(room, { question: drawQuestion(room), voters: online.map(p => p.id), duel: online.length === 2, votes: {}, result: null, trial: null });
   setPhase(room, 'question', now);
 }
 
 function closeRoundIfDone(room, now) {
   if (room.phase !== 'question' || !room.voters.every(id => id in room.votes)) return;
-  const r = judge(room.votes), o = r.outlierId && byId(room, r.outlierId);
-  room.result = { void: r.void, yes: r.yes, no: r.no, outlier: o ? { id: o.id, name: o.name, vote: room.votes[o.id] ? 'yes' : 'no' } : null };
+  const r = judge(room.votes, room.duel), o = r.outlierId && byId(room, r.outlierId);
+  room.result = { duel: !!room.duel, void: r.void, yes: r.yes, no: r.no, outlier: o ? { id: o.id, name: o.name, vote: room.votes[o.id] ? 'yes' : 'no' } : null };
   room.votes = {}; // the individual votes are gone for good once the count is made
   if (!r.void) room.log.push({ text: room.question.text, level: room.question.level, yes: r.yes, no: r.no, outlier: o ? { id: o.id, name: o.name } : null, guilty: 0 });
   setPhase(room, 'reveal', now);
@@ -249,6 +251,7 @@ export function view(room, me, now) {
       juror: sentencing && jurors(room).some(p => p.id === me.id), judged: sentencing && me.id in t.ballots },
     players: room.players.map(p => ({ id: p.id, name: p.name, host: p.id === room.hostId, ready: p.ready, online: p.online,
       ...(voting ? { voter: room.voters.includes(p.id), voted: p.id in room.votes } : {}) })),
+    duel: voting && !!room.duel,
     question: inGame && q ? { text: q.text, category: q.category, level: q.level } : null,
     result: inGame && !voting ? room.result : null,
     trial: inGame && t ? { plea: t.plea, targetId: t.targetId, targetName: t.targetName, judgeId: t.judgeId ?? null, cards: sentencing ? t.cards : null, canAcquit: !!t.canAcquit,

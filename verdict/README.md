@@ -1,6 +1,6 @@
 # The Verdict
 
-An anonymous party game for 3 to 20 adults, each on their own phone. Everyone votes yes or no in secret. If exactly one person stands alone, everyone finds out who.
+An anonymous party game for 2 to 20 adults, each on their own phone. Everyone votes yes or no in secret. If exactly one person stands alone, everyone finds out who.
 
     npm start        # http://localhost:3000 (Node 22.5+, no dependencies to install)
     npm test
@@ -16,7 +16,8 @@ Run a single instance: live connections are held in memory. Every change is also
 - Votes exist only on the server and are deleted as soon as the count is made. They are never logged.
 - `view()` in `server/game.mjs` is the only code that builds what a phone receives. It says who has voted, never what. The tests check that flipping every vote changes nothing in what any player is sent.
 - After the count, phones get the totals, and a name only when exactly one voter stands alone.
-- With fewer than three votes the round is a mistrial and nothing is shown, since two voters could work out each other's answer.
+- If a larger group shrinks to fewer than three votes, the round is a mistrial and nothing is shown, since two voters could work out each other's answer.
+- With only two players the answers cannot be secret, and the vote screen says so. If they disagree, chance decides who stands trial.
 - End-of-game statistics use only what the room has already seen.
 
 ## Players who drop off

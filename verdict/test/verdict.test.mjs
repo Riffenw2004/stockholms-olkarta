@@ -40,8 +40,8 @@ function room(n, settings) {
 }
 const throws = (f, m) => assert.throws(f, m);
 
-test('starting needs three players, everyone ready, and the host', () => {
-  const a = room(2); throws(() => a.do(0, { type: 'start' }), /at least 3/);
+test('starting needs two players, everyone ready, and the host', () => {
+  const a = room(1); throws(() => a.do(0, { type: 'start' }), /at least 2/);
   const b = room(3); throws(() => b.do(1, { type: 'start' }), /host/); b.do(1, { type: 'ready', ready: false }); throws(() => b.do(0, { type: 'start' }), /ready/);
   b.do(1, { type: 'ready', ready: true }); b.do(0, { type: 'start' }); assert.equal(b.r.phase, 'question');
 });
@@ -55,12 +55,20 @@ test('votes: no duplicates, no late votes, no votes from outsiders, nothing leak
   for (const id in x.r.votes) x.r.votes[id] = !x.r.votes[id]; assert.deepEqual(seen(), before); for (const id in x.r.votes) x.r.votes[id] = !x.r.votes[id];
   assert.equal(g.view(x.r, x.ps[0], 0).result, null);
   const ballot = x.r.ballot; for (const i of [3, 4]) x.do(i, { type: 'vote', yes: true, ballot }); for (const i of [5, 6]) x.do(i, { type: 'vote', yes: false, ballot });
-  assert.deepEqual(x.r.result, { void: false, yes: 5, no: 2, outlier: null }); assert.deepEqual(x.r.votes, {});
+  assert.deepEqual(x.r.result, { duel: false, void: false, yes: 5, no: 2, outlier: null }); assert.deepEqual(x.r.votes, {});
   throws(() => x.do(0, { type: 'vote', yes: true, ballot }), /closed/);
   for (const v of seen()) assert.ok(!/"votes"|"key"|"ballots"/.test(v));
   x.next(); throws(() => x.do(0, { type: 'vote', yes: true, ballot }), /closed/); // a late tap never counts for the next question
 });
 
+test('two players: agreeing exposes nobody, disagreeing puts one of them on trial by chance', () => {
+  const picked = new Set();
+  for (let i = 0; i < 60; i++) { const x = room(2); x.do(0, { type: 'start' }); assert.equal(g.view(x.r, x.ps[1], 0).duel, true); x.vote(1); assert.equal(g.view(x.r, x.ps[1], 0).result, null); x.do(1, { type: 'vote', yes: false, ballot: x.r.ballot });
+    const o = x.r.result.outlier; assert.equal(o.vote, o.name === 'P0' ? 'yes' : 'no'); picked.add(o.name);
+    const me = o.name === 'P0' ? 0 : 1; x.do(me, { type: 'plea', plea: 'defend' }); x.do(me, { type: 'rest' }); x.do(1 - me, { type: 'sentence', pick: 'acquit' }); assert.equal(x.r.trial.outcome, 'acquitted');
+    x.next(); x.vote(1, 1); assert.equal(x.r.result.outlier, null); assert.equal(x.r.result.void, false); }
+  assert.equal(picked.size, 2);
+});
 test('6-1 exposes the right person in both directions', () => {
   for (const lone of [0, 3, 6]) for (const way of [true, false]) { const x = room(7); x.do(0, { type: 'start' }); x.vote(...x.ps.map((_, i) => (i === lone) === way)); assert.deepEqual(x.r.result.outlier, { id: x.ps[lone].id, name: `P${lone}`, vote: way ? 'yes' : 'no' }); }
 });
@@ -93,7 +101,7 @@ test('dropping out: votes stand, the missing are excluded after a while, the hos
   for (const i of [1, 2, 3]) x.do(i, { type: 'vote', yes: true, ballot: x.r.ballot });
   assert.equal(g.sweep(x.r, 1000), false); assert.equal(x.r.phase, 'question');
   assert.equal(g.sweep(x.r, g.AWAY_MS), true); assert.equal(x.r.phase, 'reveal'); assert.equal(x.r.result.outlier.name, 'P4'); assert.equal(x.r.hostId, x.ps[1].id);
-  const y = room(4); y.do(0, { type: 'start' }); y.vote(1); g.setOnline(y.r, y.ps[1], false, 0); g.setOnline(y.r, y.ps[2], false, 0); y.do(3, { type: 'vote', yes: false, ballot: y.r.ballot }); y.do(0, { type: 'without' }); assert.deepEqual(y.r.result, { void: true, yes: 0, no: 0, outlier: null }); assert.equal(y.r.log.length, 0);
+  const y = room(4); y.do(0, { type: 'start' }); y.vote(1); g.setOnline(y.r, y.ps[1], false, 0); g.setOnline(y.r, y.ps[2], false, 0); y.do(3, { type: 'vote', yes: false, ballot: y.r.ballot }); y.do(0, { type: 'without' }); assert.deepEqual(y.r.result, { duel: false, void: true, yes: 0, no: 0, outlier: null }); assert.equal(y.r.log.length, 0);
   const z = room(4); z.do(0, { type: 'start' }); z.vote(1, 1, 1, 0); z.do(3, { type: 'plea', plea: 'defend' }); z.do(3, { type: 'leave' }); assert.equal(z.r.trial.outcome, 'escaped');
 });
 
